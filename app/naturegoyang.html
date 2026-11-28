@@ -290,6 +290,9 @@ legend{font:700 14.5px/1.3 var(--font-ui); margin-bottom:10px; padding:0}
 .chat-btns{display:flex; gap:8px; flex-wrap:wrap}
 .chat-btns .btn{flex:1 1 auto}
 .fix-list{display:grid; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line-2)}
+.fix-list:empty{display:none}
+.fix-old summary{font:500 12px/1.3 var(--font-ui); color:var(--ink-3); cursor:pointer}
+.fix-old-l{display:grid; gap:10px; margin-top:10px; opacity:.85}
 .fix-h{margin:0; font:600 12px/1.3 var(--font-ui); color:var(--ink-3)}
 .fix-i{font-size:13px; line-height:1.55; color:var(--ink)}
 .fix-i .mono{margin-left:6px; color:var(--ink-3); font-size:11.5px}
@@ -3060,8 +3063,12 @@ function fixHTML(sv){
       +(sum?`<div class="md qa-s"><p><b>Q.</b> ${inl(f.qsum).replace(/\n/g,'<br>')}</p><p><b>A.</b> ${inl(f.asum).replace(/\n/g,'<br>')}</p></div>`
            :`<p>${esc(String(f.q).slice(0,200))}</p><p class="fix-r">요약을 만드는 중이거나 못 만들었어. 췍 때 정리할게.</p>`)
       +`<details class="qa-o"><summary>원문</summary><div class="md"><p class="qa-q">${esc(f.q)}</p>${md(f.a)}</div></details></div>`; };
-  const nq=L.filter(f=>f.kind==='qa').length;
-  return `<div class="fix-list"><p class="fix-h">이 단원의 메모 ${L.length-nq}${nq?` · 질답 ${nq}`:''}</p>${L.map(f=>f.kind==='qa'?qa(f):`<div class="fix-i"><span class="pill ${f.state==='done'?'good':''}">${FIX_STATE[f.state]||'남김'}</span>${f.page?`<span class="mono">${f.page}쪽</span>`:''}<p>${esc(f.text)}</p>${f.reply?`<p class="fix-r">${esc(f.reply)}</p>`:''}</div>`).join('')}</div>`;
+  const one=f=>f.kind==='qa'?qa(f):`<div class="fix-i"><span class="pill ${f.state==='done'?'good':''}">${FIX_STATE[f.state]||'남김'}</span>${f.page?`<span class="mono">${f.page}쪽</span>`:''}<p>${esc(f.text)}</p>${f.reply?`<p class="fix-r">${esc(f.reply)}</p>`:''}</div>`;
+  // 옆 칸에는 아직 처리되지 않은 메모·질답만 펼친다. 고침·그대로·노트로 간 것은 '지난 메모'로 접는다
+  // (26.11.29 영신 "고친 이력이 보이는것도 좋지만 학습에는 불필요한거같아"). 노트로 간 것은 아래 단원 노트에 있다.
+  const open=L.filter(f=>!f.state||f.state==='open'), old=L.filter(f=>f.state&&f.state!=='open');
+  const nq=open.filter(f=>f.kind==='qa').length;
+  return `<div class="fix-list">${open.length?`<p class="fix-h">이 단원의 메모 ${open.length-nq}${nq?` · 질답 ${nq}`:''}</p>${open.map(one).join('')}`:''}${old.length?`<details class="fix-old"><summary>지난 메모 ${old.length} · 고침·노트로 간 것</summary><div class="fix-old-l">${old.map(one).join('')}</div></details>`:''}</div>`;
 }
 function paintFixes(){ const el=$('#fix-notes'); if(el&&UI.study) el.innerHTML=fixHTML(UI.study); }
 async function sendFix(){
