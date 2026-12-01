@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="264" viewBox="0 0 420 264" role="img" aria-labelledby="title desc">
+<title id="title">같은 막대를 cm와 mm로 읽기</title>
+<desc id="desc">위쪽 자의 센티미터 눈금 아래에 밀리미터 눈금값을 함께 적었다. 막대의 양 끝은 2와 7 cm, 즉 20과 70 mm에 놓인다. 아래쪽은 2에서 3 cm 사이의 열 간격을 확대한 그림이다.</desc>
+<rect width="420" height="264" fill="#ffffff"/>
+<g font-family="sans-serif" font-size="16" fill="#192d35">
+<text x="24" y="23">같은 막대</text>
+<rect x="75" y="34" width="240" height="10" rx="2" fill="#315d69"/>
+<path d="M75 44V64" stroke="#315d69" stroke-dasharray="2 2"/>
+<path d="M315 44V64" stroke="#315d69" stroke-dasharray="2 2"/>
+<path d="M27 64H363" stroke="#33454a"/>
+<path d="M27.0 64v11" stroke="#33454a"/>
+<text x="27" y="94" text-anchor="middle">1</text><text x="27" y="119" text-anchor="middle">10</text>
+<path d="M31.8 64v4" stroke="#33454a"/>
+<path d="M36.6 64v4" stroke="#33454a"/>
+<path d="M41.4 64v4" stroke="#33454a"/>
+<path d="M46.2 64v4" stroke="#33454a"/>
+<path d="M51.0 64v7" stroke="#33454a"/>
+<path d="M55.8 64v4" stroke="#33454a"/>
+<path d="M60.6 64v4" stroke="#33454a"/>
+<path d="M65.4 64v4" stroke="#33454a"/>
+<path d="M70.2 64v4" stroke="#33454a"/>
+<path d="M75.0 64v11" stroke="#33454a"/>
+<text x="75" y="94" text-anchor="middle">2</text><text x="75" y="119" text-anchor="middle">20</text>
+<path d="M79.8 64v4" stroke="#33454a"/>
+<path d="M84.6 64v4" stroke="#33454a"/>
+<path d="M89.4 64v4" stroke="#33454a"/>
+<path d="M94.2 64v4" stroke="#33454a"/>
+<path d="M99.0 64v7" stroke="#33454a"/>
+<path d="M103.8 64v4" stroke="#33454a"/>
+<path d="M108.6 64v4" stroke="#33454a"/>
+<path d="M113.4 64v4" stroke="#33454a"/>
+<path d="M118.2 64v4" stroke="#33454a"/>
+<path d="M123.0 64v11" stroke="#33454a"/>
+<text x="123" y="94" text-anchor="middle">3</text><text x="123" y="119" text-anchor="middle">30</text>
+<path d="M127.8 64v4" stroke="#33454a"/>
+<path d="M132.6 64v4" stroke="#33454a"/>
+<path d="M137.4 64v4" stroke="#33454a"/>
+<path d="M142.2 64v4" stroke="#33454a"/>
+<path d="M147.0 64v7" stroke="#33454a"/>
+<path d="M151.8 64v4" stroke="#33454a"/>
+<path d="M156.6 64v4" stroke="#33454a"/>
+<path d="M161.4 64v4" stroke="#33454a"/>
+<path d="M166.2 64v4" stroke="#33454a"/>
+<path d="M171.0 64v11" stroke="#33454a"/>
+<text x="171" y="94" text-anchor="middle">4</text><text x="171" y="119" text-anchor="middle">40</text>
+<path d="M175.8 64v4" stroke="#33454a"/>
+<path d="M180.6 64v4" stroke="#33454a"/>
+<path d="M185.4 64v4" stroke="#33454a"/>
+<path d="M190.2 64v4" stroke="#33454a"/>
+<path d="M195.0 64v7" stroke="#33454a"/>
+<path d="M199.8 64v4" stroke="#33454a"/>
+<path d="M204.6 64v4" stroke="#33454a"/>
+<path d="M209.4 64v4" stroke="#33454a"/>
+<path d="M214.2 64v4" stroke="#33454a"/>
+<path d="M219.0 64v11" stroke="#33454a"/>
+<text x="219" y="94" text-anchor="middle">5</text><text x="219" y="119" text-anchor="middle">50</text>
+<path d="M223.8 64v4" stroke="#33454a"/>
+<path d="M228.6 64v4" stroke="#33454a"/>
+<path d="M233.4 64v4" stroke="#33454a"/>
+<path d="M238.2 64v4" stroke="#33454a"/>
+<path d="M243.0 64v7" stroke="#33454a"/>
+<path d="M247.8 64v4" stroke="#33454a"/>
+<path d="M252.6 64v4" stroke="#33454a"/>
+<path d="M257.4 64v4" stroke="#33454a"/>
+<path d="M262.2 64v4" stroke="#33454a"/>
+<path d="M267.0 64v11" stroke="#33454a"/>
+<text x="267" y="94" text-anchor="middle">6</text><text x="267" y="119" text-anchor="middle">60</text>
+<path d="M271.8 64v4" stroke="#33454a"/>
+<path d="M276.6 64v4" stroke="#33454a"/>
+<path d="M281.4 64v4" stroke="#33454a"/>
+<path d="M286.2 64v4" stroke="#33454a"/>
+<path d="M291.0 64v7" stroke="#33454a"/>
+<path d="M295.8 64v4" stroke="#33454a"/>
+<path d="M300.6 64v4" stroke="#33454a"/>
+<path d="M305.4 64v4" stroke="#33454a"/>
+<path d="M310.2 64v4" stroke="#33454a"/>
+<path d="M315.0 64v11" stroke="#33454a"/>
+<text x="315" y="94" text-anchor="middle">7</text><text x="315" y="119" text-anchor="middle">70</text>
+<path d="M319.8 64v4" stroke="#33454a"/>
+<path d="M324.6 64v4" stroke="#33454a"/>
+<path d="M329.4 64v4" stroke="#33454a"/>
+<path d="M334.2 64v4" stroke="#33454a"/>
+<path d="M339.0 64v7" stroke="#33454a"/>
+<path d="M343.8 64v4" stroke="#33454a"/>
+<path d="M348.6 64v4" stroke="#33454a"/>
+<path d="M353.4 64v4" stroke="#33454a"/>
+<path d="M358.2 64v4" stroke="#33454a"/>
+<path d="M363.0 64v11" stroke="#33454a"/>
+<text x="363" y="94" text-anchor="middle">8</text><text x="363" y="119" text-anchor="middle">80</text>
+<text x="385" y="94">cm</text><text x="385" y="119">mm</text>
+<path d="M75 128v5h48v-5" stroke="#315d69" stroke-width="2" fill="none"/>
+<text x="24" y="167">2–3 cm 사이를 확대하면</text>
+<rect x="32" y="184" width="35" height="22" fill="#cbdfe2"/>
+<rect x="67" y="184" width="35" height="22" fill="#f1f4f4"/>
+<rect x="102" y="184" width="35" height="22" fill="#cbdfe2"/>
+<rect x="137" y="184" width="35" height="22" fill="#f1f4f4"/>
+<rect x="172" y="184" width="35" height="22" fill="#cbdfe2"/>
+<rect x="207" y="184" width="35" height="22" fill="#f1f4f4"/>
+<rect x="242" y="184" width="35" height="22" fill="#cbdfe2"/>
+<rect x="277" y="184" width="35" height="22" fill="#f1f4f4"/>
+<rect x="312" y="184" width="35" height="22" fill="#cbdfe2"/>
+<rect x="347" y="184" width="35" height="22" fill="#f1f4f4"/>
+<path d="M32 183v26" stroke="#33454a"/>
+<path d="M67 183v26" stroke="#33454a"/>
+<path d="M102 183v26" stroke="#33454a"/>
+<path d="M137 183v26" stroke="#33454a"/>
+<path d="M172 183v26" stroke="#33454a"/>
+<path d="M207 183v26" stroke="#33454a"/>
+<path d="M242 183v26" stroke="#33454a"/>
+<path d="M277 183v26" stroke="#33454a"/>
+<path d="M312 183v26" stroke="#33454a"/>
+<path d="M347 183v26" stroke="#33454a"/>
+<path d="M382 183v26" stroke="#33454a"/>
+<path d="M32 207h350" stroke="#33454a"/><text x="32" y="232">20 mm</text><text x="382" y="232" text-anchor="end">30 mm</text><text x="207" y="253" text-anchor="middle">한 칸은 1 mm</text>
+</g></svg>

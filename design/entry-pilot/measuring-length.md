@@ -22,4 +22,4 @@
 
 ### 집필 기록
 
-입문부 순서를 시험하는 초안. 기존 [측정과 단위](../../content/f-measure/lesson.md)와 [단원 대조 기록](../../content/f-measure/check.md)을 참조했다. 그림은 이 원고를 위해 직접 그렸다. 다음 수업에서는 같은 막대를 그대로 두고 한 칸을 더 작은 단위로 나눈다.
+입문부 순서를 시험하는 초안. 기존 [측정과 단위](../../content/f-measure/lesson.md)와 [단원 대조 기록](../../content/f-measure/check.md)을 참조했다. 그림은 이 원고를 위해 직접 그렸다. [다음 수업](reading-centimetres-and-millimetres.md)에서는 같은 막대를 그대로 두고 한 칸을 더 작은 단위로 나눈다.
