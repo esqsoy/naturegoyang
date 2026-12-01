@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="279" viewBox="0 0 460 279" role="img" aria-labelledby="title desc">
+  <title id="title">구슬이 지나간 길과 처음·나중 위치</title>
+  <desc id="desc">같은 자에서 2에서 7로, 이어 7에서 5로 간다. 아래에는 처음 2와 나중 5를 바로 이은 화살표가 있다. 수평 위치만 눈금을 나타낸다.</desc>
+  <rect width="460" height="279" rx="8" fill="#faf9f5"/>
+  <g font-family="Noto Sans CJK KR, sans-serif" fill="#142f39">
+    <text x="20" y="27" font-size="16" font-weight="bold">실제로 굴러간 길</text>
+    <text x="21" y="65" font-size="15">① 갈 때</text>
+    <text x="21" y="106" font-size="15">② 돌아올 때</text>
+    <text x="427" y="157" font-size="14">cm</text>
+    <text x="20" y="209" font-size="16" font-weight="bold">처음과 나중 위치만 이으면</text>
+    <text x="139" y="267" font-size="14" text-anchor="middle">출발</text>
+    <text x="277" y="267" font-size="14" text-anchor="middle">도착</text>
+  </g>
+  <g stroke="#9caeb1" stroke-width="1" stroke-dasharray="3 4" fill="none">
+    <path d="M139 65V129 M369 65V129 M277 106V129 M139 167V190 M277 167V190 M139 214V236 M277 214V236"/>
+  </g>
+  <g stroke="#34545d" fill="none">
+    <path d="M88 132H420"/>
+    <path d="M93 128v10 M139 128v10 M185 128v10 M231 128v10 M277 128v10 M323 128v10 M369 128v10 M415 128v10"/>
+  </g>
+  <g fill="#142f39" font-family="Noto Sans CJK KR, sans-serif" font-size="16" text-anchor="middle">
+    <text x="93" y="158">1</text>
+    <text x="139" y="158">2</text>
+    <text x="185" y="158">3</text>
+    <text x="231" y="158">4</text>
+    <text x="277" y="158">5</text>
+    <text x="323" y="158">6</text>
+    <text x="369" y="158">7</text>
+    <text x="415" y="158">8</text>
+  </g>
+  <g fill="#17596c" stroke="#17596c">
+    <circle cx="139" cy="60" r="3.5"/><path d="M139 60H358" stroke-width="4"/><path d="M369 60l-12 -7v14z"/>
+    <circle cx="369" cy="101" r="3.5"/><path d="M369 101H288" stroke-width="4"/><path d="M277 101l12 -7v14z"/>
+  </g>
+  <g fill="#97472b" stroke="#97472b">
+    <circle cx="139" cy="238" r="3.5"/><path d="M139 238H266" stroke-width="4"/><path d="M277 238l-12 -7v14z"/>
+  </g>
+</svg>
