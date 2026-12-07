@@ -466,7 +466,10 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math; font-s
 .toc-row.on{background:var(--surface-2); font-weight:700}
 .toc-n{font-size:12px; color:var(--ink-3)}
 .toc-s{font-size:12px; color:var(--ink-3)}
-.rd-body{flex:1}
+.rd-body{flex:1;min-width:0;max-width:100%}
+.rd-body:not(:has(.unit-examples)){overflow-x:auto}
+.rd-body .md .katex{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto}
+.rd-body .md .math-block .katex{display:block}
 .rd-sub{font:700 calc(17.5px * var(--fs))/1.45 var(--font-ui); margin:0 0 14px}
 .rd-check .cb-q{font-size:calc(19px * var(--fs)); margin:10px 0 18px}
 .reader{padding-bottom:22px}
@@ -626,9 +629,6 @@ summary{cursor:pointer; font-weight:600; font-size:14px; color:var(--ink-2)}
 .prefs .card p{margin:0 0 12px; color:var(--ink-2); font-size:14px}
 @media (prefers-reduced-motion: reduce){ .spin{animation-duration:3s} .tile{transition:none} button.tile:hover{transform:none} }
 .unit-examples{margin-bottom:18px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
-.ex-choices{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
-.ex-choices button{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink-2);padding:8px 12px;font:600 14px var(--font-ui);min-height:42px}
-.ex-choices button[aria-pressed=true]{background:#165e54;color:#fff;border-color:#165e54}
 .ex-content{padding-bottom:18px;border-bottom:1px solid var(--line)}
 .ex-content p,.ex-content figure{margin:1em 0}
 .ex-content figure img{max-width:100%;height:auto;display:block;margin:auto}
@@ -640,12 +640,15 @@ summary{cursor:pointer; font-weight:600; font-size:14px; color:var(--ink-2)}
 .ex-content .term{white-space:nowrap}
 .ex-content .frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.4}
 .ex-content .frac span:first-child{border-bottom:1px solid}
-@media(max-width:390px){.ex-choices button{font-size:13px;padding:6px 8px}.ex-content #rulelab{margin-inline:-10px}.ex-content #rulelab .buttons{padding-inline:5px;gap:4px}.ex-content #rulelab button{padding-inline:5px;font-size:14px}}
+@media(max-width:390px){.ex-content #rulelab{margin-inline:-10px}.ex-content #rulelab .buttons{padding-inline:5px;gap:4px}.ex-content #rulelab button{padding-inline:5px;font-size:14px}}
 .study-grid>*{min-width:0}
 .ex-content #rulelab .hint{color:#173e40;font-size:15px}
 .ex-content .rd-sub{text-wrap:balance}
 @media(max-width:560px){.stepper{justify-content:space-between;gap:3px}.stepper li+li::before{display:none}.stepper button{padding:4px 0;gap:3px}}
 .ex-ask{display:none}
+.rd-top .ex-ask{margin:0}
+.rd-top .eyebrow{margin:0}
+@media(max-width:440px){.rd-nav{gap:6px}.rd-nav .rd-prev{width:34%;padding-inline:4px}.rd-nav .rd-next{width:64%;padding-inline:4px}.rd-top .rd-tools{gap:6px}.rd-top .ex-ask{font-size:12px}}
 @media(max-width:980px){.ex-ask{display:inline-block;margin:0 0 12px}.study-side{scroll-margin-top:100px}}
 </style>
 
@@ -2146,60 +2149,40 @@ if(key=="cube"){
 /* STUDY EXAMPLES END */
 const examplesByUnit={'f-measure':['length','units','cube'],'f-method':['research'],'p-motion':['motion']};
 const exampleNames={length:'길이',units:'단위 환산',cube:'겉넓이와 부피',research:'구슬 사진',motion:'이동 거리와 변위'};
-function exampleSlot(sv){
-  return examplesByUnit[sv.id] && sv.lesson.state==='done' ? '<div class="unit-examples"></div>' : '';
+function openingKey(sv){
+  const R=sv.reader;
+  return R&&!R.whole&&!R.toc?examplesByUnit[sv.id]?.[R.i]||'':'';
 }
-// Keep the actual DOM through dwell timers, chapter navigation and sidebar updates.
 function mountExamples(){
-  const sv=UI.study, slot=document.querySelector('#lesson-pane .unit-examples');
-  if(!slot||!sv)return;
-  if(sv.examples){slot.replaceWith(sv.examples);return;}
-  const keys=examplesByUnit[sv.id];
-  sv.examples=slot;
-  const controls=document.createElement('div'), panel=document.createElement('div');
-  controls.className='ex-choices';panel.className='ex-content';
+  const sv=UI.study,slot=document.querySelector('#lesson-pane .unit-examples');
+  if(!sv||!slot)return;
+  const key=openingKey(sv);
   const ask=document.createElement('button');
   ask.type='button';ask.className='linkbtn ex-ask';ask.textContent='질문과 메모 ↓';
+  document.querySelector('#reader .rd-tools').prepend(ask);
   ask.onclick=()=>{document.querySelector('.study-side')?.scrollIntoView({block:'start'});document.getElementById('chat-input')?.focus({preventScroll:true})};
-  slot.append(controls,ask,panel);
-  const nodes=new Map();
-  function show(key){
-    sv.exampleKey=key;
-    for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.example===key));
-    panel.replaceChildren(); panel.hidden=!key;
-    if(!key)return;
-    if(nodes.has(key)){panel.append(nodes.get(key));return;}
-    const node=document.createElement('section');
-    node.dataset.scene=key;
-    node.innerHTML=exampleHTML[key];
-    panel.append(node);nodes.set(key,node);
-    startExample(key);
-    const back=document.createElement('button');
-    back.type='button';back.className='linkbtn';
-    back.textContent='단원 설명 이어 읽기';
-    const bridge=document.createElement('p');
-    bridge.textContent={
-      length:'친구에게 같은 길이의 선을 그려 달라고 할 때 썼던 cm를 떠올려 봐. 길이 말고 시간이나 질량을 잴 때는 어떤 단위를 함께 쓰기로 했을까?',
-      units:'cm와 mm는 둘 다 미터를 기준으로 붙인 이름이야. 단위 이름 앞에 붙은 말에서 한 칸의 크기를 어떻게 알아낼 수 있을까?',
-      cube:'한 변은 cm, 한 면의 넓이는 cm², 블록의 부피는 cm³로 썼지. 길이의 단위 하나에서 어떻게 다른 단위들이 생기는지 살펴보자.',
-      research:'사진에 찍힌 사실과 사진 사이에 일어났으리라 추측한 일을 구별했지. 이번에는 두 설명을 가려낼 실험을 어떻게 설계할지 살펴보자.',
-      motion:'이제 구슬의 위치를 시간에 따라 그래프로 그려 보자. 구슬이 돌아선 순간은 그래프에 어떻게 나타날까?'
-    }[key];
-    node.append(bridge);
-    back.onclick=()=>{show('');controls.lastChild.focus({preventScroll:true});controls.scrollIntoView({block:'center'})};
-    node.append(back);
-    document.dispatchEvent(new CustomEvent('study-example',{detail:{key,node}}));
-  }
-  for(const key of [...keys,'']){
-    const b=document.createElement('button');
-    b.type='button';b.dataset.example=key;b.textContent=exampleNames[key]||'단원 설명';
-    b.onclick=()=>show(key);controls.append(b);
-  }
-  show(keys[0]);
+  const cache=sv.scenes ||= new Map();
+  if(cache.has(key)){slot.replaceWith(cache.get(key));return}
+  cache.set(key,slot);
+  const node=document.createElement('section');
+  node.className='ex-content';node.dataset.scene=key;
+  node.innerHTML=exampleHTML[key];
+  slot.append(node);
+  startExample(key);
+  const bridge=document.createElement('p');
+  bridge.textContent={
+    length:'친구도 자를 꺼내서 5 cm 길이의 선을 그었어. 그런데 친구가 센 칸 수는 우리와 달랐대. 어떻게 된 걸까?',
+    units:'자의 한 칸을 열 칸으로 나눠도 막대의 길이는 그대로였지. 그럼 정육면체를 여덟 조각으로 나누면 겉넓이도 그대로일까?',
+    cube:'한 변은 cm, 한 면의 넓이는 cm², 블록의 부피는 cm³로 썼지. 이제 길이의 단위 하나에서 어떻게 다른 단위들이 생기는지 살펴보자.',
+    research:'사진에 찍힌 사실과 사진 사이에 일어났으리라 추측한 일을 구별했지. 이번에는 두 설명을 가려낼 실험을 어떻게 설계할지 살펴보자.',
+    motion:'이제 구슬의 위치를 시간에 따라 그래프로 그려 보자. 구슬이 돌아선 순간은 그래프에 어떻게 나타날까?'
+  }[key];
+  node.append(bridge);
+  document.dispatchEvent(new CustomEvent('study-example',{detail:{key,node}}));
 }
 function activeExample(sv){
-  if(!sv.exampleKey||!sv.examples?.isConnected||sv!==UI.study)return null;
-  const node=sv.examples.querySelector('[data-scene]');
+  if(sv!==UI.study||!openingKey(sv))return null;
+  const node=document.querySelector('#lesson-pane [data-scene]');
   if(!node)return null;
   const title=node.querySelector('h3').textContent;
   const ends=[...node.querySelectorAll('.edge')].map(t=>t.textContent);
@@ -2319,7 +2302,13 @@ function withBooks(u, chunks){
   chunks.forEach((c,j)=>{ out.push(c); for(const k of (at[j]||[])) out.push({type:'book', o:k, sec:'교재 문제', sub:'', grp:'book|'+k, body:'', q:'', a:''}); });
   return out;
 }
-const readChunks=sv=>withBooks(sv.id, chunkLesson(sv.lesson.md));
+function readChunks(sv){
+  const opening=(examplesByUnit[sv.id]||[]).map(key=>({
+    type:'scene',key,sec:exampleNames[key],sub:'',grp:'scene|'+key,body:key
+  }));
+  const body=withBooks(sv.id,chunkLesson(sv.lesson.md));
+  return opening.concat(body);
+}
 /* 예제를 그 목표 자리로(26.11.26, 26.11.26 플레이테스트 "예제가 단원 끝에 몰려 목표별 교재 문제를 예제보다 먼저 푼다").
    설명의 '## 예제'에서 제목 줄 끝에 {목표 k}가 붙은 예제는 목표 k 절의 끝(점검 뒤)으로 옮겨 읽는다. 그래서 목표 k의 교재 문제 장이
    그 예제 뒤에 온다(설명 → 점검 → 예제 → 교재 문제). 태그가 없는 예제는 예전처럼 '## 예제'에 남는다. 저장소의 글은 그대로이고 읽을 때만 옮긴다. */
@@ -2585,7 +2574,8 @@ function readerHTML(sv){
   const reach=j=>R.free||j<=R.max;
   const segs=chunks.map((x,j)=>`<button type="button" class="seg ${j<R.i?'done':j===R.i?'cur':reach(j)?'seen':''}${x.type==='check'?' chk':x.type==='book'?' bk':''}${x.type==='check'&&R.passed[j]||x.type==='book'&&objGate(sv.id,x.o)?' ok':''}" data-act="rd-go" data-i="${j}" title="${j+1}장${x.type==='check'?' · 점검':x.type==='book'?` · 교재 문제(목표 ${x.o})`:''}"${reach(j)&&j!==R.i?'':' disabled'}><span class="sr">${j+1}장으로</span></button>`).join('')+(streaming?'<i class="more"></i>':'');
   let body;
-  if(c.type==='book') body=objBookHTML(sv,c,isNew);
+  if(c.type==='scene') body='<div class="unit-examples"></div>';
+  else if(c.type==='book') body=objBookHTML(sv,c,isNew);
   else if(c.type==='check'){
     const done=R.passed[R.i]||!isNew;
     body=`<div class="rd-check"><p class="eyebrow">점검${c.sub?` · ${esc(c.sub)}`:''}</p><div class="cb-q md">${md(c.q)}</div>${
@@ -2595,15 +2585,15 @@ function readerHTML(sv){
   } else {
     /* 학습 목표는 옆 칸 대신 그 절의 첫 장 제목 아래에 녹인다(26.11.18 영신 "학습목표는 녹이고"). */
     const ok=c.sec==='원리'&&c.sub&&(R.i===0||chunks[R.i-1].sub!==c.sub)?objOfChunk(chunks)(c):0, ot=ok&&NODE[sv.id]?.obj[ok-1];
-    body=`${c.sub?`<h3 class="rd-sub">${inl(c.sub)}</h3>`:''}${ot?`<p class="rd-obj"><b>목표 ${ok}</b>${esc(ot)}</p>`:''}<div class="md${c.sec==='요약'?' sum':''}">${cfHTML(sv,c,complete&&isNew)}</div>${R.i===0&&NODE[sv.id]?previewHTML(NODE[sv.id],L.md):''}`;
+    body=`${c.sub?`<h3 class="rd-sub">${inl(c.sub)}</h3>`:''}${ot?`<p class="rd-obj"><b>목표 ${ok}</b>${esc(ot)}</p>`:''}<div class="md${c.sec==='요약'?' sum':''}">${cfHTML(sv,c,complete&&isNew)}</div>${R.i===(examplesByUnit[sv.id]?.length||0)&&NODE[sv.id]?previewHTML(NODE[sv.id],L.md):''}`;
   }
-  const label=!complete?'쓰는 중…':last?'암기로 →':'다음 →';
+  const label=!complete?'쓰는 중…':last?'암기로 →':c.type==='scene'?'다음 · '+(chunks[R.i+1]?.sec||'본문')+' →':'다음 →';
   const fill=wait>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches?`<span class="rd-fill" style="animation-duration:${dw}s;animation-delay:-${el.toFixed(2)}s"></span>`:'';
   const r=rec(sv.id)||{};
   return `<div class="reader" id="reader">
     <div class="rd-top"><span class="eyebrow" style="margin:0">${R.toc?'목차':esc(c.sec||'설명')}</span><span class="rd-tools"><button type="button" class="linkbtn" data-act="rd-toc">${R.toc?'목차 닫기':'목차'}</button>${(R.free||r.rd)?'<button type="button" class="linkbtn" data-act="rd-whole">전체 보기</button>':''}${L.state==='done'&&ENV.sample&&!STORED.has(`lessons/${sv.id}`)?'<button type="button" class="linkbtn" data-act="regen">다시 쓰기</button>':''}<span class="mono rd-count">${R.i+1} / ${N}${streaming?'+':''}</span></span></div>
     <div class="rd-bar" role="group" aria-label="장 이동">${segs}</div>
-    <div class="rd-body">${R.toc?tocHTML(chunks,R):(R.i===0?exampleSlot(sv):'')+body}</div>
+    <div class="rd-body">${R.toc?tocHTML(chunks,R):body}</div>
   </div>
   <div class="reader-spacer" aria-hidden="true"></div>
   <div class="rd-navbar"><div class="rd-navin"><div class="rd-nav"><button type="button" class="btn ghost rd-prev" data-act="rd-prev"${R.i===0?' disabled':''}>← 이전 장</button><button type="button" class="btn primary rd-next" data-act="rd-next"${canNext?'':' disabled'} aria-label="${wait>0?'읽을 시간이 지나면 켜져':label}">${fill}<span class="rd-lbl">${label}</span></button></div></div></div>`;
@@ -2623,7 +2613,7 @@ function tocHTML(chunks,R){
 }
 function wholeHTML(sv){
   return `<div class="rd-top" style="margin-bottom:16px"><span class="eyebrow" style="margin:0">전체 보기</span><span class="rd-tools"><button type="button" class="linkbtn" data-act="rd-whole">한 장씩 보기</button></span></div>
-  ${exampleSlot(sv)}<div class="md" id="lesson-body">${md(sv.lesson.md)}</div>
+  <div class="md" id="lesson-body">${md(sv.lesson.md)}</div>
   <div class="lesson-foot"><button type="button" class="btn primary" data-act="step" data-step="cards">암기로 →</button></div>`;
 }
 function scrollToReader(){ const el=$('#reader'); if(!el) return; const top=el.getBoundingClientRect().top; if(top<70||top>window.innerHeight*0.4) window.scrollTo({top:Math.max(0,top+window.scrollY-80)}); }
@@ -2677,9 +2667,9 @@ async function ensureChecks(sv){
     const flushCheck=()=>{ if(pending){ const x=find(pending); if(x) out.push('','#### 점검',`**Q.** ${x.q}`,`**A.** ${x.a}`,''); pending=null; } };
     for(const line of L.md.split('\n')){ const m=line.match(/^(#{2,3})\s+(.+)$/); if(m){ flushCheck(); if(m[1]==='###') pending=m[2].trim(); } out.push(line); }
     flushCheck();
-    const before=withBooks(sv.id,chunkLesson(L.md)), R=sv.reader, cur=R?before[R.i]:null, top=R?before[Math.min(R.max,before.length-1)]:null;
+    const before=readChunks(sv), R=sv.reader, cur=R?before[R.i]:null, top=R?before[Math.min(R.max,before.length-1)]:null;
     L.md=out.join('\n'); putLesson(sv.id,L.md);
-    if(R&&cur){ const after=withBooks(sv.id,chunkLesson(L.md)), at=x=>x?after.findIndex(c=>c.type===x.type&&c.body===x.body&&c.q===x.q):-1; const i=at(cur), mx=at(top); if(i>=0){ R.shown={[i]:R.shown[R.i]}; R.i=i; R.max=Math.max(i,mx); } }
+    if(R&&cur){ const after=readChunks(sv), at=x=>x?after.findIndex(c=>c.type===x.type&&c.body===x.body&&c.q===x.q):-1; const i=at(cur), mx=at(top); if(i>=0){ R.shown={[i]:R.shown[R.i]}; R.i=i; R.max=Math.max(i,mx); } }
     if(UI.study===sv) paintLesson();
   }catch(e){}
   finally{ sv.checksBusy=false; }
@@ -3985,7 +3975,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='chat-input'){ e.preventDefault(); $('#chat-form').requestSubmit(); return; }
   const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   const rdOn=UI.view==='study'&&UI.study?.step==='lesson'&&UI.study.reader&&!UI.study.reader.whole;
-  if(rdOn&&!inField&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+  if(rdOn&&!document.querySelector('dialog[open]')&&!inField&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
     if(e.key==='ArrowLeft'){ e.preventDefault(); rdPrev(); return; }
     if(e.key==='ArrowRight'||((e.key===' '||e.key==='Enter')&&!/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName))){ e.preventDefault(); const b=$('.rd-next'); if(b&&!b.disabled) rdNext(); return; }
   }

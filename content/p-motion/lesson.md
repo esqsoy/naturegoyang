@@ -22,7 +22,7 @@ $$\vec v_{\rm avg}=\frac{\Delta\vec r}{\Delta t},\qquad \text{평균 속력}=\fr
 
 #### 통상
 
-**순간 속도**(瞬間速度, instantaneous velocity)는 $\Delta t\to0$일 때 평균 속도의 극한, 곧 위치벡터의 시간에 대한 도함수이다. 그냥 '속도'라 하면 순간 속도를 뜻하고, 속력은 속도의 크기 $|\vec v|$이다. 이것은 [[f-vdiff|#]]의 속도 벡터 $\vec r\,'(t)$를 물리량으로 읽은 것이고, [[f-deriv|#]]에서 직선 운동으로 정의한 속도와 속력을 평면과 공간으로 넓힌 것이다. 계산은 성분마다 미분하면 된다.
+**순간 속도**(瞬間速度, instantaneous velocity)는 $\Delta t\to0$일 때 평균 속도의 극한, 곧 위치벡터의 시간에 대한 도함수이다. 그냥 '속도'라 하면 순간 속도를 뜻하고, 속력은 속도의 크기 $|\vec v|$이다. 이것은 [[f-vdiff|#]]의 속도 벡터 ${\vec r}'(t)$를 물리량으로 읽은 것이고, [[f-deriv|#]]에서 직선 운동으로 정의한 속도와 속력을 평면과 공간으로 넓힌 것이다. 계산은 성분마다 미분하면 된다.
 
 $$\vec v=\lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t}=\frac{d\vec r}{dt}=\frac{dx}{dt}\hat\imath+\frac{dy}{dt}\hat\jmath+\frac{dz}{dt}\hat k$$
 
