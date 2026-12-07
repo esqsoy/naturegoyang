@@ -625,6 +625,28 @@ summary{cursor:pointer; font-weight:600; font-size:14px; color:var(--ink-2)}
 .prefs h2{font:700 17px/1.3 var(--font-ui); margin:0 0 6px}
 .prefs .card p{margin:0 0 12px; color:var(--ink-2); font-size:14px}
 @media (prefers-reduced-motion: reduce){ .spin{animation-duration:3s} .tile{transition:none} button.tile:hover{transform:none} }
+.unit-examples{margin-bottom:18px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.ex-choices{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
+.ex-choices button{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink-2);padding:8px 12px;font:600 14px var(--font-ui);min-height:42px}
+.ex-choices button[aria-pressed=true]{background:#165e54;color:#fff;border-color:#165e54}
+.ex-content{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ex-content p,.ex-content figure{margin:1em 0}
+.ex-content figure img{max-width:100%;height:auto;display:block;margin:auto}
+.ex-content h2{font-size:1.18em;margin-top:22px}
+.ex-content details{padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.ex-content summary{font-weight:600;color:#166459;cursor:pointer}
+.ex-content blockquote{margin:16px 0;padding:6px 14px;border-left:3px solid #166459}
+.ex-content .formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#edf5f2;border-radius:10px;padding:12px}
+.ex-content .term{white-space:nowrap}
+.ex-content .frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.4}
+.ex-content .frac span:first-child{border-bottom:1px solid}
+@media(max-width:390px){.ex-choices button{font-size:13px;padding:6px 8px}.ex-content #rulelab{margin-inline:-10px}.ex-content #rulelab .buttons{padding-inline:5px;gap:4px}.ex-content #rulelab button{padding-inline:5px;font-size:14px}}
+.study-grid>*{min-width:0}
+.ex-content #rulelab .hint{color:#173e40;font-size:15px}
+.ex-content .rd-sub{text-wrap:balance}
+@media(max-width:560px){.stepper{justify-content:space-between;gap:3px}.stepper li+li::before{display:none}.stepper button{padding:4px 0;gap:3px}}
+.ex-ask{display:none}
+@media(max-width:980px){.ex-ask{display:inline-block;margin:0 0 12px}.study-side{scroll-margin-top:100px}}
 </style>
 
 <header class="topbar"><div class="topbar-in">
@@ -1966,6 +1988,203 @@ function studyView(){
   const body=sv.step==='lesson'?lessonStep(sv,n):sv.step==='cards'?cardsStep(sv,n):sv.step==='quiz'?quizStep(sv,n):sv.step==='book'?bookStep(sv,n):resultStep(sv,n);
   return head+body;
 }
+/* STUDY EXAMPLES BEGIN */
+const exampleHTML = {
+ "length": "<h3 class=\"rd-sub\">눈금 0이 지워진 자로도 길이를 잴 수 있을까?<\/h3>\n<p>오래 쓰던 자를 꺼냈더니 눈금 0이 지워졌어. 막대의 왼쪽 끝을 눈금 2에 맞추니 오른쪽 끝이 눈금 7에 와. 막대의 길이는 얼마일까?<\/p>\n<figure><img alt=\"같은 막대를 자와 나란히 놓았다. 위 그림에서 막대는 눈금 2부터 7까지, 아래 그림에서는 눈금 4부터 9까지 걸쳐 있다. 한 칸은 1 cm다.\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMTY2IiB2aWV3Qm94PSIwIDAgNTIwIDE2NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPuqwmeydgCDrp4nrjIDsnZgg65GQIOuBneqzvCDsnpDsnZgg64iI6riIPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+MSBjbSDqsITqsqnsnZgg7J6QLiDqsJnsnYAg6ri47J207J2YIOunieuMgOqwgCDssqsg7J6l66m07J2AIDLsl5DshJwgN+q5jOyngCwg65GY7Ke464qUIDTsl5DshJwgOeq5jOyngCDqsbjss5Ag7J6I64ukLjwvZGVzYz48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE2NiIgZmlsbD0id2hpdGUiLz48ZyBmaWxsPSIjMjAyNzJhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNNTUgNDNINDY0Ii8+PHJlY3QgeD0iMTA4IiB5PSIyMiIgd2lkdGg9IjIxNSIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iIzM1NWY3NCIvPjxwYXRoIHN0cm9rZT0iIzM1NWY3NCIgZD0iTTEwOCAzMVY0MyIvPjxwYXRoIHN0cm9rZT0iIzM1NWY3NCIgZD0iTTMyMyAzMVY0MyIvPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTY1IDM5djEyIi8+PHRleHQgeD0iNjUiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTEwOCAzOXYxMiIvPjx0ZXh0IHg9IjEwOCIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMTUxIDM5djEyIi8+PHRleHQgeD0iMTUxIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0xOTQgMzl2MTIiLz48dGV4dCB4PSIxOTQiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTIzNyAzOXYxMiIvPjx0ZXh0IHg9IjIzNyIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMjgwIDM5djEyIi8+PHRleHQgeD0iMjgwIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0zMjMgMzl2MTIiLz48dGV4dCB4PSIzMjMiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj43PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTM2NiAzOXYxMiIvPjx0ZXh0IHg9IjM2NiIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNNDA5IDM5djEyIi8+PHRleHQgeD0iNDA5IiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik00NTIgMzl2MTIiLz48dGV4dCB4PSI0NTIiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD48dGV4dCB4PSI0ODciIHk9IjY4Ij5jbTwvdGV4dD48L2c+PGcgZmlsbD0iIzIwMjcyYSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTU1IDEyMEg0NjQiLz48cmVjdCB4PSIxOTQiIHk9Ijk5IiB3aWR0aD0iMjE1IiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjMzU1Zjc0Ii8+PHBhdGggc3Ryb2tlPSIjMzU1Zjc0IiBkPSJNMTk0IDEwOFYxMjAiLz48cGF0aCBzdHJva2U9IiMzNTVmNzQiIGQ9Ik00MDkgMTA4VjEyMCIvPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTY1IDExNnYxMiIvPjx0ZXh0IHg9IjY1IiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMTA4IDExNnYxMiIvPjx0ZXh0IHg9IjEwOCIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTE1MSAxMTZ2MTIiLz48dGV4dCB4PSIxNTEiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0xOTQgMTE2djEyIi8+PHRleHQgeD0iMTk0IiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMjM3IDExNnYxMiIvPjx0ZXh0IHg9IjIzNyIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTI4MCAxMTZ2MTIiLz48dGV4dCB4PSIyODAiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0zMjMgMTE2djEyIi8+PHRleHQgeD0iMzIzIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjc8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMzY2IDExNnYxMiIvPjx0ZXh0IHg9IjM2NiIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTQwOSAxMTZ2MTIiLz48dGV4dCB4PSI0MDkiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik00NTIgMTE2djEyIi8+PHRleHQgeD0iNDUyIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0Pjx0ZXh0IHg9IjQ4NyIgeT0iMTQ1Ij5jbTwvdGV4dD48L2c+PC9zdmc+Cg==\"><\/figure>\n<section id=\"rulelab\" aria-label=\"막대와 자를 움직여 길이 재기\" hidden>\n<style>\n#rulelab{margin:18px 0;background:#fff;border:1px solid #d3dfda;border-radius:16px;overflow:hidden;color:#173e40;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}\n#rulelab .hint{margin:0;padding:13px 14px 0}\n#rulelab svg{display:block;width:100%;max-width:510px;margin:auto;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}\n#rulelab [data-grab]{cursor:grab;touch-action:pan-y pinch-zoom}\n#rulelab [data-grab]:active{cursor:grabbing}\n#rulelab .buttons{display:flex;align-items:center;gap:6px;padding:8px 10px 11px}\n#rulelab button{min-height:44px;min-width:44px;background:#edf4f0;color:#13594e;border:none;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;padding:5px 9px}\n#rulelab button:disabled{opacity:.38;cursor:default}\n#rulelab .check{flex:1;background:#145d55;color:white}\n#rulelab .reset{background:transparent;font-size:14px;padding:4px}\n#rulelab .arrow{font-size:20px}\n#rulelab output{display:block;text-align:center;background:#f0f6f3;border-top:1px solid #deebe5;padding:10px;font-size:16px}\n#rulelab output b{color:#12544f;font-size:19px}\n#rulelab .grabbed{filter:brightness(1.08)}\n#rulelab .edge{fill:#16594f;font-size:17px;font-weight:700}\n#rulelab .mark{fill:#574732;font-size:15px}\n#rulelab .hot{fill:#fff;font-weight:bold}\n<\/style>\n<p class=\"hint\">막대나 자를 좌우로 끌어 봐.<br><span>왼쪽 끝이 4에 오면 오른쪽 끝은?<\/span><\/p>\n<svg viewBox=\"0 0 360 177\" role=\"img\" aria-label=\"위에는 초록색 막대, 아래에는 한 칸이 1 cm인 자가 있어.\">\n<g data-grab=\"scale\">\n<rect width=\"360\" y=\"89\" height=\"83\" fill=\"transparent\"/>\n<g class=\"scale\">\n<rect x=\"-12\" y=\"94\" width=\"424\" height=\"65\" rx=\"6\" fill=\"#f6e4bf\" stroke=\"#d7b981\"/>\n<path d=\"M-5 101l10 6m-9 0 8 5\" stroke=\"#e5c998\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<g class=\"ticks\"><\/g>\n<\/g>\n<\/g>\n<g class=\"stick\" data-grab=\"bar\">\n<rect x=\"-10\" width=\"170\" height=\"89\" fill=\"transparent\"/>\n<path d=\"M0 65V98M150 65V98\" stroke=\"#17665c\" stroke-width=\"1.7\" stroke-dasharray=\"3 3\"/>\n<rect x=\"0\" y=\"31\" width=\"150\" height=\"43\" rx=\"5\" fill=\"#15685d\"/>\n<path d=\"M30 32v41M60 32v41M90 32v41M120 32v41\" stroke=\"#9ccfc2\" stroke-width=\"1.4\"/>\n<g class=\"count\" fill=\"white\" font-size=\"16\" text-anchor=\"middle\"><\/g>\n<text class=\"edge\" x=\"0\" y=\"23\" text-anchor=\"middle\"><\/text><text class=\"edge\" x=\"150\" y=\"23\" text-anchor=\"middle\"><\/text>\n<\/g>\n<text x=\"180\" y=\"173\" text-anchor=\"middle\" fill=\"#6a614d\" font-size=\"12\">한 칸은 1 cm<\/text>\n<\/svg>\n<div class=\"buttons\">\n<button class=\"arrow\" aria-label=\"막대를 왼쪽으로 한 칸\">←<\/button>\n<button class=\"arrow\" aria-label=\"막대를 오른쪽으로 한 칸\">→<\/button>\n<button class=\"check\" aria-expanded=\"false\" aria-controls=\"rule-result\">길이 확인<\/button>\n<button class=\"reset\">처음으로<\/button>\n<\/div>\n<output id=\"rule-result\" aria-live=\"polite\"><\/output>\n<\/section>\n\n\n<p>처음에는 눈금 2에서 7까지였지. 2에서 3까지가 한 칸이야. 거기서 7까지 가려면 몇 칸을 더 가야 할까?<\/p>\n<p>네 칸을 더 가면 돼. 처음 한 칸까지 합치면 다섯 칸이야. 양 끝을 포함해 눈금선은 여섯 개지만 그 사이는 다섯 칸이지.<\/p>\n<p>그림을 보지 못한 친구에게 전화로 이 막대만큼 긴 선을 그려 달라고 해 보자. “다섯 칸만큼 그으면 돼.” 친구는 모눈종이에 다섯 칸짜리 선을 그었어. 그 선은 막대와 길이가 같을까?<\/p>\n<p>모눈종이 한 칸이 자의 한 칸보다 작으면 선도 더 짧겠지. 친구에게는 <strong>한 칸이 얼마나 긴지<\/strong>도 알려 줘야 해.<\/p>\n<p>이 자의 한 칸은 1센티미터야. 센티미터는 줄여서 cm라고 써. 그러니까 이번에는 이렇게 말해 보자. “자로 <strong>5 cm<\/strong> 길이의 선을 그어 줘.”<\/p>\n<p>이번엔 막대를 가만히 두고 자를 왼쪽으로 밀어 봐. 막대 왼쪽 끝에 눈금 4가 오면 오른쪽 끝에는 눈금 9가 와. 자만 움직였는데 막대가 길어졌을 리는 없겠지?<\/p>\n<p>오른쪽으로 한 칸 갈 때마다 눈금에 적힌 수가 1씩 커져. 그러니 4에서 9까지 몇 칸을 갔는지 알려면 9에서 4를 빼면 돼. 위 그림에서도 마찬가지야. 7에서 2를 빼면 똑같이 5가 나와.<\/p>\n<p><strong>혼자 확인하기.<\/strong> 이번엔 같은 막대의 왼쪽 끝을 눈금 3에 맞췄어. 오른쪽 끝은 어느 눈금에 맞을까? 친구가 “오른쪽 끝에 적힌 숫자만 보면 길이를 알 수 있잖아”라고 해. 이 막대를 예로 들어 친구에게 설명해 봐.<\/p>\n<details><summary>푼 뒤 확인<\/summary>\n<p>눈금 3에서 오른쪽으로 다섯 칸을 가면 눈금 8이야. 친구 말대로 8 cm가 되려면 막대가 눈금 0에서 시작해야 해. 막대는 눈금 3에서 시작하니까 앞의 3 cm를 빼야 해. 그래서 막대의 길이는 8 cm − 3 cm = 5 cm야.<\/p>\n<\/details>\n<p><strong>막대 끝이 두 눈금 사이에 걸리면 어떨까?<\/strong> 그때도 양 끝에서 읽은 값의 차이를 구하면 돼. 그렇다면 막대의 길이를 얼마나 정밀하게 잴 수 있을까? 자에 눈금이 얼마나 촘촘히 그어져 있는지, 막대 끝이 얼마나 또렷이 보이는지에 따라 달라져. 측정의 정밀도를 배울 때 이 문제로 돌아오자.<\/p>",
+ "units": "<h3 class=\"rd-sub\">같은 막대인데 왜 5가 50이 될까?<\/h3>\n<p>아까 통화한 친구가 자로 선을 긋더니 이렇게 말해. “5 cm면 내 자로는 쉰 칸인데?”<\/p>\n<p>우리는 다섯 칸을 셌지. 둘 다 제대로 쟀다면 어느 자의 눈금이 더 촘촘할까?<\/p>\n<figure><img alt=\"같은 자에서 막대의 양 끝은 2와 7 cm, 곧 20과 70 mm에 놓인다. 아래에는 2 cm와 3 cm 사이를 확대해 1 mm 간격 열 개를 보였다.\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iMjY0IiB2aWV3Qm94PSIwIDAgNDIwIDI2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj7qsJnsnYAg66eJ64yA66W8IGNt7JmAIG1t66GcIOydveq4sDwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj7snITsqr0g7J6Q7J2YIOyEvO2LsOuvuO2EsCDriIjquIgg7JWE656Y7JeQIOuwgOumrOuvuO2EsCDriIjquIjqsJLsnYQg7ZWo6ruYIOyggeyXiOuLpC4g66eJ64yA7J2YIOyWkSDrgZ3snYAgMuyZgCA3IGNtLCDspokgMjDqs7wgNzAgbW3sl5Ag64aT7J2464ukLiDslYTrnpjsqr3snYAgMuyXkOyEnCAzIGNtIOyCrOydtOydmCDsl7Qg6rCE6rKp7J2EIO2ZleuMgO2VnCDqt7jrprzsnbTri6QuPC9kZXNjPgo8cmVjdCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjI2NCIgZmlsbD0iI2ZmZmZmZiIvPgo8ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE5MmQzNSI+Cjx0ZXh0IHg9IjI0IiB5PSIyMyI+6rCZ7J2AIOunieuMgDwvdGV4dD4KPHJlY3QgeD0iNzUiIHk9IjM0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iIzMxNWQ2OSIvPgo8cGF0aCBkPSJNNzUgNDRWNjQiIHN0cm9rZT0iIzMxNWQ2OSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CjxwYXRoIGQ9Ik0zMTUgNDRWNjQiIHN0cm9rZT0iIzMxNWQ2OSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CjxwYXRoIGQ9Ik0yNyA2NEgzNjMiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjcuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjI3IiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48dGV4dCB4PSIyNyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD4KPHBhdGggZD0iTTMxLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNi42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNDEuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTQ2LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik01MS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNTUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTYwLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik02NS40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNzAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTc1LjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSI3NSIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHRleHQgeD0iNzUiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjA8L3RleHQ+CjxwYXRoIGQ9Ik03OS44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNODQuNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTg5LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik05NC4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNOTkuMCA2NHY3IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTEwMy44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTA4LjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMTMuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTExOC4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTIzLjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSIxMjMiIHk9Ijk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0Pjx0ZXh0IHg9IjEyMyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMDwvdGV4dD4KPHBhdGggZD0iTTEyNy44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTMyLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMzcuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE0Mi4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTQ3LjAgNjR2NyIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xNTEuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE1Ni42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTYxLjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xNjYuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE3MS4wIDY0djExIiBzdHJva2U9IiMzMzQ1NGEiLz4KPHRleHQgeD0iMTcxIiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD48dGV4dCB4PSIxNzEiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDA8L3RleHQ+CjxwYXRoIGQ9Ik0xNzUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE4MC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTg1LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xOTAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE5NS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTk5LjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMDQuNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTIwOS40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjE0LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMTkuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjIxOSIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+PHRleHQgeD0iMjE5IiB5PSIxMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjUwPC90ZXh0Pgo8cGF0aCBkPSJNMjIzLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMjguNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTIzMy40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjM4LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNDMuMCA2NHY3IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI0Ny44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjUyLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNTcuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI2Mi4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjY3LjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSIyNjciIHk9Ijk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42PC90ZXh0Pjx0ZXh0IHg9IjI2NyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42MDwvdGV4dD4KPHBhdGggZD0iTTI3MS44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjc2LjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yODEuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI4Ni4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjkxLjAgNjR2NyIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yOTUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMwMC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzA1LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zMTAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMxNS4wIDY0djExIiBzdHJva2U9IiMzMzQ1NGEiLz4KPHRleHQgeD0iMzE1IiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzwvdGV4dD48dGV4dCB4PSIzMTUiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzA8L3RleHQ+CjxwYXRoIGQ9Ik0zMTkuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMyNC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzI5LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zMzQuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMzOS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzQzLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNDguNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTM1My40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzU4LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNjMuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjM2MyIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PHRleHQgeD0iMzYzIiB5PSIxMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjgwPC90ZXh0Pgo8dGV4dCB4PSIzODUiIHk9Ijk0Ij5jbTwvdGV4dD48dGV4dCB4PSIzODUiIHk9IjExOSI+bW08L3RleHQ+CjxwYXRoIGQ9Ik03NSAxMjh2NWg0OHYtNSIgc3Ryb2tlPSIjMzE1ZDY5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPHRleHQgeD0iMjQiIHk9IjE2NyI+MuKAkzMgY20g7IKs7J2066W8IO2ZleuMgO2VmOuptDwvdGV4dD4KPHJlY3QgeD0iMzIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjY3IiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YxZjRmNCIvPgo8cmVjdCB4PSIxMDIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjEzNyIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNmMWY0ZjQiLz4KPHJlY3QgeD0iMTcyIiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2NiZGZlMiIvPgo8cmVjdCB4PSIyMDciIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjFmNGY0Ii8+CjxyZWN0IHg9IjI0MiIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNjYmRmZTIiLz4KPHJlY3QgeD0iMjc3IiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YxZjRmNCIvPgo8cmVjdCB4PSIzMTIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjM0NyIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNmMWY0ZjQiLz4KPHBhdGggZD0iTTMyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik02NyAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTAyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMzcgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE3MiAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjA3IDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNDIgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI3NyAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzEyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNDcgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTM4MiAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzIgMjA3aDM1MCIgc3Ryb2tlPSIjMzM0NTRhIi8+PHRleHQgeD0iMzIiIHk9IjIzMiI+MjAgbW08L3RleHQ+PHRleHQgeD0iMzgyIiB5PSIyMzIiIHRleHQtYW5jaG9yPSJlbmQiPjMwIG1tPC90ZXh0Pjx0ZXh0IHg9IjIwNyIgeT0iMjUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7tlZwg7Lm47J2AIDEgbW08L3RleHQ+CjwvZz48L3N2Zz4K\"><\/figure>\n<p>같은 길이에 더 많은 칸이 들어가니까 친구의 자가 더 촘촘해. 그림 아래쪽을 봐. 20부터 30까지 눈금선은 열한 개, 그 사이의 칸은 열 개야. 이렇게 1 cm를 똑같이 열 칸으로 나누면 한 칸의 길이가 1<strong>밀리미터<\/strong>(millimetre, mm)야. 그러니까 1 cm와 10 mm는 같은 길이야.<\/p>\n<p>큰 칸 하나에 작은 칸이 열 개씩 들어가니까 다섯 칸이면 모두 쉰 개야. 위 그림에서 막대 양 끝의 눈금을 mm로 읽어 봐. 70 mm에서 20 mm를 빼도 50 mm가 나오지.<\/p>\n<h2>어느 쪽을 위에 놓을까?<\/h2>\n<p>이번에는 자를 보지 않고 5 cm를 mm로 바꿔 보자. 방금 그림에서 한 일을 차례로 식에 옮기면 돼.<\/p>\n<p>먼저 5 cm를 1 cm로 나누면 큰 칸이 몇 개인지 알 수 있어. 다섯 칸이지. 그다음 한 칸의 길이인 10 mm에 5를 곱하면 50 mm야.<\/p>\n<p>이 두 계산을 분수 하나로 묶을 수 있어. 분수에서 가로줄 아래에 쓰는 수를 분모, 위에 쓰는 수를 분자라고 해. 1 cm로 나누고 10 mm를 곱하려면 아래에 1 cm를, 위에 10 mm를 쓰면 돼.<\/p>\n<p>그런데 10 mm와 1 cm는 같은 길이잖아. <strong>0이 아닌 길이를 그와 같은 길이로 나누면 값은 1이야.<\/strong> 그러니 이 분수를 곱해도 막대의 길이는 그대로야.<\/p>\n<div class=\"formula\"><span class=\"term\">5 cm × <span class=\"frac\"><span>10 mm<\/span><span>1 cm<\/span><\/span><\/span><span class=\"term\">=<span class=\"frac\"><span>5 cm<\/span><span>1 cm<\/span><\/span> × 10 mm<\/span><span class=\"term\">=5 × 10 mm<\/span><span class=\"term\">=50 mm.<\/span><\/div>\n<p>식에서 5 cm를 1 cm로 나눈 자리를 봐. 1 cm짜리 칸이 다섯 개니까 5만 남아. 이렇게 분자와 분모에서 같은 단위가 약분되는 걸 두고 단위가 <strong>소거된다<\/strong>고 해. 여기에 10 mm를 곱하니 길이를 mm로 나타낼 수 있지.<\/p>\n<blockquote><strong>환산 인자<\/strong>(換算因子, conversion factor)는 단위를 바꿀 때 곱하는 수야. 길이를 환산할 때는 0이 아닌 길이 하나를 서로 다른 두 단위로 나타내고, 하나를 다른 하나로 나눠. 이렇게 만든 환산 인자의 값은 언제나 1이야.<\/blockquote>\n<p>분수를 뒤집은 <span class=\"frac\"><span>1 cm<\/span><span>10 mm<\/span><\/span>도 값은 1이야. 그럼 언제 뒤집어서 쓸까? 50 mm를 다시 cm로 바꿀 때야. 이번에는 10 mm씩 몇 묶음인지 세어야 하니까 10 mm로 나누고, 한 묶음의 길이인 1 cm를 곱해. 이렇게 <strong>처음에 쓴 단위를 분모에, 바꾸려는 단위를 분자에<\/strong> 놓으면 돼.<\/p>\n<h2>혼자 확인하기<\/h2>\n<p>다른 막대를 자에 대 보니 왼쪽 끝은 눈금 30에, 오른쪽 끝은 눈금 70에 맞았어. 이번 자는 한 칸이 1 mm야.<\/p>\n<p>먼저 막대의 길이를 mm로 구해 봐. 같은 길이를 cm로 쓰면 숫자가 더 커질까, 더 작아질까? 먼저 예상해 보고, 계산하는 동안에는 단위를 빠짐없이 적어 봐. 마지막에 어떤 단위가 남았어?<\/p>\n<details><summary>푼 뒤 확인<\/summary>\n<p>70 mm − 30 mm = 40 mm야. 1 cm가 1 mm보다 길어서 같은 길이를 채우는 데 필요한 칸 수는 줄어들겠지.<\/p>\n<p>40 mm에 (1 cm)/(10 mm)를 곱하면 mm가 소거되고 4 cm가 남아. 분자의 1 cm와 분모의 10 mm는 같은 길이니까 분수의 값은 1이지.<\/p>\n<p>혹시 400 cm가 나왔어? 그럼 40 mm에 10을 곱한 자리를 봐. (10 mm)/(1 cm)를 곱했다면 분자에는 mm가 두 번, 분모에는 cm가 한 번 들어가. 이대로는 mm가 지워지지 않아. 숫자 옆에 단위를 계속 써 두면 이렇게 분수를 거꾸로 곱한 걸 찾아낼 수 있어.<\/p>\n<\/details>\n<p><strong>어제 잰 길이를 5 cm라고 적어 뒀어.<\/strong> 오늘 그 옆에 50 mm라고 쓰면 어제보다 더 정밀하게 잰 셈일까?<\/p>\n<p>어제 잰 길이를 다른 단위로 적었을 뿐이야. 그런데 어제는 눈금과 눈금 사이에 걸쳐 있던 막대 끝이 오늘은 더 촘촘한 자의 눈금에 딱 맞을 수도 있지. 단위를 바꿔 쓰는 일과 자를 바꿔서 다시 재는 일은 이럴 때 차이가 나.<\/p>",
+ "motion": "<h3 class=\"rd-sub\">7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?<\/h3>\n<p>막대의 길이를 잴 때는 양쪽 끝을 동시에 봤지. 이제 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심<\/strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’<\/p>\n<p>구슬은 2 cm 눈금에서 출발해 7 cm까지 굴러간 뒤, 방향을 한 번 바꾸어 5 cm 눈금에 멈췄어. 구슬은 한 직선 위에서 굴렀어. 그림에서는 지나간 순서를 보여 주려고 화살표를 위아래 두 줄에 나눠 그렸어. 위쪽 화살표부터 손가락으로 따라가 봐. 손가락이 두 번 지나가는 구간은 어디일까?<\/p>\n<figure><img alt=\"오른쪽으로 갈수록 수가 커지는 자. 첫째 화살표는 2에서 7로, 둘째 화살표는 7에서 5로 돌아온다. 아래 화살표는 출발한 2에서 도착한 5를 바로 잇는다.\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NjAiIGhlaWdodD0iMjc5IiB2aWV3Qm94PSIwIDAgNDYwIDI3OSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuq1rOyKrOydtCDsp4DrgpjqsIQg6ri46rO8IOyymOydjMK364KY7KSRIOychOy5mDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPuqwmeydgCDsnpDsl5DshJwgMuyXkOyEnCA366GcLCDsnbTslrQgN+yXkOyEnCA166GcIOqwhOuLpC4g7JWE656Y7JeQ64qUIOyymOydjCAy7JmAIOuCmOykkSA166W8IOuwlOuhnCDsnbTsnYAg7ZmU7IK07ZGc6rCAIOyeiOuLpC4g7IiY7Y+JIOychOy5mOunjCDriIjquIjsnYQg64KY7YOA64K464ukLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNDYwIiBoZWlnaHQ9IjI3OSIgcng9IjgiIGZpbGw9IiNmYWY5ZjUiLz4KICA8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZmlsbD0iIzE0MmYzOSI+CiAgICA8dGV4dCB4PSIyMCIgeT0iMjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7si6TsoJzroZwg6rW065+s6rCEIOq4uDwvdGV4dD4KICAgIDx0ZXh0IHg9IjIxIiB5PSI2NSIgZm9udC1zaXplPSIxNSI+4pGgIOqwiCDrlYw8L3RleHQ+CiAgICA8dGV4dCB4PSIyMSIgeT0iMTA2IiBmb250LXNpemU9IjE1Ij7ikaEg64+M7JWE7JisIOuVjDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQyNyIgeT0iMTU3IiBmb250LXNpemU9IjE0Ij5jbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjIwIiB5PSIyMDkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7sspjsnYzqs7wg64KY7KSRIOychOy5mOunjCDsnbTsnLzrqbQ8L3RleHQ+CiAgICA8dGV4dCB4PSIxMzkiIHk9IjI2NyIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+7Lac67CcPC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIyNjciIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuuPhOywqTwvdGV4dD4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjOWNhZWIxIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNMTM5IDY1VjEyOSBNMzY5IDY1VjEyOSBNMjc3IDEwNlYxMjkgTTEzOSAxNjdWMTkwIE0yNzcgMTY3VjE5MCBNMTM5IDIxNFYyMzYgTTI3NyAyMTRWMjM2Ii8+CiAgPC9nPgogIDxnIHN0cm9rZT0iIzM0NTQ1ZCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNODggMTMySDQyMCIvPgogICAgPHBhdGggZD0iTTkzIDEyOHYxMCBNMTM5IDEyOHYxMCBNMTg1IDEyOHYxMCBNMjMxIDEyOHYxMCBNMjc3IDEyOHYxMCBNMzIzIDEyOHYxMCBNMzY5IDEyOHYxMCBNNDE1IDEyOHYxMCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMTQyZjM5IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICA8dGV4dCB4PSI5MyIgeT0iMTU4Ij4xPC90ZXh0PgogICAgPHRleHQgeD0iMTM5IiB5PSIxNTgiPjI8L3RleHQ+CiAgICA8dGV4dCB4PSIxODUiIHk9IjE1OCI+MzwvdGV4dD4KICAgIDx0ZXh0IHg9IjIzMSIgeT0iMTU4Ij40PC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIxNTgiPjU8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjMiIHk9IjE1OCI+NjwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2OSIgeT0iMTU4Ij43PC90ZXh0PgogICAgPHRleHQgeD0iNDE1IiB5PSIxNTgiPjg8L3RleHQ+CiAgPC9nPgogIDxnIGZpbGw9IiMxNzU5NmMiIHN0cm9rZT0iIzE3NTk2YyI+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSI2MCIgcj0iMy41Ii8+PHBhdGggZD0iTTEzOSA2MEgzNTgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0zNjkgNjBsLTEyIC03djE0eiIvPgogICAgPGNpcmNsZSBjeD0iMzY5IiBjeT0iMTAxIiByPSIzLjUiLz48cGF0aCBkPSJNMzY5IDEwMUgyODgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMTAxbDEyIC03djE0eiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjOTc0NzJiIiBzdHJva2U9IiM5NzQ3MmIiPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMjM4IiByPSIzLjUiLz48cGF0aCBkPSJNMTM5IDIzOEgyNjYiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMjM4bC0xMiAtN3YxNHoiLz4KICA8L2c+Cjwvc3ZnPgo=\"><\/figure>\n<p>2에서 7까지 다섯 칸, 7에서 5까지 두 칸을 지났어. 5와 7 사이에는 갈 때 한 번, 돌아올 때 한 번 구슬이 지나갔지. 그러니 구슬이 지나온 길을 전부 세려면 두 칸도 더해야 해. 이동 거리는 5 cm + 2 cm = <strong>7 cm<\/strong>야.<\/p>\n<blockquote><strong>이동 거리<\/strong>(移動距離, distance traveled)는 물체가 실제로 지나간 경로를 따라 잰 길이야.<\/blockquote>\n<p>이제 그림의 아래 화살표만 보자. 왼손으로 출발점 2를 짚고 오른손으로 도착점 5를 짚어 봐. 구슬은 처음보다 <strong>오른쪽으로 3 cm<\/strong> 옮겨진 곳에 있어. 7까지 갔다 왔다는 기록을 가려도 두 손가락만 있으면 이 답을 낼 수 있어.<\/p>\n<blockquote><strong>변위<\/strong>(變位, displacement)는 처음 위치에서 나중 위치까지의 변화야. 처음 자리에서 보아 나중 자리가 어느 방향에 얼마나 떨어져 있는지 나타내.<\/blockquote>\n<h2>왼쪽으로 옮겨졌다면 어떻게 적을까?<\/h2>\n<p>이 자에서 오른쪽을 양의 방향으로 정하자. 그러면 ‘오른쪽으로 3 cm’를 <strong>+3 cm<\/strong>, ‘왼쪽으로 3 cm’를 <strong>−3 cm<\/strong>로 적을 수 있어. 여기서 +와 −는 방향을 알려 줘. 처음 구슬의 변위는 +3 cm야. 5 cm는 구슬이 <strong>도착한 눈금<\/strong>이고, +3 cm는 <strong>처음 위치에서 생긴 변화<\/strong>야.<\/p>\n<p>이렇게 방향을 정한 직선 자에서는 <strong>나중 위치의 눈금값에서 처음 위치의 눈금값을 빼면<\/strong> 변위를 부호까지 적을 수 있어. 위 그림에서는 5 cm − 2 cm = +3 cm야. 만약 2에서 5까지 곧장 굴렀다면 어떻게 될까? 두 경로 모두 2 cm에서 출발해 5 cm에서 끝나니까, 어느 길로 가도 변위는 +3 cm야. 이번에는 되짚은 구간이 없어서 이동 거리도 3 cm야.<\/p>\n<h2>혼자 확인하기<\/h2>\n<p>같은 자에서 다른 구슬이 <strong>7 → 1 → 3 cm<\/strong> 순서로 움직였어. 화살표 하나마다 방향을 바꾸지 않고 굴렀어. 구간마다 어느 쪽으로 몇 cm를 갔을까? 전체 이동 거리와 변위를 구해 봐. 변위의 방향을 정할 때 어떤 두 눈금을 봤는지 말한 다음 부호를 붙여 봐.<\/p>\n<details><summary>푼 뒤 확인<\/summary>\n<p>왼쪽으로 6 cm, 오른쪽으로 2 cm 굴렀으니 이동 거리는 <strong>8 cm<\/strong>야. 처음 눈금 7과 마지막 눈금 3 사이는 7 − 3 = 4칸이야. 마지막에는 오른쪽으로 굴렀지만, 도착점은 출발점보다 <strong>왼쪽으로 4 cm<\/strong> 떨어져 있어. 그래서 변위는 <strong>−4 cm<\/strong>야. 이걸 나중 위치에서 처음 위치를 빼는 식으로 쓰면 3 cm − 7 cm = −4 cm가 돼.<\/p>\n<\/details>\n<p>개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. <a href=\"https://openstax.org/books/college-physics-2e/pages/2-1-displacement\">Position, Displacement, and Distance Traveled<\/a><\/p>",
+ "research": "<h3 class=\"rd-sub\">사진 한 장이 더 생기면 무엇을 고쳐야 할까?<\/h3>\n<p><strong>모의 연구 01 · 관찰과 추론<\/strong><\/p>\n<p>책상에 자를 고정하고 구슬을 그 옆에서 직선으로 굴렸어. 오른쪽이 양의 방향이야. 카메라는 구슬의 중심이 어느 눈금에 있는지 찍었어. 여기서는 눈금값을 정확히 읽을 수 있다고 하자.<\/p>\n<figure><img alt=\"처음 사진에서 구슬의 중심은 2 cm, 마지막 사진에서는 4 cm다.\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjA0IiB2aWV3Qm94PSIwIDAgMzg0IDIwNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7sspjsnYwgMiBjbSwg66eI7KeA66eJIDQgY208L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbGFzcyIgY3g9IjMyJSIgY3k9IjI2JSIgcj0iNzQlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2E5ZWNlMyIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjMjE4ODhjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTA0OTU1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGcgaWQ9InJ1bGVyIj4KICAgICAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjM4MiIgaGVpZ2h0PSI5NyIgcng9IjkiIGZpbGw9IiNmMmY1ZjMiLz4KICAgICAgPHJlY3QgeD0iMTQiIHk9IjQ5IiB3aWR0aD0iMzU2IiBoZWlnaHQ9IjQyIiByeD0iMyIgZmlsbD0iI2Y2ZTZjNCIvPgogICAgICA8cGF0aCBkPSJNMTQgNDlIMzcwIE0zMCA0OXYxMiBNNjYgNDl2MTIgTTEwMiA0OXYxMiBNMTM4IDQ5djEyIE0xNzQgNDl2MTIgTTIxMCA0OXYxMiBNMjQ2IDQ5djEyIE0yODIgNDl2MTIgTTMxOCA0OXYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTk0OTMyIi8+CiAgICAgIDx0ZXh0IHg9IjMwIiB5PSI4MSI+MDwvdGV4dD48dGV4dCB4PSI2NiIgeT0iODEiPjE8L3RleHQ+PHRleHQgeD0iMTAyIiB5PSI4MSI+MjwvdGV4dD48dGV4dCB4PSIxMzgiIHk9IjgxIj4zPC90ZXh0Pjx0ZXh0IHg9IjE3NCIgeT0iODEiPjQ8L3RleHQ+PHRleHQgeD0iMjEwIiB5PSI4MSI+NTwvdGV4dD48dGV4dCB4PSIyNDYiIHk9IjgxIj42PC90ZXh0Pjx0ZXh0IHg9IjI4MiIgeT0iODEiPjc8L3RleHQ+PHRleHQgeD0iMzE4IiB5PSI4MSI+ODwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQ2IiB5PSI4MSI+Y208L3RleHQ+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxnIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNDJmMzkiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2Ij4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7sspjsnYw8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjEwMiIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTEwMiAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTAyIiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEwMikiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7rp4jsp4Drp4k8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjE3NCIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTE3NCAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTc0IiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K\"><\/figure>\n<p>출발점에서 어느 쪽으로 얼마나 떨어졌는지가 변위야. 오른쪽은 +, 왼쪽은 −로 적어. 실제로 지나온 길의 길이가 이동 거리야. 먼저 두 줄을 적어 봐. 구슬의 <strong>변위<\/strong>는 얼마야? <strong>이동 거리<\/strong>는 어디까지 알 수 있을까? 한 값으로 정할 수 없다면 적어도 몇 cm는 가야 하는지 적어 둬.<\/p>\n<details><summary>두 사진으로 내린 판단을 확인하기<\/summary>\n<p>처음보다 오른쪽으로 2 cm 떨어진 곳에 도착했으니 변위는 <strong>+2 cm<\/strong>야. 2에서 4로 가려면 적어도 두 칸은 지나야 해. 곧장 갔다면 딱 2 cm지만 3까지 갔다가 2로 돌아온 뒤 4까지 갔다면 4 cm야. 두 사진은 두 경우에 똑같이 찍혀.<\/p>\n<\/details>\n<details><summary>처음과 마지막 사이에 찍힌 사진 열기<\/summary>\n<figure><img alt=\"중간 사진에서 구슬의 중심은 6 cm다.\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTAyIiB2aWV3Qm94PSIwIDAgMzg0IDEwMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7spJHqsIQgNiBjbTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdsYXNzIiBjeD0iMzIlIiBjeT0iMjYlIiByPSI3NCUiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYTllY2UzIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyMTg4OGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDQ5NTUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZyBpZD0icnVsZXIiPgogICAgICA8cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMzgyIiBoZWlnaHQ9Ijk3IiByeD0iOSIgZmlsbD0iI2YyZjVmMyIvPgogICAgICA8cmVjdCB4PSIxNCIgeT0iNDkiIHdpZHRoPSIzNTYiIGhlaWdodD0iNDIiIHJ4PSIzIiBmaWxsPSIjZjZlNmM0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNCA0OUgzNzAgTTMwIDQ5djEyIE02NiA0OXYxMiBNMTAyIDQ5djEyIE0xMzggNDl2MTIgTTE3NCA0OXYxMiBNMjEwIDQ5djEyIE0yNDYgNDl2MTIgTTI4MiA0OXYxMiBNMzE4IDQ5djEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1OTQ5MzIiLz4KICAgICAgPHRleHQgeD0iMzAiIHk9IjgxIj4wPC90ZXh0Pjx0ZXh0IHg9IjY2IiB5PSI4MSI+MTwvdGV4dD48dGV4dCB4PSIxMDIiIHk9IjgxIj4yPC90ZXh0Pjx0ZXh0IHg9IjEzOCIgeT0iODEiPjM8L3RleHQ+PHRleHQgeD0iMTc0IiB5PSI4MSI+NDwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjgxIj41PC90ZXh0Pjx0ZXh0IHg9IjI0NiIgeT0iODEiPjY8L3RleHQ+PHRleHQgeD0iMjgyIiB5PSI4MSI+NzwvdGV4dD48dGV4dCB4PSIzMTgiIHk9IjgxIj44PC90ZXh0PgogICAgICA8dGV4dCB4PSIzNDYiIHk9IjgxIj5jbTwvdGV4dD4KICAgIDwvZz4KICA8L2RlZnM+CiAgPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE0MmYzOSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+CiAgICAgIDx1c2UgaHJlZj0iI3J1bGVyIi8+CiAgICAgIDx0ZXh0IHg9IjM0MCIgeT0iMzIiPuykkeqwhDwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iMjgiIHI9IjE0IiBmaWxsPSJ1cmwoI2dsYXNzKSIvPgogICAgICA8cGF0aCBkPSJNMjQ2IDI4VjQ5IiBzdHJva2U9IiMxMjRiNTQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPgogICAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIyOCIgcj0iMiIgZmlsbD0id2hpdGUiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=\"><\/figure>\n<p>처음에 적은 두 줄을 다시 봐. 어느 줄을 그대로 두고 어느 줄을 고치겠어? 세 사진에 모두 맞으면서 이동 거리가 다른 두 경로를 그려 봐.<\/p>\n<\/details>\n<details><summary>두 경로를 그린 뒤 비교하기<\/summary>\n<p>변위는 여전히 <strong>+2 cm<\/strong>야. 그런데 2에서 6까지 가는 데 적어도 네 칸, 6에서 4까지 돌아오는 데 적어도 두 칸이 필요해. 이제 <strong>적어도 6 cm<\/strong>라고 할 수 있어.<\/p>\n<p>아래에서 화살표 하나는 도중에 되돌아가지 않은 구간이야. 굵은 수가 사진에 찍힌 위치야.<\/p>\n<ul><li>가설 A　<strong>2<\/strong> → <strong>6<\/strong> → <strong>4<\/strong>　총 4 + 2 = <strong>6 cm<\/strong><\/li><li>가설 B　<strong>2<\/strong> → 7 → <strong>6<\/strong> → <strong>4<\/strong>　총 5 + 1 + 2 = <strong>8 cm<\/strong><\/li><\/ul>\n<p>B에서는 6을 두 번 지나. 두 번째로 6을 지날 때 사진이 찍혔다고 본 거야. 이 두 가설을 가려내려면 첫 사진과 중간 사진 사이에 무엇을 확인하면 좋을까? 각 가설이 맞다면 어떤 기록이 남을지 먼저 말해 봐.<\/p>\n<\/details>\n<details><summary>추가 기록으로 가설 시험하기<\/summary>\n<p>6 cm 눈금 오른쪽으로 구슬의 중심이 넘어갈 때마다 빠짐없이 기록하는 장치를 생각해 보자. 첫 사진부터 중간 사진까지 A라면 넘어간 기록이 없어야 하고, B라면 있어야 해.<\/p>\n<p><strong>기록이 한 번 남았어.<\/strong> 어느 가설을 지울 수 있을까? 이제 이동 거리가 정확히 8 cm라고 써도 될까?<\/p>\n<\/details>\n<details><summary>결론을 고쳐 쓰기<\/summary>\n<p>A는 지워야 해. B는 기록과 맞아. 그런데 <strong>2 → 8 → 6 → 4<\/strong>로 가도 오른쪽으로 넘어간 기록이 한 번 남아. 이때는 6 + 2 + 2 = 10 cm를 굴러. 반대로 6과 7의 딱 중간까지만 갔다 돌아오면 어떨까? 반 칸 더 갔다가 반 칸 돌아오니 6 cm에 1 cm만 더한 7 cm야. 우리가 생각한 두 가설 밖에도 가능한 길이 있었어.<\/p>\n<p>그래서 연구 노트에 이렇게 적을 수 있어. “변위는 +2 cm다. 구슬이 6 cm 눈금을 넘어갔다가 돌아왔으므로 이동 거리는 6 cm보다 길다. 얼마나 더 갔는지는 아직 모른다.”<\/p>\n<p>구슬의 이동 경로를 화살표로 그린 예에서는 화살표 하나마다 방향을 바꾸지 않았다고 알려 줬어. 이번에는 사진과 사진 사이에 그런 약속이 없었지. 같은 숫자를 읽어도 <strong>무엇을 기록했는지<\/strong>에 따라 내려도 되는 결론이 달라져.<\/p>\n<\/details>\n<h2>혼자 확인하기<\/h2>\n<p>다른 구슬을 찍었어. 차례로 <strong>7 cm, 3 cm, 7 cm<\/strong>가 찍혔어. 친구가 “처음 자리로 돌아왔으니까 움직이지 않았을 수도 있겠네”라고 해. 어떤 사진을 근거로 뭐라고 답하겠어? 변위와 가장 짧은 이동 거리를 구하고, 그보다 더 움직였을 수도 있는 경로를 하나 만들어 봐.<\/p>\n<details><summary>내 경로를 그린 뒤 새 기록 열기<\/summary>\n<p>첫 사진과 가운데 사진 사이에 구슬의 중심이 3 cm 눈금을 왼쪽으로 한 번 넘어갔어. 친구가 이번엔 “그럼 2 cm까지 갔다가 돌아왔구나. 총 10 cm네”라고 말해. 친구의 설명이 기록과 맞는지 확인해 봐. 새 기록에도 맞으면서 총 이동 거리가 다른 경로를 하나 그려 봐. 두 경로를 가려낼 기록도 하나 제안해 봐.<\/p>\n<\/details>\n<details><summary>두 판단을 모두 마친 뒤 확인<\/summary>\n<p>세 사진만 보면 가운데 사진에서 3에 있었으니 가만히 있을 수는 없어. 처음과 끝이 같아 변위는 0 cm야. 왼쪽으로 네 칸, 오른쪽으로 네 칸은 가야 하므로 이동 거리는 최소 8 cm야.<\/p>\n<p>새 기록을 더하면 8 cm보다 길어야 해. 7에서 2까지 갔다가 돌아오는 길에 3에서 찍혔다면 10 cm야. 하지만 1까지 갔다 돌아와도 같은 기록이 남고 이때는 12 cm야. 이 두 경로만 가려 보려면 처음과 가운데 사진 사이에 2 cm 눈금보다 왼쪽으로 간 적이 있는지 확인하면 돼. 2에서 돌아선 경로에서는 없고 1에서 돌아선 경로에서는 있어.<\/p>\n<\/details>",
+ "cube": "<h3 class=\"rd-sub\">여덟 조각으로 나누면 겉넓이도 여덟 배일까?<\/h3>\n<p>앞에서 자의 눈금을 더 잘게 나눠도 막대의 길이는 그대로였어. 이번엔 눈금 대신 물체를 나눠 보자. <strong>작은 블록 여덟 개를 빈틈없이 붙였다가 하나씩 떼어 놓으면, 같은 양의 페인트로 겉을 다 칠할 수 있을까?<\/strong><\/p>\n<p>블록은 여섯 면이 모두 똑같은 정사각형인 <strong>정육면체<\/strong>야. 한 변이 1 cm라서 면 하나의 넓이는 1 cm²(제곱센티미터), 블록 하나가 차지하는 부피는 1 cm³(세제곱센티미터)야.<\/p>\n<h2>어느 면에 페인트가 닿을까?<\/h2>\n<p>여덟 개를 가로, 세로, 높이로 두 개씩 붙였어. 페인트는 밑면과 벌어진 틈 안쪽까지 고르게 칠할 수 있지만, 딱 붙은 면 사이로는 들어가지 않아. 매번 칠하지 않은 블록으로 시작해. 먼저 위층만 들어 올리면 칠할 넓이가 얼마나 늘지 예상해 봐.<\/p>\n<section id=\"cube-lab\" aria-label=\"블록 여덟 개를 방향별로 벌려 보기\">\n<style>\n#cube-lab{margin:1.5em 0;background:#fff;border:1px solid #d8e2dd;border-radius:16px;padding:14px}\n#cube-lab .lab-title,#cube-lab .metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}\n#cube-lab .lab-title{font-size:14px;color:#45635e}\n#cube-lab svg{display:block;width:100%;max-width:420px;margin:0 auto}\n#cube-lab .block{transition:transform .48s ease-in-out}\n#cube-lab polygon{stroke:#193e40;stroke-width:1.15;stroke-linejoin:round}\n#cube-lab .metric{border-top:1px solid #dde7e2;padding:10px 0;font-size:15px;font-variant-numeric:tabular-nums}\n#cube-lab .metric strong{font-size:1.22em;color:#124d4a}\n#cube-lab .actions{display:grid;grid-template-columns:1fr 1.8fr;gap:8px}\n#cube-lab button{font:inherit;font-size:15px;font-weight:600;min-height:46px;border-radius:9px;background:#145d55;color:white;border:none;cursor:pointer}\n#cube-lab button:first-child{background:#eaf2ed;color:#145d55}\n#cube-lab button:disabled{opacity:.48;cursor:default}\n#cube-lab .key{font-size:14px;text-align:center;color:#704223}\n#cube-lab .key::before{content:\"\";display:inline-block;width:.8em;height:.8em;background:#f6aa58;margin-right:6px;border-radius:2px}\n@media(prefers-reduced-motion:reduce){#cube-lab .block{transition:none}}\n<\/style>\n<div class=\"lab-title\"><b>정육면체 8개<\/b><span>작은 블록 한 변 1 cm · 총부피 8 cm³<\/span><\/div>\n<svg viewBox=\"0 0 340 322\" role=\"img\" aria-label=\"한 층에 네 개씩 붙인 두 층의 블록\"><\/svg>\n<div class=\"key\">떼면서 드러난 면 · 뒤쪽도 함께 세기<\/div>\n<div class=\"metric\" aria-live=\"polite\"><span><\/span><strong><\/strong><\/div>\n<div class=\"actions\"><button type=\"button\" disabled>이전<\/button><button type=\"button\">위층 들어 올리기<\/button><\/div>\n<noscript>블록을 움직이려면 브라우저에서 열어 봐. 아래 설명을 펼쳐도 각 단계의 넓이를 확인할 수 있어.<\/noscript>\n\n<\/section>\n\n<details><summary>위층을 들자 왜 두 면이 생길까?<\/summary>\n<p>처음에는 큰 정육면체 한 면에 작은 정사각형이 네 개씩 있어. 밑면까지 여섯 면이니 <strong>6 × 4 = 24 cm²<\/strong>를 칠하면 돼.<\/p>\n<p>위층을 들어 올리면 아래층 윗면 네 칸이 보여. 위층을 뒤집어 보면 그 바닥에도 네 칸이 있어. 서로 맞닿던 한 쌍이 떨어질 때마다 <strong>두 칸<\/strong>을 더 칠해야 해. 그래서 24 + 4 + 4 = <strong>32 cm²<\/strong>야.<\/p>\n<\/details>\n<details><summary>모두 떼어 놓은 뒤 두 가지 방법으로 검산하기<\/summary>\n<p>두 층을 각각 좌우로 벌리면 층마다 두 쌍씩, 모두 네 쌍이 떨어져. 여덟 칸이 더 드러나서 40 cm²야. 마지막으로 남은 네 쌍을 앞뒤로 떼면 여덟 칸이 또 드러나서 <strong>48 cm²<\/strong>가 돼.<\/p>\n<p>처음부터 따로 놓인 작은 블록을 세어도 돼. 여덟 개에 여섯 면씩이니 8 × 6 = 48 cm²야. 블록을 여덟 조각으로 나눠도 칠할 넓이는 처음의 <strong>두 배<\/strong>야. 같은 두께로 칠하려면 페인트도 두 배가 필요해.<\/p>\n<\/details>\n<h2>작아진 건 무엇이고 그대로인 건 무엇일까?<\/h2>\n<p>블록 하나가 차지하는 부피는 1 cm³야. 여덟 개를 어떻게 벌려 놓아도 블록 자체의 부피를 더하면 8 cm³야. 사이에 들어온 공기는 세지 않아.<\/p>\n<p>재료 1 cm³마다 바깥과 닿는 면이 평균적으로 얼마나 되는지 보자. 처음에는 24를 8로 나눠 <strong>3 cm²<\/strong>, 다 떼면 48을 8로 나눠 <strong>6 cm²<\/strong>야. 이렇게 표면적을 부피로 나눈 값을 <strong>표면적 대 부피 비<\/strong>라고 해.<\/p>\n<details><summary>왜 교과서에서는 단위를 1/cm로 쓸까?<\/summary>\n<p>밑면이 1 cm²이고 높이가 1 cm인 블록의 부피가 1 cm³였지. 그래서 cm³를 cm² × cm로 풀어 쓸 수 있어. 넓이 단위를 부피 단위로 나눌 때 위아래에 있는 cm²가 소거돼. cm² ÷ (cm² × cm) = 1/cm야. 그래서 처음의 비를 3/cm라고도 써. 재료 1 cm³당 바깥과 맞닿은 넓이가 3 cm²라는 뜻이야.<\/p>\n<\/details>\n<h2>혼자 확인하기<\/h2>\n<p>같은 블록 27개를 가로, 세로, 높이로 세 개씩 쌓았어. 이번에는 층과 층 사이만 벌려서, 아홉 개가 붙어 있는 판 세 장을 만들었어. 위판, 가운데판, 아래판에서 각각 몇 칸이 새로 드러날까? 처음보다 몇 cm²를 더 칠해야 할까?<\/p>\n<p>블록 자체의 총부피는 얼마일까? 재료 1 cm³당 칠할 넓이가 처음보다 커졌는지, 작아졌는지, 그대로인지 나눗셈 없이 설명해 봐.<\/p>\n<details><summary>판을 하나씩 세어 확인하기<\/summary>\n<p>위판은 바닥 아홉 칸, 가운데판은 위아래 열여덟 칸, 아래판은 윗면 아홉 칸이 새로 드러나. 9 + 18 + 9 = <strong>36 cm²<\/strong>가 더 필요해. 틈마다 한쪽만 세면 반대편 열여덟 칸을 놓쳐.<\/p>\n<p>처음 겉넓이는 6 × 9 = 54 cm²야. 판 한 장의 위아래는 18 cm², 옆면은 세 칸씩 네 줄이라 12 cm²야. 세 장이면 30 × 3 = 90 cm²야. 90 − 54 = 36 cm²로 같은 답이 나와.<\/p>\n<p>블록은 여전히 27개라서 총부피는 27 cm³야. 같은 부피에 칠할 넓이가 늘었으니 1 cm³당 칠할 넓이도 커졌어.<\/p>\n<\/details>\n<h2>다음에 다시 만날 질문<\/h2>\n<p>각설탕을 잘게 부쉈는데 가루가 바닥에 뭉쳐 있다면, 새로 생긴 면에 물이 전부 닿을까? 다음에는 <strong>물이 닿는 넓이<\/strong>를 어떻게 바꿀지, 다른 조건은 무엇을 같게 둘지 생각해 보자.<\/p>"
+};
+function startExample(key){
+if(key=="length"){
+
+(()=>{
+const lab=document.getElementById('rulelab'),q=s=>lab.querySelector(s),svg=q('svg');
+const [left,right,check,reset]=lab.querySelectorAll('button');
+const ends=lab.querySelectorAll('.edge'),stick=q('.stick'),scale=q('.scale');
+const marks=Array.from({length:13},(_,i)=>i+1);
+q('.ticks').innerHTML=marks.map(n=>'<g transform="translate('+30*n+' 94)"><path d="M0 0v16" stroke="#765f3c" stroke-width="1.5"/><circle cy="39" r="13" fill="#16594f"/><text y="44" text-anchor="middle" class="mark">'+n+'</text></g>').join('');
+const ticks=[...q('.ticks').children];
+q('.count').innerHTML=[1,2,3,4,5].map(i=>'<text x="'+(30*i-15)+'" y="58">'+i+'</text>').join('');
+let start=2,x=90,shown=false,drag=null;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function draw(){
+  const end=start+5;
+  stick.setAttribute('transform','translate('+x+' 0)');
+  scale.setAttribute('transform','translate('+(x-30*start)+' 0)');
+  ends[0].textContent=start;ends[1].textContent=end;
+  ticks.forEach((t,i)=>{
+    const hit=i+1===start||i+1===end;
+    const center=x+30*(i+1-start);
+    t.children[2].setAttribute('visibility',center<12||center>348?'hidden':'visible');
+    t.children[1].setAttribute('visibility',hit?'visible':'hidden');
+    t.children[2].classList.toggle('hot',hit);
+  });
+  left.disabled=start===1;right.disabled=start===8;
+  q('.hint span').textContent=shown?'다시 움직여도 다섯 칸일까?':start===2?'왼쪽 끝이 4에 오면 오른쪽 끝은?':start===4?'4에서 9까지 몇 칸일까?':'처음과 비교해 봐. 길이도 달라졌을까?';
+  q('.count').setAttribute('visibility',shown?'visible':'hidden');
+  check.textContent=shown?'길이 가리기':'길이 확인';
+  check.setAttribute('aria-expanded',String(shown));
+  q('output').innerHTML=shown?'<b>'+end+' − '+start+' = 5</b> &nbsp;·&nbsp; 길이 <b>5 cm</b>':'왼쪽 끝 <b>'+start+'</b>　오른쪽 끝 <b>'+end+'</b>';
+}
+function move(base,pos,delta,bar){
+  const next=clamp(base+delta,1,8);
+  const newX=bar?clamp(pos+(next-base)*30,30,180):pos;
+  if(start===next&&x===newX)return;
+  start=next;x=newX;draw();
+}
+svg.addEventListener('pointerdown',e=>{
+  const target=e.target.closest('[data-grab]');
+  if(!target||drag||e.button!==0)return;
+  svg.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,base:start,pos:x,px:e.clientX,step:svg.getBoundingClientRect().width/12,bar:target===stick,target};
+  target.classList.add('grabbed');
+});
+svg.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const d=(e.clientX-drag.px)/drag.step;
+  move(drag.base,drag.pos,Math.round(drag.bar?d:-d),drag.bar);
+});
+function release(e){
+  if(drag?.id!==e.pointerId)return;
+  drag.target.classList.remove('grabbed');drag=null;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,release);
+left.onclick=()=>move(start,x,-1,true);
+right.onclick=()=>move(start,x,1,true);
+check.onclick=()=>{shown=!shown;draw()};
+reset.onclick=()=>{start=2;x=90;shown=false;draw()};
+draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
+})();
+
+}
+if(key=="cube"){
+
+(() => {
+  const root = document.getElementById('cube-lab');
+  const svg = root.querySelector('svg');
+  const [prev,next] = root.querySelectorAll('button');
+  const axes = [[0,-44],[39,17],[-28,23]];
+  const project = coords => [0,1].map(i => coords.reduce((s,v,j) => s + v*axes[j][i],0));
+  const blocks = [];
+  const fills = ['#c9e9de','#58948d','#8fbfb7'];
+  const cut = ['#ffc67e','#dc853b','#f3a453'];
+  const moves = ['위층 들어 올리기','좌우로 벌리기','앞뒤로 벌리기','다시 붙이기'];
+  const names = ['모두 붙인 상태','위아래 두 층','두 개씩 붙은 네 쌍','모두 떨어진 상태'];
+  const tag = name => document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(let n=0;n<8;n++){
+    const pos = [n&1,(n>>1)&1,(n>>2)&1];
+    const g = tag('g');
+    g.setAttribute('class','block');
+    const faces = axes.map((axis,k) => {
+      const face = tag('polygon');
+      const points = [[0,0],[0,1],[1,1],[1,0]].map(([a,b])=>{
+        const corner = [.5,.5,.5];
+        corner[(k+1)%3] = a-.5;
+        corner[(k+2)%3] = b-.5;
+        return project(corner).join(',');
+      });
+      face.setAttribute('points',points.join(' '));
+      g.append(face);
+      return face;
+    });
+    blocks.push({pos,g,faces});
+  }
+  blocks.sort((a,b)=>a.pos.reduce((s,v,i)=>s+v-b.pos[i],0));
+  blocks.forEach(b=>svg.append(b.g));
+  let step = 0;
+  function draw(){
+    let area = 0;
+    for(const {pos,g,faces} of blocks){
+      const [x,y] = project(pos.map((v,i)=>(v-.5)*(i<step?[3.35,2.04,2.04][i]:1)));
+      g.style.transform = 'translate('+(170+x)+'px,'+(161+y)+'px)';
+      faces.forEach((face,i)=>{
+        area += i<step ? 2 : 1;
+        face.setAttribute('fill',i<step && !pos[i] ? cut[i] : fills[i]);
+      });
+    }
+    const label = names[step];
+    svg.setAttribute('aria-label',label+' · '+step*4+'쌍의 면이 떨어짐');
+    root.querySelector('.metric span').textContent = label;
+    root.querySelector('.metric strong').textContent = '겉넓이 '+area+' cm²';
+    next.textContent = moves[step];
+    prev.disabled = step===0;
+  }
+  prev.onclick = ()=>{step=Math.max(0,step-1); draw()};
+  next.onclick = ()=>{step=(step+1)%4; draw()};
+  draw();
+})();
+
+}
+}
+/* STUDY EXAMPLES END */
+const examplesByUnit={'f-measure':['length','units','cube'],'f-method':['research'],'p-motion':['motion']};
+const exampleNames={length:'길이',units:'단위 환산',cube:'겉넓이와 부피',research:'구슬 사진',motion:'이동 거리와 변위'};
+function exampleSlot(sv){
+  return examplesByUnit[sv.id] && sv.lesson.state==='done' ? '<div class="unit-examples"></div>' : '';
+}
+// Keep the actual DOM through dwell timers, chapter navigation and sidebar updates.
+function mountExamples(){
+  const sv=UI.study, slot=document.querySelector('#lesson-pane .unit-examples');
+  if(!slot||!sv)return;
+  if(sv.examples){slot.replaceWith(sv.examples);return;}
+  const keys=examplesByUnit[sv.id];
+  sv.examples=slot;
+  const controls=document.createElement('div'), panel=document.createElement('div');
+  controls.className='ex-choices';panel.className='ex-content';
+  const ask=document.createElement('button');
+  ask.type='button';ask.className='linkbtn ex-ask';ask.textContent='질문과 메모 ↓';
+  ask.onclick=()=>{document.querySelector('.study-side')?.scrollIntoView({block:'start'});document.getElementById('chat-input')?.focus({preventScroll:true})};
+  slot.append(controls,ask,panel);
+  const nodes=new Map();
+  function show(key){
+    sv.exampleKey=key;
+    for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.example===key));
+    panel.replaceChildren(); panel.hidden=!key;
+    if(!key)return;
+    if(nodes.has(key)){panel.append(nodes.get(key));return;}
+    const node=document.createElement('section');
+    node.dataset.scene=key;
+    node.innerHTML=exampleHTML[key];
+    panel.append(node);nodes.set(key,node);
+    startExample(key);
+    const back=document.createElement('button');
+    back.type='button';back.className='linkbtn';
+    back.textContent='단원 설명 이어 읽기';
+    const bridge=document.createElement('p');
+    bridge.textContent={
+      length:'친구에게 같은 길이의 선을 그려 달라고 할 때 썼던 cm를 떠올려 봐. 길이 말고 시간이나 질량을 잴 때는 어떤 단위를 함께 쓰기로 했을까?',
+      units:'cm와 mm는 둘 다 미터를 기준으로 붙인 이름이야. 단위 이름 앞에 붙은 말에서 한 칸의 크기를 어떻게 알아낼 수 있을까?',
+      cube:'한 변은 cm, 한 면의 넓이는 cm², 블록의 부피는 cm³로 썼지. 길이의 단위 하나에서 어떻게 다른 단위들이 생기는지 살펴보자.',
+      research:'사진에 찍힌 사실과 사진 사이에 일어났으리라 추측한 일을 구별했지. 이번에는 두 설명을 가려낼 실험을 어떻게 설계할지 살펴보자.',
+      motion:'이제 구슬의 위치를 시간에 따라 그래프로 그려 보자. 구슬이 돌아선 순간은 그래프에 어떻게 나타날까?'
+    }[key];
+    node.append(bridge);
+    back.onclick=()=>{show('');controls.lastChild.focus({preventScroll:true});controls.scrollIntoView({block:'center'})};
+    node.append(back);
+    document.dispatchEvent(new CustomEvent('study-example',{detail:{key,node}}));
+  }
+  for(const key of [...keys,'']){
+    const b=document.createElement('button');
+    b.type='button';b.dataset.example=key;b.textContent=exampleNames[key]||'단원 설명';
+    b.onclick=()=>show(key);controls.append(b);
+  }
+  show(keys[0]);
+}
+function activeExample(sv){
+  if(!sv.exampleKey||!sv.examples?.isConnected||sv!==UI.study)return null;
+  const node=sv.examples.querySelector('[data-scene]');
+  if(!node)return null;
+  const title=node.querySelector('h3').textContent;
+  const ends=[...node.querySelectorAll('.edge')].map(t=>t.textContent);
+  const state=ends.length?'왼쪽 눈금 '+ends[0]+', 오른쪽 눈금 '+ends[1]:node.querySelector('.metric')?.innerText.replace(/\s+/g,' ')||'';
+  return {title,state,node};
+}
+function chatLesson(sv){
+  const ex=activeExample(sv);
+  return ex?'[현재 관찰] '+ex.title+' '+ex.state+'\n'+ex.node.innerText.slice(0,3000)+'\n[단원 본문]\n'+sv.lesson.md:sv.lesson.md;
+}
 function lessonStep(sv,n){
   return `<div class="study-grid" style="--dc:var(${DOM[n.d].c})">
     <article class="lesson" id="lesson-pane">${lessonPane(sv,n)}</article>
@@ -1991,6 +2210,7 @@ function paintLesson(){
   const el=$('#lesson-pane'); if(!(el&&UI.view==='study'&&UI.study?.step==='lesson')) return;
   const focusTyped=document.activeElement?.id==='chk-typed', focusCf=document.activeElement?.classList?.contains('cf-in')?document.activeElement.dataset.k:null;
   el.innerHTML=lessonPane(UI.study,NODE[UI.study.id]);
+  mountExamples();
   if(focusCf){ const t=[...document.querySelectorAll('.cf-in')].find(x=>x.dataset.k===focusCf); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); } }
   if(focusTyped){ const t=$('#chk-typed'); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); } }
 }
@@ -2357,7 +2577,7 @@ function readerHTML(sv){
   return `<div class="reader" id="reader">
     <div class="rd-top"><span class="eyebrow" style="margin:0">${R.toc?'목차':esc(c.sec||'설명')}</span><span class="rd-tools"><button type="button" class="linkbtn" data-act="rd-toc">${R.toc?'목차 닫기':'목차'}</button>${(R.free||r.rd)?'<button type="button" class="linkbtn" data-act="rd-whole">전체 보기</button>':''}${L.state==='done'&&ENV.sample&&!STORED.has(`lessons/${sv.id}`)?'<button type="button" class="linkbtn" data-act="regen">다시 쓰기</button>':''}<span class="mono rd-count">${R.i+1} / ${N}${streaming?'+':''}</span></span></div>
     <div class="rd-bar" role="group" aria-label="장 이동">${segs}</div>
-    <div class="rd-body">${R.toc?tocHTML(chunks,R):body}</div>
+    <div class="rd-body">${R.toc?tocHTML(chunks,R):(R.i===0?exampleSlot(sv):'')+body}</div>
   </div>
   <div class="reader-spacer" aria-hidden="true"></div>
   <div class="rd-navbar"><div class="rd-navin"><div class="rd-nav"><button type="button" class="btn ghost rd-prev" data-act="rd-prev"${R.i===0?' disabled':''}>← 이전 장</button><button type="button" class="btn primary rd-next" data-act="rd-next"${canNext?'':' disabled'} aria-label="${wait>0?'읽을 시간이 지나면 켜져':label}">${fill}<span class="rd-lbl">${label}</span></button></div></div></div>`;
@@ -2377,7 +2597,7 @@ function tocHTML(chunks,R){
 }
 function wholeHTML(sv){
   return `<div class="rd-top" style="margin-bottom:16px"><span class="eyebrow" style="margin:0">전체 보기</span><span class="rd-tools"><button type="button" class="linkbtn" data-act="rd-whole">한 장씩 보기</button></span></div>
-  <div class="md" id="lesson-body">${md(sv.lesson.md)}</div>
+  ${exampleSlot(sv)}<div class="md" id="lesson-body">${md(sv.lesson.md)}</div>
   <div class="lesson-foot"><button type="button" class="btn primary" data-act="step" data-step="cards">암기로 →</button></div>`;
 }
 function scrollToReader(){ const el=$('#reader'); if(!el) return; const top=el.getBoundingClientRect().top; if(top<70||top>window.innerHeight*0.4) window.scrollTo({top:Math.max(0,top+window.scrollY-80)}); }
@@ -2703,6 +2923,7 @@ function render(){
   const main=$('#main');
   main.className='view-'+UI.view;
   main.innerHTML=VIEWS[UI.view]();
+  mountExamples();
   renderDrawer();
   if(UI.view==='map') requestAnimationFrame(drawLinks);
 }
@@ -2988,7 +3209,7 @@ async function sendChat(text){
   const n=NODE[sv.id];
   const hist=sv.chat.slice(0,-1).filter(t=>t.content).slice(-8).map(t=>({role:t.role,content:t.content}));
   try{
-    const r=await ENV.sample([{role:'user',content:chatRules(n,sv.lesson.md)},...hist],{cache:false, onText:({text})=>{ a.content=text; a.pending=false; paintChat(); }});
+    const r=await ENV.sample([{role:'user',content:chatRules(n,chatLesson(sv))},...hist],{cache:false, onText:({text})=>{ a.content=text; a.pending=false; paintChat(); }});
     a.content=r.text;
   }catch(e){ a.content=e.text||''; a.err=sampleErr(e); }
   a.pending=false; sv.chatBusy=false; paintChat();
@@ -3035,6 +3256,8 @@ function fixHere(sv){
   const R=sv.reader, L=sv.lesson;
   if(!R||!L.md) return {page:0, of:0, sec:'', at:''};
   const ch=readChunks(sv), N=ch.length;
+  const ex=activeExample(sv);
+  if(ex)return {page:R.whole?0:R.i+1,of:N,sec:ex.title,at:ex.state||ex.title};
   if(R.whole) return {page:0, of:N, sec:'전체 보기', at:''};
   const c=ch[Math.min(R.i,N-1)]||{};
   const at=c.type==='book'?`교재 문제 목표 ${c.o}`:String(c.body||c.q||'').replace(/```[\s\S]*?```/g,' [그림] ').replace(/[#*>`|]/g,'').replace(/\s+/g,' ').trim().slice(0,160);
