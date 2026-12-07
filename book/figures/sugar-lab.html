@@ -1,0 +1,73 @@
+<section id="sugar-lab" aria-label="두 컵의 각설탕 실험 설계">
+<style>
+#sugar-lab{margin:1.5em auto;padding:14px;border:1px solid #ccded9;border-radius:14px;background:#fff;color:#193d40;line-height:1.55;max-width:540px}
+#sugar-lab .cups,#sugar-lab .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+#sugar-lab .cups{background:#f3f7f5;border-radius:10px;padding:12px 0;font-size:15px}
+#sugar-lab .cups b,#sugar-lab .cups span{display:block}
+#sugar-lab svg{display:block;width:100%;max-width:176px;margin:auto}
+#sugar-lab fieldset{margin:12px 0 0;padding:0;border:0;min-width:0}
+#sugar-lab legend{font-size:15px;font-weight:600;margin:0 0 5px;padding:0}
+#sugar-lab button{font:inherit;font-size:15px;font-weight:600;min-height:44px;border-radius:9px;border:1px solid #afc9c2;background:white;color:#215651;cursor:pointer;padding:7px 2px;white-space:normal}
+#sugar-lab button[aria-pressed=true]{background:#dff2ec;border:2px solid #14665b;color:#11463f}
+#sugar-lab button[aria-pressed=true]::before{content:"✓ "}
+#sugar-lab button:focus-visible{outline:3px solid #b45b18;outline-offset:2px}
+#sugar-lab .check{width:100%;margin-top:16px;background:#145d55;color:white;border:0}
+#sugar-lab .result{font-size:15px;margin:12px 0 0}
+</style>
+<div class="cups">
+  <div><b>A · 그대로 두기</b><svg viewBox="0 0 160 116" aria-hidden="true"></svg><span>찬물 · 한 덩이</span></div>
+  <div><b>B · 바꿔 보기</b><svg viewBox="0 0 160 116" aria-hidden="true"></svg><span>따뜻한 물 · 여덟 조각</span></div>
+</div>
+<fieldset><legend>B의 물 온도</legend><div class="choices">
+  <button type="button" aria-pressed="false">찬물</button>
+  <button type="button" aria-pressed="true">따뜻한 물</button>
+</div></fieldset>
+<fieldset><legend>B의 각설탕</legend><div class="choices">
+  <button type="button" aria-pressed="false">한 덩이</button>
+  <button type="button" aria-pressed="true">여덟 조각</button>
+</div></fieldset>
+<button type="button" class="check">무엇을 비교할 수 있을까?</button>
+<div class="result" role="status" aria-live="polite"></div>
+<noscript>찬물에 한 덩이를 넣은 A와 비교할 컵을 종이에 그려 봐. 따뜻한 물과 찬물, 한 덩이와 여덟 조각을 짝지으면 네 가지가 나와.</noscript>
+<script>
+(() => {
+  const root = document.getElementById('sugar-lab');
+  const [cupA,cupB] = root.querySelectorAll('svg');
+  const label = root.querySelector('.cups > div:last-child span');
+  const groups = [...root.querySelectorAll('fieldset')];
+  const result = root.querySelector('.result');
+  const state = [1,1];
+  function cube(x,y,size){
+    return '<g transform="translate('+x+' '+y+') scale('+size+')" stroke="#426369" stroke-width="1" stroke-linejoin="round">'+
+      '<path fill="#fff" d="M-10 -5 0 -10 10 -5 0 0Z"/>'+
+      '<path fill="#f9faf4" d="M-10 -5 0 0V11L-10 6Z"/>'+
+      '<path fill="#d3e2e1" d="M0 0 10 -5V6L0 11Z"/></g>';
+  }
+  function draw(svg,warm,split){
+    const line = warm ? '#a85023' : '#21618a';
+    const pieces = split ? Array.from({length:8},(_,i)=>cube(44+24*(i%4),55+26*Math.floor(i/4),1)).join('') : cube(80,68,2);
+    svg.innerHTML = '<path fill="'+(warm?'#fbe5ce':'#d8edf7')+'" d="M23 36H137L131 98Q131 104 124 104H36Q29 104 29 98Z"/>'+
+      '<path stroke="'+line+'" stroke-width="2" d="M23 36H137"/>'+
+      '<path d="M16 12H21L29 98Q29 104 36 104H124Q131 104 131 98L139 12H144" stroke="#476365" stroke-width="2.3" fill="none" stroke-linecap="round"/>'+pieces;
+  }
+  const messages = [
+    '두 컵의 조건이 같아. 같은 조건에서 시간이 얼마나 달라지는지 살펴볼 수 있어. 온도나 조각 크기를 바꾼 효과는 알 수 없어.',
+    '물은 둘 다 차갑고 조각 크기만 달라. 찬물에서 각설탕을 나누면 시간이 달라지는지 시험할 수 있어.',
+    '각설탕은 둘 다 한 덩이고 물의 온도만 달라. 한 덩이가 녹는 시간이 온도에 따라 달라지는지 시험할 수 있어.',
+    '온도와 조각 크기가 함께 달라. 시간이 달라도 어느 조건이 얼마나 영향을 줬는지 이 두 컵만으로는 가릴 수 없어.'
+  ];
+  function update(check){
+    const [warm,split] = state;
+    groups.forEach((g,i)=>g.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(state[i]===j))));
+    draw(cupB,warm,split);
+    label.textContent = (warm?'따뜻한 물':'찬물')+' · '+(split?'여덟 조각':'한 덩이');
+    result.textContent = check ? messages[2*warm+split] : '';
+    root.dataset.observation = 'A는 찬물 · 한 덩이, B는 '+label.textContent+'. '+(check?result.textContent:'비교 확인 전.');
+  }
+  groups.forEach((g,i)=>g.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>{state[i]=j;update(false);})));
+  root.querySelector('.check').addEventListener('click',()=>update(true));
+  draw(cupA,false,false);
+  update(false);
+})();
+</script>
+</section>

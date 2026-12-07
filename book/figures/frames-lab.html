@@ -1,0 +1,72 @@
+<section id="frames-lab" aria-label="사진을 한 장 더 본 뒤 판단 고치기" hidden>
+<style>
+#frames-lab{border:1px solid #c9dcd7;border-radius:14px;padding:14px 12px;line-height:1.6;color:#1b4242;background:#fff;word-break:keep-all;font-size:15px}
+#frames-lab [hidden]{display:none}
+#frames-lab .sheet-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+#frames-lab input{display:block;width:100%;font-size:16px;border-radius:7px;border:1px solid #afc7c6;padding:9px;min-height:44px;background:white;color:#173e40}
+#frames-lab button{background:#175f58;color:white;border:0;border-radius:9px;min-height:44px;padding:8px 10px;font:inherit;cursor:pointer;width:100%}
+#frames-lab .again{background:#eff5f3;color:#165a54;margin-top:8px}
+#frames-lab output{display:block;margin-top:10px}
+#frames-lab .record{padding:10px;background:#eff6f3;border-radius:8px}
+#frames-lab img{width:100%;height:auto}
+</style>
+<div class="record" hidden></div>
+<div class="middle" hidden></div>
+<b class="prompt">두 사진으로 내린 판단</b>
+<div class="sheet-row">
+<label>변위 (cm)<input type="text" maxlength="8" autocomplete="off" placeholder="방향과 크기"></label>
+<label>최소 거리 (cm)<input inputmode="decimal" maxlength="8" autocomplete="off" placeholder="몇 cm일까?"></label>
+</div>
+<button type="button" class="go">기록하고 가운데 사진 열기</button>
+<output aria-live="polite"></output>
+<button type="button" class="again" hidden>처음부터 다시 보기</button>
+<script>
+(()=>{
+function initFrames(){
+const root=document.getElementById('frames-lab'),q=s=>root.querySelector(s);
+const [x,d]=root.querySelectorAll('input'),record=q('.record'),middle=q('.middle'),out=q('output');
+const extra=root.nextElementSibling?.nextElementSibling;
+const photo=extra?.querySelector('img');
+if(!photo)return;
+middle.append(photo.cloneNode(true));extra.hidden=true;
+let before=null;
+function read(input){
+  const s=input.value.trim().replace('−','-').replace(',','.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;
+}
+function describe([a,b]){return '변위 '+(a>0?'+':'')+a+' cm, 최소 거리 '+b+' cm'}
+function observe(result){
+  root.dataset.observation=before?'첫 판단은 '+describe(before)+'. 가운데 사진을 열었어. '+result:'두 사진만 보고 판단하는 중. 가운데 사진과 답은 아직 공개하지 말 것.';
+}
+q('.go').onclick=()=>{
+  const a=read(x),b=read(d);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||b<0){
+    out.textContent='두 칸에 숫자를 써 줘. 왼쪽으로 옮겨 갔다면 변위에 −를 붙여. 거리는 0 이상이야.';return;
+  }
+  if(!before){
+    before=[a,b];record.textContent='처음에 적은 값 · '+describe(before);
+    record.hidden=middle.hidden=q('.again').hidden=false;
+    q('.prompt').textContent='세 장을 보고 다시 적어 봐. 세 사진에 모두 맞으면서 이동 거리가 다른 두 경로도 그려 봐.';
+    x.value=d.value='';out.textContent='';q('.go').textContent='처음 판단과 비교하기';observe('');return;
+  }
+  const msg=[];
+  if(a!==2)msg.push('변위는 마지막 눈금 4에서 처음 눈금 2를 빼 봐. 가운데 사진은 어느 쪽 끝도 바꾸지 않아.');
+  if(b!==6)msg.push('2에서 6까지 간 거리와 6에서 4까지 돌아온 거리를 더해 봐.');
+  if(!msg.length)msg.push('맞아. 변위는 처음부터 +2 cm였어. 최소 거리는 두 장일 때 2 cm, 세 장일 때 6 cm야. 실제로는 더 갔을 수도 있지.');
+  out.textContent=msg.join(' ');observe('세 장을 보고 쓴 값은 '+describe([a,b]));
+};
+for(const input of [x,d])input.oninput=()=>{out.textContent='';observe('')};
+q('.again').onclick=()=>{
+  before=null;x.value=d.value=out.textContent='';
+  record.hidden=middle.hidden=q('.again').hidden=true;
+  q('.go').textContent='기록하고 가운데 사진 열기';q('.prompt').textContent='두 사진으로 내린 판단';
+  for(const el of root.parentElement.querySelectorAll('details'))el.open=false;
+  observe('');
+};
+observe('');root.hidden=false;
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFrames,{once:true});
+else initFrames();
+})();
+</script>
+</section>

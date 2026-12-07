@@ -1,0 +1,137 @@
+<section id="units-lab" aria-label="친구의 자로 작은 칸 세기와 단위 환산" hidden>
+<style>
+#units-lab{margin:20px auto;border:1px solid #d3dfda;border-radius:16px;background:#fff;color:#183e40;overflow:hidden;font:inherit;font-size:15px;line-height:1.55;word-break:keep-all;font-variant-numeric:tabular-nums}
+#units-lab[hidden]{display:none}
+#units-lab .ul-pad{padding:12px 14px}
+#units-lab .ul-prompt{font-weight:650;margin:0 0 6px}
+#units-lab svg{display:block;width:100%;max-width:460px;margin:auto;font-family:inherit}
+#units-lab .ul-hit{cursor:pointer;touch-action:manipulation}
+#units-lab input[type=range]{display:block;width:100%;box-sizing:border-box;margin:0;height:44px;accent-color:#145d55;cursor:pointer}
+#units-lab .ul-row{display:flex;gap:6px;margin:0}
+#units-lab button{flex:1;min-width:0;min-height:44px;padding:6px 3px;border:1px solid #c9dbd6;border-radius:9px;background:white;color:#15574f;font:inherit;font-weight:600;line-height:1.3;cursor:pointer}
+#units-lab button[aria-pressed=true]{background:#145d55;border-color:#145d55;color:#fff}
+#units-lab button:disabled{opacity:.46;cursor:default}
+#units-lab :focus-visible{outline:3px solid #9d5313;outline-offset:1px}
+#units-lab .ul-convert{background:#f1f6f4;border-top:1px solid #dbe7e2}
+#units-lab .ul-ask{text-align:center;font-size:17px;font-weight:650;margin:12px 0 8px}
+#units-lab output{display:block;text-align:center;color:#184e48}
+#units-lab .ul-note{margin-top:10px;text-align:left}
+#units-lab .ul-note[data-retry=true]{color:#834111}
+#units-lab .ul-count{font-size:16px;font-weight:650}
+</style>
+<div class="ul-pad">
+<div class="ul-prompt">자를 짚어 봐. 작은 칸을 몇 개 채우면 막대 끝에 닿을까?</div>
+<svg viewBox="0 0 340 185" role="img" aria-labelledby="ul-title">
+<title id="ul-title"></title>
+<g font-size="15" fill="#16594f" font-weight="600">
+<text x="20" y="18">내 막대</text><text x="320" y="18" text-anchor="end">큰 칸 하나는 1 cm</text>
+</g>
+<rect x="20" y="27" width="300" height="21" rx="3" fill="#15685d"/>
+<path d="M80 27V48M140 27V48M200 27V48M260 27V48" stroke="#c9eee3" stroke-width="1.6"/>
+<rect x="20" y="48" width="300" height="27" fill="#e5eef2"/>
+<rect class="ul-fill" x="20" y="48" width="0" height="27" fill="#f5b355"/>
+<g class="ul-ticks"></g>
+<path class="ul-bracket" fill="none" stroke="#a85713" stroke-width="2"/>
+<text class="ul-zoom" x="170" y="127" font-size="15" font-weight="600" fill="#68441e" text-anchor="middle"></text>
+<g class="ul-cells" font-size="15" fill="#583712" text-anchor="middle"></g>
+<text x="170" y="181" font-size="15" text-anchor="middle" fill="#245779">친구의 자에서 작은 칸 하나는 1 mm</text>
+<rect class="ul-hit" x="10" y="22" width="320" height="78" fill="transparent"/>
+</svg>
+<output class="ul-count" for="ul-slider"></output>
+<input id="ul-slider" type="range" min="0" max="50" step="1" value="0" aria-label="막대 왼쪽 끝부터 채운 작은 칸 수">
+<div class="ul-row">
+<button type="button" data-step="0">다시 세기</button>
+<button type="button" data-step="1">+1칸</button>
+<button type="button" data-step="10">+10칸</button>
+</div>
+</div>
+<div class="ul-pad ul-convert">
+<div class="ul-prompt">막대 전체 길이를 어느 단위로 바꿔 볼까?</div>
+<div class="ul-row" role="group" aria-label="환산 방향">
+<button type="button" data-from="cm" aria-pressed="true">cm → mm</button>
+<button type="button" data-from="mm" aria-pressed="false">mm → cm</button>
+</div>
+<div class="ul-ask"></div>
+<div class="ul-row" role="group" aria-label="칸 수를 바꾸는 계산">
+<button type="button" data-op="multiply">10을 곱해</button>
+<button type="button" data-op="divide">10으로 나눠</button>
+</div>
+<output class="ul-note" aria-live="polite"></output>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('units-lab');
+  const q=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
+  const slider=q('input'), note=q('.ul-note'), steps=all('[data-step]');
+  const directions=all('[data-from]'), ops=all('[data-op]');
+  const ticks=q('.ul-ticks'), cells=q('.ul-cells');
+  function add(parent,tag,attrs,text=''){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+    node.textContent=text;
+    parent.appendChild(node);
+    return node;
+  }
+  for(let n=0;n<=50;n++){
+    const x=20+n*6;
+    add(ticks,'path',{d:'M'+x+' 48v'+(n%10===0?27:n%5===0?18:11),stroke:'#315565','stroke-width':n%10===0?1.6:1});
+    if(n%10===0)add(ticks,'text',{x,y:94,'font-size':15,'text-anchor':'middle',fill:'#245779'},20+n);
+  }
+  const zoom=Array.from({length:10},(_,i)=>{
+    const x=20+i*30;
+    const cell=add(cells,'rect',{x,y:134,width:30,height:27,stroke:'#839fa8'});
+    const label=add(cells,'text',{x:x+15,y:153},i+1);
+    return {cell,label};
+  });
+  let from='cm', choice='';
+  function observe(){
+    root.dataset.observation=q('title').textContent+' '+q('.ul-ask').textContent+' '+(choice?q('[data-op="'+choice+'"]').textContent+' 선택. ':'')+note.textContent;
+  }
+  function count(){
+    const n=Number(slider.value), group=Math.max(0,Math.ceil(n/10)-1), filled=n-group*10;
+    const start=20+10*group;
+    q('.ul-fill').setAttribute('width',6*n);
+    q('.ul-bracket').setAttribute('d','M'+(20+60*group)+' 99v5h60v-5');
+    q('.ul-zoom').textContent=start+' mm부터 '+(start+10)+' mm까지 확대';
+    zoom.forEach(({cell,label},i)=>{
+      cell.setAttribute('fill',i<filled?'#f5b355':'#eef4f7');
+      label.setAttribute('visibility',i<filled?'visible':'hidden');
+    });
+    const msg='작은 칸 '+n+'개 · '+(n===50?'끝 눈금 70 mm':'지금 눈금 '+(20+n)+' mm');
+    q('.ul-count').textContent=msg;
+    slider.setAttribute('aria-valuetext',msg);
+    q('title').textContent='막대는 20 mm에서 70 mm까지 놓여 있어. '+msg+'. '+start+' mm부터 확대한 한 묶음에서 '+filled+'칸을 채웠어.';
+    steps.forEach(b=>{const d=Number(b.dataset.step);b.disabled=d===0?n===0:n+d>50;});
+    observe();
+  }
+  function convert(){
+    const small=from==='cm';
+    const correct=choice===(small?'multiply':'divide');
+    directions.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.from===from)));
+    ops.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===choice)));
+    q('.ul-ask').textContent=small?'5 cm는 몇 mm일까?':'50 mm는 몇 cm일까?';
+    note.dataset.retry=String(!!choice&&!correct);
+    if(!choice)note.textContent=small?'칸이 더 작아지면 필요한 칸 수는 어떻게 될까?':'작은 칸을 열 개씩 묶으면 묶음 수는 어떻게 될까?';
+    else if(correct)note.textContent=small?'5 × 10 = 50. 큰 칸 다섯 개에 작은 칸이 열 개씩 들어가. 그래서 5 cm = 50 mm야.':'50 ÷ 10 = 5. 작은 칸 쉰 개를 열 개씩 묶으면 다섯 묶음이야. 그래서 50 mm = 5 cm야.';
+    else note.textContent=small?'5를 10으로 나누면 한 칸도 안 돼. 확대해 보니 큰 칸 하나에만 작은 칸이 열 개 들어가네. 다시 골라 봐.':'50에 10을 곱하면 500이야. 막대 양 끝을 봐. 큰 칸이 작은 칸 쉰 개보다 더 많이 들어갈까? 다시 골라 봐.';
+    observe();
+  }
+  q('.ul-hit').addEventListener('click',event=>{
+    const svg=q('svg'), point=svg.createSVGPoint();
+    point.x=event.clientX;point.y=event.clientY;
+    const x=point.matrixTransform(svg.getScreenCTM().inverse()).x;
+    slider.value=Math.max(0,Math.min(50,Math.round((x-20)/6)));
+    count();
+  });
+  slider.addEventListener('input',count);
+  steps.forEach(b=>b.addEventListener('click',()=>{
+    const d=Number(b.dataset.step);
+    slider.value=d?Number(slider.value)+d:0;
+    count();
+  }));
+  directions.forEach(b=>b.addEventListener('click',()=>{from=b.dataset.from;choice='';convert();}));
+  ops.forEach(b=>b.addEventListener('click',()=>{choice=b.dataset.op;convert();}));
+  count();convert();root.hidden=false;
+})();
+</script>
+</section>

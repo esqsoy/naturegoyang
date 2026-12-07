@@ -10,9 +10,11 @@ PILOT = ROOT / 'design/entry-pilot'
 LESSONS = [
     (PILOT / 'measuring-length.md', 'length', '01 길이'),
     (PILOT / 'reading-centimetres-and-millimetres.md', 'units', '02 단위'),
-    (BOOK / 'distance-and-displacement.md', 'motion', '03 변위'),
-    (BOOK / 'missing-frame.md', 'research', '모의 연구'),
-    (BOOK / 'cube.md', 'cube', '04 블록'),
+    (BOOK / 'cube.md', 'cube', '03 블록'),
+    (BOOK / 'missing-frame.md', 'research', '04 사진'),
+    (BOOK / 'sugar.md', 'sugar', '05 각설탕'),
+    (BOOK / 'distance-and-displacement.md', 'motion', '06 변위'),
+    (BOOK / 'photo-time.md', 'time', '07 시간'),
 ]
 
 STYLE = """
@@ -27,15 +29,17 @@ nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
-main:not(:has(article:target)) nav a:last-child,
+main:not(:has(article:target)) nav a:first-child,
+main:has(#sugar:target) nav a[href="#sugar"],
+main:has(#time:target) nav a[href="#time"],
 main:has(#length:target) a[href="#length"]:is(nav a),
 main:has(#units:target) a[href="#units"]:is(nav a),
 main:has(#motion:target) a[href="#motion"]:is(nav a),
 main:has(#research:target) nav a[href="#research"],
 main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
-article:target,#cube{display:block}
-article:target ~ #cube{display:none}
+article:target,main:not(:has(article:target)) #length{display:block}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -75,15 +79,18 @@ def lesson(path):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.svg)\)', block)
-        if block == '<!-- paper-lab -->':
-            yield (BOOK / 'figures/paper-lab.html').read_text(encoding='utf-8')
-        elif block == '<!-- cube-lab -->':
-            yield (BOOK / 'figures/cube-lab.html').read_text(encoding='utf-8')
+        marker = re.fullmatch(r'<!-- (paper|cube|layers|time|sugar|frames)-lab -->', block)
+        if marker:
+            yield (BOOK / f'figures/{marker[1]}-lab.html').read_text(encoding='utf-8')
         elif image:
             data = b64encode((path.parent / image[2]).read_bytes()).decode()
             yield f'<figure><img alt="{escape(image[1])}" src="data:image/svg+xml;base64,{data}"></figure>'
             if image[2] == 'ruler-shift.svg':
                 yield (BOOK / 'figures/ruler-lab.html').read_text(encoding='utf-8')
+            elif image[2] == 'centimetre-detail.svg':
+                yield (BOOK / 'figures/units-lab.html').read_text(encoding='utf-8')
+            elif image[2] == 'figures/distance-and-displacement.svg':
+                yield (BOOK / 'figures/motion-lab.html').read_text(encoding='utf-8')
         elif block.startswith(('[앞 수업 ·', '[첫 모의 연구 ·')):
             continue
         elif block.startswith('[앞 수업]'):
@@ -121,7 +128,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if (html.count('<img ') != 5 or html.count('id="cube-lab"') != 1 or html.count('id="rulelab"') != 1
+    if (html.count('<img ') != 5 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames')) or html.count('id="rulelab"') != 1
             or html.count('id="paper"') != 1 or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

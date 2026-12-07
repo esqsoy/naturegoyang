@@ -12,15 +12,17 @@ nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
-main:not(:has(article:target)) nav a:last-child,
+main:not(:has(article:target)) nav a:first-child,
+main:has(#sugar:target) nav a[href="#sugar"],
+main:has(#time:target) nav a[href="#time"],
 main:has(#length:target) a[href="#length"]:is(nav a),
 main:has(#units:target) a[href="#units"]:is(nav a),
 main:has(#motion:target) a[href="#motion"]:is(nav a),
 main:has(#research:target) nav a[href="#research"],
 main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
-article:target,#cube{display:block}
-article:target ~ #cube{display:none}
+article:target,main:not(:has(article:target)) #length{display:block}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -40,9 +42,11 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 <main id="top"><header>과학고양<span>입문부</span><a href="https://claude.ai/artifact/F41365G2ctAVkpdP9qnscp" target="_blank" rel="noopener noreferrer">기존 앱 · 질문과 메모 ↗</a></header><nav>
 <a href="#length">01 길이</a>
 <a href="#units">02 단위</a>
-<a href="#motion">03 변위</a>
-<a href="#research">모의 연구</a>
-<a href="#cube">04 블록</a>
+<a href="#cube">03 블록</a>
+<a href="#research">04 사진</a>
+<a href="#sugar">05 각설탕</a>
+<a href="#motion">06 변위</a>
+<a href="#time">07 시간</a>
 </nav>
 <article id="length">
 <h1>눈금 0이 지워진 자로도 길이를 잴 수 있을까?</h1>
@@ -251,12 +255,151 @@ draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
 <p>아까 통화한 친구가 자로 선을 긋더니 이렇게 말해. “5 cm면 내 자로는 쉰 칸인데?”</p>
 <p>우리는 다섯 칸을 셌지. 둘 다 제대로 쟀다면 어느 자의 눈금이 더 촘촘할까?</p>
 <figure><img alt="같은 자에서 막대의 양 끝은 2와 7 cm, 곧 20과 70 mm에 놓인다. 아래에는 2 cm와 3 cm 사이를 확대해 1 mm 간격 열 개를 보였다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iMjY0IiB2aWV3Qm94PSIwIDAgNDIwIDI2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgo8dGl0bGUgaWQ9InRpdGxlIj7qsJnsnYAg66eJ64yA66W8IGNt7JmAIG1t66GcIOydveq4sDwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj7snITsqr0g7J6Q7J2YIOyEvO2LsOuvuO2EsCDriIjquIgg7JWE656Y7JeQIOuwgOumrOuvuO2EsCDriIjquIjqsJLsnYQg7ZWo6ruYIOyggeyXiOuLpC4g66eJ64yA7J2YIOyWkSDrgZ3snYAgMuyZgCA3IGNtLCDspokgMjDqs7wgNzAgbW3sl5Ag64aT7J2464ukLiDslYTrnpjsqr3snYAgMuyXkOyEnCAzIGNtIOyCrOydtOydmCDsl7Qg6rCE6rKp7J2EIO2ZleuMgO2VnCDqt7jrprzsnbTri6QuPC9kZXNjPgo8cmVjdCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjI2NCIgZmlsbD0iI2ZmZmZmZiIvPgo8ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzE5MmQzNSI+Cjx0ZXh0IHg9IjI0IiB5PSIyMyI+6rCZ7J2AIOunieuMgDwvdGV4dD4KPHJlY3QgeD0iNzUiIHk9IjM0IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iIzMxNWQ2OSIvPgo8cGF0aCBkPSJNNzUgNDRWNjQiIHN0cm9rZT0iIzMxNWQ2OSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CjxwYXRoIGQ9Ik0zMTUgNDRWNjQiIHN0cm9rZT0iIzMxNWQ2OSIgc3Ryb2tlLWRhc2hhcnJheT0iMiAyIi8+CjxwYXRoIGQ9Ik0yNyA2NEgzNjMiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjcuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjI3IiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48dGV4dCB4PSIyNyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD4KPHBhdGggZD0iTTMxLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNi42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNDEuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTQ2LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik01MS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNTUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTYwLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik02NS40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNNzAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTc1LjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSI3NSIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHRleHQgeD0iNzUiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjA8L3RleHQ+CjxwYXRoIGQ9Ik03OS44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNODQuNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTg5LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik05NC4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNOTkuMCA2NHY3IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTEwMy44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTA4LjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMTMuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTExOC4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTIzLjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSIxMjMiIHk9Ijk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0Pjx0ZXh0IHg9IjEyMyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMDwvdGV4dD4KPHBhdGggZD0iTTEyNy44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTMyLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMzcuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE0Mi4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTQ3LjAgNjR2NyIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xNTEuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE1Ni42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTYxLjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xNjYuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE3MS4wIDY0djExIiBzdHJva2U9IiMzMzQ1NGEiLz4KPHRleHQgeD0iMTcxIiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD48dGV4dCB4PSIxNzEiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDA8L3RleHQ+CjxwYXRoIGQ9Ik0xNzUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE4MC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTg1LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xOTAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE5NS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTk5LjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMDQuNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTIwOS40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjE0LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMTkuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjIxOSIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+PHRleHQgeD0iMjE5IiB5PSIxMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjUwPC90ZXh0Pgo8cGF0aCBkPSJNMjIzLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yMjguNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTIzMy40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjM4LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNDMuMCA2NHY3IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI0Ny44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjUyLjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNTcuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI2Mi4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjY3LjAgNjR2MTEiIHN0cm9rZT0iIzMzNDU0YSIvPgo8dGV4dCB4PSIyNjciIHk9Ijk0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42PC90ZXh0Pjx0ZXh0IHg9IjI2NyIgeT0iMTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42MDwvdGV4dD4KPHBhdGggZD0iTTI3MS44IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjc2LjYgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yODEuNCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI4Ni4yIDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjkxLjAgNjR2NyIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yOTUuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMwMC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzA1LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zMTAuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMxNS4wIDY0djExIiBzdHJva2U9IiMzMzQ1NGEiLz4KPHRleHQgeD0iMzE1IiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzwvdGV4dD48dGV4dCB4PSIzMTUiIHk9IjExOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzA8L3RleHQ+CjxwYXRoIGQ9Ik0zMTkuOCA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMyNC42IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzI5LjQgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zMzQuMiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTMzOS4wIDY0djciIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzQzLjggNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNDguNiA2NHY0IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTM1My40IDY0djQiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzU4LjIgNjR2NCIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNjMuMCA2NHYxMSIgc3Ryb2tlPSIjMzM0NTRhIi8+Cjx0ZXh0IHg9IjM2MyIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PHRleHQgeD0iMzYzIiB5PSIxMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjgwPC90ZXh0Pgo8dGV4dCB4PSIzODUiIHk9Ijk0Ij5jbTwvdGV4dD48dGV4dCB4PSIzODUiIHk9IjExOSI+bW08L3RleHQ+CjxwYXRoIGQ9Ik03NSAxMjh2NWg0OHYtNSIgc3Ryb2tlPSIjMzE1ZDY5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPHRleHQgeD0iMjQiIHk9IjE2NyI+MuKAkzMgY20g7IKs7J2066W8IO2ZleuMgO2VmOuptDwvdGV4dD4KPHJlY3QgeD0iMzIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjY3IiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YxZjRmNCIvPgo8cmVjdCB4PSIxMDIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjEzNyIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNmMWY0ZjQiLz4KPHJlY3QgeD0iMTcyIiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2NiZGZlMiIvPgo8cmVjdCB4PSIyMDciIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjFmNGY0Ii8+CjxyZWN0IHg9IjI0MiIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNjYmRmZTIiLz4KPHJlY3QgeD0iMjc3IiB5PSIxODQiIHdpZHRoPSIzNSIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YxZjRmNCIvPgo8cmVjdCB4PSIzMTIiIHk9IjE4NCIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiBmaWxsPSIjY2JkZmUyIi8+CjxyZWN0IHg9IjM0NyIgeT0iMTg0IiB3aWR0aD0iMzUiIGhlaWdodD0iMjIiIGZpbGw9IiNmMWY0ZjQiLz4KPHBhdGggZD0iTTMyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik02NyAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMTAyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0xMzcgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTE3MiAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMjA3IDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0yNDIgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTI3NyAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzEyIDE4M3YyNiIgc3Ryb2tlPSIjMzM0NTRhIi8+CjxwYXRoIGQ9Ik0zNDcgMTgzdjI2IiBzdHJva2U9IiMzMzQ1NGEiLz4KPHBhdGggZD0iTTM4MiAxODN2MjYiIHN0cm9rZT0iIzMzNDU0YSIvPgo8cGF0aCBkPSJNMzIgMjA3aDM1MCIgc3Ryb2tlPSIjMzM0NTRhIi8+PHRleHQgeD0iMzIiIHk9IjIzMiI+MjAgbW08L3RleHQ+PHRleHQgeD0iMzgyIiB5PSIyMzIiIHRleHQtYW5jaG9yPSJlbmQiPjMwIG1tPC90ZXh0Pjx0ZXh0IHg9IjIwNyIgeT0iMjUzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7tlZwg7Lm47J2AIDEgbW08L3RleHQ+CjwvZz48L3N2Zz4K"></figure>
-<p>같은 길이에 더 많은 칸이 들어가니까 친구의 자가 더 촘촘해. 그림 아래쪽을 봐. 20부터 30까지 눈금선은 열한 개, 그 사이의 칸은 열 개야. 이렇게 1 cm를 똑같이 열 칸으로 나누면 한 칸의 길이가 1<strong>밀리미터</strong>(millimetre, mm)야. 그러니까 1 cm와 10 mm는 같은 길이야.</p>
-<p>큰 칸 하나에 작은 칸이 열 개씩 들어가니까 다섯 칸이면 모두 쉰 개야. 위 그림에서 막대 양 끝의 눈금을 mm로 읽어 봐. 70 mm에서 20 mm를 빼도 50 mm가 나오지.</p>
+<section id="units-lab" aria-label="친구의 자로 작은 칸 세기와 단위 환산" hidden>
+<style>
+#units-lab{margin:20px auto;border:1px solid #d3dfda;border-radius:16px;background:#fff;color:#183e40;overflow:hidden;font:inherit;font-size:15px;line-height:1.55;word-break:keep-all;font-variant-numeric:tabular-nums}
+#units-lab[hidden]{display:none}
+#units-lab .ul-pad{padding:12px 14px}
+#units-lab .ul-prompt{font-weight:650;margin:0 0 6px}
+#units-lab svg{display:block;width:100%;max-width:460px;margin:auto;font-family:inherit}
+#units-lab .ul-hit{cursor:pointer;touch-action:manipulation}
+#units-lab input[type=range]{display:block;width:100%;box-sizing:border-box;margin:0;height:44px;accent-color:#145d55;cursor:pointer}
+#units-lab .ul-row{display:flex;gap:6px;margin:0}
+#units-lab button{flex:1;min-width:0;min-height:44px;padding:6px 3px;border:1px solid #c9dbd6;border-radius:9px;background:white;color:#15574f;font:inherit;font-weight:600;line-height:1.3;cursor:pointer}
+#units-lab button[aria-pressed=true]{background:#145d55;border-color:#145d55;color:#fff}
+#units-lab button:disabled{opacity:.46;cursor:default}
+#units-lab :focus-visible{outline:3px solid #9d5313;outline-offset:1px}
+#units-lab .ul-convert{background:#f1f6f4;border-top:1px solid #dbe7e2}
+#units-lab .ul-ask{text-align:center;font-size:17px;font-weight:650;margin:12px 0 8px}
+#units-lab output{display:block;text-align:center;color:#184e48}
+#units-lab .ul-note{margin-top:10px;text-align:left}
+#units-lab .ul-note[data-retry=true]{color:#834111}
+#units-lab .ul-count{font-size:16px;font-weight:650}
+</style>
+<div class="ul-pad">
+<div class="ul-prompt">자를 짚어 봐. 작은 칸을 몇 개 채우면 막대 끝에 닿을까?</div>
+<svg viewBox="0 0 340 185" role="img" aria-labelledby="ul-title">
+<title id="ul-title"></title>
+<g font-size="15" fill="#16594f" font-weight="600">
+<text x="20" y="18">내 막대</text><text x="320" y="18" text-anchor="end">큰 칸 하나는 1 cm</text>
+</g>
+<rect x="20" y="27" width="300" height="21" rx="3" fill="#15685d"/>
+<path d="M80 27V48M140 27V48M200 27V48M260 27V48" stroke="#c9eee3" stroke-width="1.6"/>
+<rect x="20" y="48" width="300" height="27" fill="#e5eef2"/>
+<rect class="ul-fill" x="20" y="48" width="0" height="27" fill="#f5b355"/>
+<g class="ul-ticks"></g>
+<path class="ul-bracket" fill="none" stroke="#a85713" stroke-width="2"/>
+<text class="ul-zoom" x="170" y="127" font-size="15" font-weight="600" fill="#68441e" text-anchor="middle"></text>
+<g class="ul-cells" font-size="15" fill="#583712" text-anchor="middle"></g>
+<text x="170" y="181" font-size="15" text-anchor="middle" fill="#245779">친구의 자에서 작은 칸 하나는 1 mm</text>
+<rect class="ul-hit" x="10" y="22" width="320" height="78" fill="transparent"/>
+</svg>
+<output class="ul-count" for="ul-slider"></output>
+<input id="ul-slider" type="range" min="0" max="50" step="1" value="0" aria-label="막대 왼쪽 끝부터 채운 작은 칸 수">
+<div class="ul-row">
+<button type="button" data-step="0">다시 세기</button>
+<button type="button" data-step="1">+1칸</button>
+<button type="button" data-step="10">+10칸</button>
+</div>
+</div>
+<div class="ul-pad ul-convert">
+<div class="ul-prompt">막대 전체 길이를 어느 단위로 바꿔 볼까?</div>
+<div class="ul-row" role="group" aria-label="환산 방향">
+<button type="button" data-from="cm" aria-pressed="true">cm → mm</button>
+<button type="button" data-from="mm" aria-pressed="false">mm → cm</button>
+</div>
+<div class="ul-ask"></div>
+<div class="ul-row" role="group" aria-label="칸 수를 바꾸는 계산">
+<button type="button" data-op="multiply">10을 곱해</button>
+<button type="button" data-op="divide">10으로 나눠</button>
+</div>
+<output class="ul-note" aria-live="polite"></output>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('units-lab');
+  const q=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
+  const slider=q('input'), note=q('.ul-note'), steps=all('[data-step]');
+  const directions=all('[data-from]'), ops=all('[data-op]');
+  const ticks=q('.ul-ticks'), cells=q('.ul-cells');
+  function add(parent,tag,attrs,text=''){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+    node.textContent=text;
+    parent.appendChild(node);
+    return node;
+  }
+  for(let n=0;n<=50;n++){
+    const x=20+n*6;
+    add(ticks,'path',{d:'M'+x+' 48v'+(n%10===0?27:n%5===0?18:11),stroke:'#315565','stroke-width':n%10===0?1.6:1});
+    if(n%10===0)add(ticks,'text',{x,y:94,'font-size':15,'text-anchor':'middle',fill:'#245779'},20+n);
+  }
+  const zoom=Array.from({length:10},(_,i)=>{
+    const x=20+i*30;
+    const cell=add(cells,'rect',{x,y:134,width:30,height:27,stroke:'#839fa8'});
+    const label=add(cells,'text',{x:x+15,y:153},i+1);
+    return {cell,label};
+  });
+  let from='cm', choice='';
+  function observe(){
+    root.dataset.observation=q('title').textContent+' '+q('.ul-ask').textContent+' '+(choice?q('[data-op="'+choice+'"]').textContent+' 선택. ':'')+note.textContent;
+  }
+  function count(){
+    const n=Number(slider.value), group=Math.max(0,Math.ceil(n/10)-1), filled=n-group*10;
+    const start=20+10*group;
+    q('.ul-fill').setAttribute('width',6*n);
+    q('.ul-bracket').setAttribute('d','M'+(20+60*group)+' 99v5h60v-5');
+    q('.ul-zoom').textContent=start+' mm부터 '+(start+10)+' mm까지 확대';
+    zoom.forEach(({cell,label},i)=>{
+      cell.setAttribute('fill',i<filled?'#f5b355':'#eef4f7');
+      label.setAttribute('visibility',i<filled?'visible':'hidden');
+    });
+    const msg='작은 칸 '+n+'개 · '+(n===50?'끝 눈금 70 mm':'지금 눈금 '+(20+n)+' mm');
+    q('.ul-count').textContent=msg;
+    slider.setAttribute('aria-valuetext',msg);
+    q('title').textContent='막대는 20 mm에서 70 mm까지 놓여 있어. '+msg+'. '+start+' mm부터 확대한 한 묶음에서 '+filled+'칸을 채웠어.';
+    steps.forEach(b=>{const d=Number(b.dataset.step);b.disabled=d===0?n===0:n+d>50;});
+    observe();
+  }
+  function convert(){
+    const small=from==='cm';
+    const correct=choice===(small?'multiply':'divide');
+    directions.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.from===from)));
+    ops.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.op===choice)));
+    q('.ul-ask').textContent=small?'5 cm는 몇 mm일까?':'50 mm는 몇 cm일까?';
+    note.dataset.retry=String(!!choice&&!correct);
+    if(!choice)note.textContent=small?'칸이 더 작아지면 필요한 칸 수는 어떻게 될까?':'작은 칸을 열 개씩 묶으면 묶음 수는 어떻게 될까?';
+    else if(correct)note.textContent=small?'5 × 10 = 50. 큰 칸 다섯 개에 작은 칸이 열 개씩 들어가. 그래서 5 cm = 50 mm야.':'50 ÷ 10 = 5. 작은 칸 쉰 개를 열 개씩 묶으면 다섯 묶음이야. 그래서 50 mm = 5 cm야.';
+    else note.textContent=small?'5를 10으로 나누면 한 칸도 안 돼. 확대해 보니 큰 칸 하나에만 작은 칸이 열 개 들어가네. 다시 골라 봐.':'50에 10을 곱하면 500이야. 막대 양 끝을 봐. 큰 칸이 작은 칸 쉰 개보다 더 많이 들어갈까? 다시 골라 봐.';
+    observe();
+  }
+  q('.ul-hit').addEventListener('click',event=>{
+    const svg=q('svg'), point=svg.createSVGPoint();
+    point.x=event.clientX;point.y=event.clientY;
+    const x=point.matrixTransform(svg.getScreenCTM().inverse()).x;
+    slider.value=Math.max(0,Math.min(50,Math.round((x-20)/6)));
+    count();
+  });
+  slider.addEventListener('input',count);
+  steps.forEach(b=>b.addEventListener('click',()=>{
+    const d=Number(b.dataset.step);
+    slider.value=d?Number(slider.value)+d:0;
+    count();
+  }));
+  directions.forEach(b=>b.addEventListener('click',()=>{from=b.dataset.from;choice='';convert();}));
+  ops.forEach(b=>b.addEventListener('click',()=>{choice=b.dataset.op;convert();}));
+  count();convert();root.hidden=false;
+})();
+</script>
+</section>
+
+<p>친구의 자에서 눈금 20부터 30까지 짚어 봐. 양 끝을 포함해 눈금선은 열한 개지만 그 사이에는 열 칸이 있어. <strong>밀리미터</strong>(millimetre, mm)는 1 cm를 똑같이 열 칸으로 나눴을 때 한 칸의 길이야. 그러니까 1 cm와 10 mm는 같은 길이야.</p>
+<p>친구의 자가 더 촘촘하니까 같은 길이에 더 많은 칸이 들어가. 큰 칸 다섯 개를 작은 칸으로 채우면 5 × 10 = 50칸이야. 자에서 막대의 오른쪽 끝은 70 mm에 닿는데 길이는 왜 70 mm가 아닐까?</p>
+<p>왼쪽 끝이 20 mm에 있으니까 그만큼 빼야 해. 70 mm − 20 mm = 50 mm야. 거꾸로 작은 칸 쉰 개를 열 개씩 묶으면 큰 칸 다섯 개가 되지.</p>
 <h2>어느 쪽을 위에 놓을까?</h2>
 <p>이번에는 자를 보지 않고 5 cm를 mm로 바꿔 보자. 방금 그림에서 한 일을 차례로 식에 옮기면 돼.</p>
 <p>먼저 5 cm를 1 cm로 나누면 큰 칸이 몇 개인지 알 수 있어. 다섯 칸이지. 그다음 한 칸의 길이인 10 mm에 5를 곱하면 50 mm야.</p>
-<p>이 두 계산을 분수 하나로 묶을 수 있어. 분수에서 가로줄 아래에 쓰는 수를 분모, 위에 쓰는 수를 분자라고 해. 1 cm로 나누고 10 mm를 곱하려면 아래에 1 cm를, 위에 10 mm를 쓰면 돼.</p>
+<p>이 두 계산을 분수 하나로 묶을 수 있어. 분수의 가로줄은 위의 수를 아래의 수로 나눈다는 뜻이야. 위에 쓰는 수를 분자, 아래에 쓰는 수를 분모라고 해. 1 cm로 나누고 10 mm를 곱하려면 아래에 1 cm를, 위에 10 mm를 쓰면 돼.</p>
 <p>그런데 10 mm와 1 cm는 같은 길이잖아. <strong>0이 아닌 길이를 그와 같은 길이로 나누면 값은 1이야.</strong> 그러니 이 분수를 곱해도 막대의 길이는 그대로야.</p>
 <div class="formula"><span class="term">5 cm × <span class="frac"><span>10 mm</span><span>1 cm</span></span></span><span class="term">=<span class="frac"><span>5 cm</span><span>1 cm</span></span> × 10 mm</span><span class="term">=5 × 10 mm</span><span class="term">=50 mm.</span></div>
 <p>식에서 5 cm를 1 cm로 나눈 자리를 봐. 1 cm짜리 칸이 다섯 개니까 5만 남아. 이렇게 분자와 분모에서 같은 단위가 약분되는 걸 두고 단위가 <strong>소거된다</strong>고 해. 여기에 10 mm를 곱하니 길이를 mm로 나타낼 수 있지.</p>
@@ -264,75 +407,17 @@ draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
 <p>분수를 뒤집은 <span class="frac"><span>1 cm</span><span>10 mm</span></span>도 값은 1이야. 그럼 언제 뒤집어서 쓸까? 50 mm를 다시 cm로 바꿀 때야. 이번에는 10 mm씩 몇 묶음인지 세어야 하니까 10 mm로 나누고, 한 묶음의 길이인 1 cm를 곱해. 이렇게 <strong>처음에 쓴 단위를 분모에, 바꾸려는 단위를 분자에</strong> 놓으면 돼.</p>
 <h2>혼자 확인하기</h2>
 <p>다른 막대를 자에 대 보니 왼쪽 끝은 눈금 30에, 오른쪽 끝은 눈금 70에 맞았어. 이번 자는 한 칸이 1 mm야.</p>
-<p>먼저 막대의 길이를 mm로 구해 봐. 같은 길이를 cm로 쓰면 숫자가 더 커질까, 더 작아질까? 먼저 예상해 보고, 계산하는 동안에는 단위를 빠짐없이 적어 봐. 마지막에 어떤 단위가 남았어?</p>
+<p>막대의 길이를 mm로 구해 봐. 같은 길이를 cm로 쓰면 숫자가 더 커질까, 더 작아질까? 예상해 본 뒤 환산 인자를 곱하는 식을 써 봐. 곱한 분수의 값이 왜 1인지, 어떤 단위가 소거되고 어떤 단위가 남는지도 설명해 봐.</p>
 <details><summary>푼 뒤 확인</summary>
 <p>70 mm − 30 mm = 40 mm야. 1 cm가 1 mm보다 길어서 같은 길이를 채우는 데 필요한 칸 수는 줄어들겠지.</p>
-<p>40 mm에 (1 cm)/(10 mm)를 곱하면 mm가 소거되고 4 cm가 남아. 분자의 1 cm와 분모의 10 mm는 같은 길이니까 분수의 값은 1이지.</p>
+<div class="formula"><span class="term">40 mm × <span class="frac"><span>1 cm</span><span>10 mm</span></span></span><span class="term">=<span class="frac"><span>40 mm</span><span>10 mm</span></span> × 1 cm</span><span class="term">=4 cm.</span></div>
+<p>10 mm짜리 묶음이 네 개라서 mm가 소거된 자리에 4가 남아. 여기에 한 묶음의 길이인 1 cm를 곱하면 4 cm야. 분자의 1 cm와 분모의 10 mm는 같은 길이니까 분수의 값은 1이지.</p>
 <p>혹시 400 cm가 나왔어? 그럼 40 mm에 10을 곱한 자리를 봐. (10 mm)/(1 cm)를 곱했다면 분자에는 mm가 두 번, 분모에는 cm가 한 번 들어가. 이대로는 mm가 지워지지 않아. 숫자 옆에 단위를 계속 써 두면 이렇게 분수를 거꾸로 곱한 걸 찾아낼 수 있어.</p>
 </details>
 <p><strong>어제 잰 길이를 5 cm라고 적어 뒀어.</strong> 오늘 그 옆에 50 mm라고 쓰면 어제보다 더 정밀하게 잰 셈일까?</p>
 <p>어제 잰 길이를 다른 단위로 적었을 뿐이야. 그런데 어제는 눈금과 눈금 사이에 걸쳐 있던 막대 끝이 오늘은 더 촘촘한 자의 눈금에 딱 맞을 수도 있지. 단위를 바꿔 쓰는 일과 자를 바꿔서 다시 재는 일은 이럴 때 차이가 나.</p>
 <footer><a href="#units">맨 위로</a>
-<a href="#motion">03 변위 →</a></footer></article>
-<article id="motion">
-<h1>7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?</h1>
-<p>앞 수업에서는 같은 순간에 막대의 왼쪽 끝과 오른쪽 끝을 읽었어. 이번에는 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심</strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’</p>
-<p>구슬은 2 cm 눈금에서 출발해 7 cm까지 굴러간 뒤, 방향을 한 번 바꾸어 5 cm 눈금에 멈췄어. 구슬은 한 직선 위에서 굴렀어. 그림에서는 지나간 순서를 보여 주려고 화살표를 위아래 두 줄에 나눠 그렸어. 위쪽 화살표부터 손가락으로 따라가 봐. 손가락이 두 번 지나가는 구간은 어디일까?</p>
-<figure><img alt="오른쪽으로 갈수록 수가 커지는 자. 첫째 화살표는 2에서 7로, 둘째 화살표는 7에서 5로 돌아온다. 아래 화살표는 출발한 2에서 도착한 5를 바로 잇는다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NjAiIGhlaWdodD0iMjc5IiB2aWV3Qm94PSIwIDAgNDYwIDI3OSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuq1rOyKrOydtCDsp4DrgpjqsIQg6ri46rO8IOyymOydjMK364KY7KSRIOychOy5mDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPuqwmeydgCDsnpDsl5DshJwgMuyXkOyEnCA366GcLCDsnbTslrQgN+yXkOyEnCA166GcIOqwhOuLpC4g7JWE656Y7JeQ64qUIOyymOydjCAy7JmAIOuCmOykkSA166W8IOuwlOuhnCDsnbTsnYAg7ZmU7IK07ZGc6rCAIOyeiOuLpC4g7IiY7Y+JIOychOy5mOunjCDriIjquIjsnYQg64KY7YOA64K464ukLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNDYwIiBoZWlnaHQ9IjI3OSIgcng9IjgiIGZpbGw9IiNmYWY5ZjUiLz4KICA8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZmlsbD0iIzE0MmYzOSI+CiAgICA8dGV4dCB4PSIyMCIgeT0iMjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7si6TsoJzroZwg6rW065+s6rCEIOq4uDwvdGV4dD4KICAgIDx0ZXh0IHg9IjIxIiB5PSI2NSIgZm9udC1zaXplPSIxNSI+4pGgIOqwiCDrlYw8L3RleHQ+CiAgICA8dGV4dCB4PSIyMSIgeT0iMTA2IiBmb250LXNpemU9IjE1Ij7ikaEg64+M7JWE7JisIOuVjDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQyNyIgeT0iMTU3IiBmb250LXNpemU9IjE0Ij5jbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjIwIiB5PSIyMDkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7sspjsnYzqs7wg64KY7KSRIOychOy5mOunjCDsnbTsnLzrqbQ8L3RleHQ+CiAgICA8dGV4dCB4PSIxMzkiIHk9IjI2NyIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+7Lac67CcPC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIyNjciIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuuPhOywqTwvdGV4dD4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjOWNhZWIxIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNMTM5IDY1VjEyOSBNMzY5IDY1VjEyOSBNMjc3IDEwNlYxMjkgTTEzOSAxNjdWMTkwIE0yNzcgMTY3VjE5MCBNMTM5IDIxNFYyMzYgTTI3NyAyMTRWMjM2Ii8+CiAgPC9nPgogIDxnIHN0cm9rZT0iIzM0NTQ1ZCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNODggMTMySDQyMCIvPgogICAgPHBhdGggZD0iTTkzIDEyOHYxMCBNMTM5IDEyOHYxMCBNMTg1IDEyOHYxMCBNMjMxIDEyOHYxMCBNMjc3IDEyOHYxMCBNMzIzIDEyOHYxMCBNMzY5IDEyOHYxMCBNNDE1IDEyOHYxMCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMTQyZjM5IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICA8dGV4dCB4PSI5MyIgeT0iMTU4Ij4xPC90ZXh0PgogICAgPHRleHQgeD0iMTM5IiB5PSIxNTgiPjI8L3RleHQ+CiAgICA8dGV4dCB4PSIxODUiIHk9IjE1OCI+MzwvdGV4dD4KICAgIDx0ZXh0IHg9IjIzMSIgeT0iMTU4Ij40PC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIxNTgiPjU8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjMiIHk9IjE1OCI+NjwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2OSIgeT0iMTU4Ij43PC90ZXh0PgogICAgPHRleHQgeD0iNDE1IiB5PSIxNTgiPjg8L3RleHQ+CiAgPC9nPgogIDxnIGZpbGw9IiMxNzU5NmMiIHN0cm9rZT0iIzE3NTk2YyI+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSI2MCIgcj0iMy41Ii8+PHBhdGggZD0iTTEzOSA2MEgzNTgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0zNjkgNjBsLTEyIC03djE0eiIvPgogICAgPGNpcmNsZSBjeD0iMzY5IiBjeT0iMTAxIiByPSIzLjUiLz48cGF0aCBkPSJNMzY5IDEwMUgyODgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMTAxbDEyIC03djE0eiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjOTc0NzJiIiBzdHJva2U9IiM5NzQ3MmIiPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMjM4IiByPSIzLjUiLz48cGF0aCBkPSJNMTM5IDIzOEgyNjYiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMjM4bC0xMiAtN3YxNHoiLz4KICA8L2c+Cjwvc3ZnPgo="></figure>
-<p>2에서 7까지 다섯 칸, 7에서 5까지 두 칸을 지났어. 5와 7 사이에는 갈 때 한 번, 돌아올 때 한 번 구슬이 지나갔지. 그러니 구슬이 지나온 길을 전부 세려면 두 칸도 더해야 해. 이동 거리는 5 cm + 2 cm = <strong>7 cm</strong>야.</p>
-<blockquote><strong>이동 거리</strong>(移動距離, distance traveled)는 물체가 실제로 지나간 경로를 따라 잰 길이야.</blockquote>
-<p>이제 그림의 아래 화살표만 보자. 왼손으로 출발점 2를 짚고 오른손으로 도착점 5를 짚어 봐. 구슬은 처음보다 <strong>오른쪽으로 3 cm</strong> 옮겨진 곳에 있어. 7까지 갔다 왔다는 기록을 가려도 두 손가락만 있으면 이 답을 낼 수 있어.</p>
-<blockquote><strong>변위</strong>(變位, displacement)는 처음 위치에서 나중 위치까지의 변화야. 처음 자리에서 보아 나중 자리가 어느 방향에 얼마나 떨어져 있는지 나타내.</blockquote>
-<h2>왼쪽으로 옮겨졌다면 어떻게 적을까?</h2>
-<p>이 자에서 오른쪽을 양의 방향으로 정하자. 그러면 ‘오른쪽으로 3 cm’를 <strong>+3 cm</strong>, ‘왼쪽으로 3 cm’를 <strong>−3 cm</strong>로 적을 수 있어. 여기서 +와 −는 방향을 알려 줘. 처음 구슬의 변위는 +3 cm야. 5 cm는 구슬이 <strong>도착한 눈금</strong>이고, +3 cm는 <strong>처음 위치에서 생긴 변화</strong>야.</p>
-<p>이렇게 방향을 정한 직선 자에서는 <strong>나중 위치의 눈금값에서 처음 위치의 눈금값을 빼면</strong> 변위를 부호까지 적을 수 있어. 위 그림에서는 5 cm − 2 cm = +3 cm야. 만약 2에서 5까지 곧장 굴렀다면 어떻게 될까? 두 경로 모두 2 cm에서 출발해 5 cm에서 끝나니까, 어느 길로 가도 변위는 +3 cm야. 이번에는 되짚은 구간이 없어서 이동 거리도 3 cm야.</p>
-<h2>혼자 확인하기</h2>
-<p>같은 자에서 다른 구슬이 <strong>7 → 1 → 3 cm</strong> 순서로 움직였어. 화살표 하나마다 방향을 바꾸지 않고 굴렀어. 구간마다 어느 쪽으로 몇 cm를 갔을까? 전체 이동 거리와 변위를 구해 봐. 변위의 방향을 정할 때 어떤 두 눈금을 봤는지 말한 다음 부호를 붙여 봐.</p>
-<details><summary>푼 뒤 확인</summary>
-<p>왼쪽으로 6 cm, 오른쪽으로 2 cm 굴렀으니 이동 거리는 <strong>8 cm</strong>야. 처음 눈금 7과 마지막 눈금 3 사이는 7 − 3 = 4칸이야. 마지막에는 오른쪽으로 굴렀지만, 도착점은 출발점보다 <strong>왼쪽으로 4 cm</strong> 떨어져 있어. 그래서 변위는 <strong>−4 cm</strong>야. 이걸 나중 위치에서 처음 위치를 빼는 식으로 쓰면 3 cm − 7 cm = −4 cm가 돼.</p>
-</details>
-<p>개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. <a href="https://openstax.org/books/college-physics-2e/pages/2-1-displacement">Position, Displacement, and Distance Traveled</a></p>
-<footer><a href="#motion">맨 위로</a>
-<a href="#research">모의 연구 →</a></footer></article>
-<article id="research">
-<h1>사진 한 장이 더 생기면 무엇을 고쳐야 할까?</h1>
-<p><strong>모의 연구 01 · 관찰과 추론</strong></p>
-<p>책상에 자를 고정하고 구슬을 그 옆에서 직선으로 굴렸어. 오른쪽이 양의 방향이야. 카메라는 구슬의 중심이 어느 눈금에 있는지 찍었어. 여기서는 눈금값을 정확히 읽을 수 있다고 하자.</p>
-<figure><img alt="처음 사진에서 구슬의 중심은 2 cm, 마지막 사진에서는 4 cm다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjA0IiB2aWV3Qm94PSIwIDAgMzg0IDIwNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7sspjsnYwgMiBjbSwg66eI7KeA66eJIDQgY208L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbGFzcyIgY3g9IjMyJSIgY3k9IjI2JSIgcj0iNzQlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2E5ZWNlMyIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjMjE4ODhjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTA0OTU1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGcgaWQ9InJ1bGVyIj4KICAgICAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjM4MiIgaGVpZ2h0PSI5NyIgcng9IjkiIGZpbGw9IiNmMmY1ZjMiLz4KICAgICAgPHJlY3QgeD0iMTQiIHk9IjQ5IiB3aWR0aD0iMzU2IiBoZWlnaHQ9IjQyIiByeD0iMyIgZmlsbD0iI2Y2ZTZjNCIvPgogICAgICA8cGF0aCBkPSJNMTQgNDlIMzcwIE0zMCA0OXYxMiBNNjYgNDl2MTIgTTEwMiA0OXYxMiBNMTM4IDQ5djEyIE0xNzQgNDl2MTIgTTIxMCA0OXYxMiBNMjQ2IDQ5djEyIE0yODIgNDl2MTIgTTMxOCA0OXYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTk0OTMyIi8+CiAgICAgIDx0ZXh0IHg9IjMwIiB5PSI4MSI+MDwvdGV4dD48dGV4dCB4PSI2NiIgeT0iODEiPjE8L3RleHQ+PHRleHQgeD0iMTAyIiB5PSI4MSI+MjwvdGV4dD48dGV4dCB4PSIxMzgiIHk9IjgxIj4zPC90ZXh0Pjx0ZXh0IHg9IjE3NCIgeT0iODEiPjQ8L3RleHQ+PHRleHQgeD0iMjEwIiB5PSI4MSI+NTwvdGV4dD48dGV4dCB4PSIyNDYiIHk9IjgxIj42PC90ZXh0Pjx0ZXh0IHg9IjI4MiIgeT0iODEiPjc8L3RleHQ+PHRleHQgeD0iMzE4IiB5PSI4MSI+ODwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQ2IiB5PSI4MSI+Y208L3RleHQ+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxnIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNDJmMzkiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2Ij4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7sspjsnYw8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjEwMiIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTEwMiAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTAyIiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEwMikiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7rp4jsp4Drp4k8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjE3NCIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTE3NCAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTc0IiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K"></figure>
-<p>먼저 두 줄을 적어 봐. 구슬의 <strong>변위</strong>는 얼마야? <strong>이동 거리</strong>는 어디까지 알 수 있을까? 한 값으로 정할 수 없다면 적어도 몇 cm는 가야 하는지 적어 둬.</p>
-<details><summary>두 사진으로 내린 판단을 확인하기</summary>
-<p>처음보다 오른쪽으로 2 cm 떨어진 곳에 도착했으니 변위는 <strong>+2 cm</strong>야. 2에서 4로 가려면 적어도 두 칸은 지나야 해. 곧장 갔다면 딱 2 cm지만 3까지 갔다가 2로 돌아온 뒤 4까지 갔다면 4 cm야. 두 사진은 두 경우에 똑같이 찍혀.</p>
-</details>
-<details><summary>처음과 마지막 사이에 찍힌 사진 열기</summary>
-<figure><img alt="중간 사진에서 구슬의 중심은 6 cm다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTAyIiB2aWV3Qm94PSIwIDAgMzg0IDEwMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7spJHqsIQgNiBjbTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdsYXNzIiBjeD0iMzIlIiBjeT0iMjYlIiByPSI3NCUiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYTllY2UzIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyMTg4OGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDQ5NTUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZyBpZD0icnVsZXIiPgogICAgICA8cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMzgyIiBoZWlnaHQ9Ijk3IiByeD0iOSIgZmlsbD0iI2YyZjVmMyIvPgogICAgICA8cmVjdCB4PSIxNCIgeT0iNDkiIHdpZHRoPSIzNTYiIGhlaWdodD0iNDIiIHJ4PSIzIiBmaWxsPSIjZjZlNmM0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNCA0OUgzNzAgTTMwIDQ5djEyIE02NiA0OXYxMiBNMTAyIDQ5djEyIE0xMzggNDl2MTIgTTE3NCA0OXYxMiBNMjEwIDQ5djEyIE0yNDYgNDl2MTIgTTI4MiA0OXYxMiBNMzE4IDQ5djEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1OTQ5MzIiLz4KICAgICAgPHRleHQgeD0iMzAiIHk9IjgxIj4wPC90ZXh0Pjx0ZXh0IHg9IjY2IiB5PSI4MSI+MTwvdGV4dD48dGV4dCB4PSIxMDIiIHk9IjgxIj4yPC90ZXh0Pjx0ZXh0IHg9IjEzOCIgeT0iODEiPjM8L3RleHQ+PHRleHQgeD0iMTc0IiB5PSI4MSI+NDwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjgxIj41PC90ZXh0Pjx0ZXh0IHg9IjI0NiIgeT0iODEiPjY8L3RleHQ+PHRleHQgeD0iMjgyIiB5PSI4MSI+NzwvdGV4dD48dGV4dCB4PSIzMTgiIHk9IjgxIj44PC90ZXh0PgogICAgICA8dGV4dCB4PSIzNDYiIHk9IjgxIj5jbTwvdGV4dD4KICAgIDwvZz4KICA8L2RlZnM+CiAgPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE0MmYzOSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+CiAgICAgIDx1c2UgaHJlZj0iI3J1bGVyIi8+CiAgICAgIDx0ZXh0IHg9IjM0MCIgeT0iMzIiPuykkeqwhDwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iMjgiIHI9IjE0IiBmaWxsPSJ1cmwoI2dsYXNzKSIvPgogICAgICA8cGF0aCBkPSJNMjQ2IDI4VjQ5IiBzdHJva2U9IiMxMjRiNTQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPgogICAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIyOCIgcj0iMiIgZmlsbD0id2hpdGUiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo="></figure>
-<p>처음에 적은 두 줄을 다시 봐. 어느 줄을 그대로 두고 어느 줄을 고치겠어? 세 사진에 모두 맞으면서 이동 거리가 다른 두 경로를 그려 봐.</p>
-</details>
-<details><summary>두 경로를 그린 뒤 비교하기</summary>
-<p>변위는 여전히 <strong>+2 cm</strong>야. 그런데 2에서 6까지 가는 데 적어도 네 칸, 6에서 4까지 돌아오는 데 적어도 두 칸이 필요해. 이제 <strong>적어도 6 cm</strong>라고 할 수 있어.</p>
-<p>아래에서 화살표 하나는 도중에 되돌아가지 않은 구간이야. 굵은 수가 사진에 찍힌 위치야.</p>
-<ul><li>가설 A　<strong>2</strong> → <strong>6</strong> → <strong>4</strong>　총 4 + 2 = <strong>6 cm</strong></li><li>가설 B　<strong>2</strong> → 7 → <strong>6</strong> → <strong>4</strong>　총 5 + 1 + 2 = <strong>8 cm</strong></li></ul>
-<p>B에서는 6을 두 번 지나. 두 번째로 6을 지날 때 사진이 찍혔다고 본 거야. 이 두 가설을 가려내려면 첫 사진과 중간 사진 사이에 무엇을 확인하면 좋을까? 각 가설이 맞다면 어떤 기록이 남을지 먼저 말해 봐.</p>
-</details>
-<details><summary>추가 기록으로 가설 시험하기</summary>
-<p>6 cm 눈금 오른쪽으로 구슬의 중심이 넘어갈 때마다 빠짐없이 기록하는 장치를 생각해 보자. 첫 사진부터 중간 사진까지 A라면 넘어간 기록이 없어야 하고, B라면 있어야 해.</p>
-<p><strong>기록이 한 번 남았어.</strong> 어느 가설을 지울 수 있을까? 이제 이동 거리가 정확히 8 cm라고 써도 될까?</p>
-</details>
-<details><summary>결론을 고쳐 쓰기</summary>
-<p>A는 지워야 해. B는 기록과 맞아. 그런데 <strong>2 → 8 → 6 → 4</strong>로 가도 오른쪽으로 넘어간 기록이 한 번 남아. 이때는 6 + 2 + 2 = 10 cm를 굴러. 반대로 6과 7의 딱 중간까지만 갔다 돌아오면 어떨까? 반 칸 더 갔다가 반 칸 돌아오니 6 cm에 1 cm만 더한 7 cm야. 우리가 생각한 두 가설 밖에도 가능한 길이 있었어.</p>
-<p>그래서 연구 노트에 이렇게 적을 수 있어. “변위는 +2 cm다. 구슬이 6 cm 눈금을 넘어갔다가 돌아왔으므로 이동 거리는 6 cm보다 길다. 얼마나 더 갔는지는 아직 모른다.”</p>
-<p><a href="#motion">앞 수업</a>에서는 화살표 하나마다 방향을 바꾸지 않았다고 알려 줬어. 이번에는 사진과 사진 사이에 그런 약속이 없었지. 같은 숫자를 읽어도 <strong>무엇을 기록했는지</strong>에 따라 내려도 되는 결론이 달라져.</p>
-</details>
-<h2>혼자 확인하기</h2>
-<p>다른 구슬을 찍었어. 차례로 <strong>7 cm, 3 cm, 7 cm</strong>가 찍혔어. 친구가 “처음 자리로 돌아왔으니까 움직이지 않았을 수도 있겠네”라고 해. 어떤 사진을 근거로 뭐라고 답하겠어? 변위와 가장 짧은 이동 거리를 구하고, 그보다 더 움직였을 수도 있는 경로를 하나 만들어 봐.</p>
-<details><summary>내 경로를 그린 뒤 새 기록 열기</summary>
-<p>첫 사진과 가운데 사진 사이에 구슬의 중심이 3 cm 눈금을 왼쪽으로 한 번 넘어갔어. 친구가 이번엔 “그럼 2 cm까지 갔다가 돌아왔구나. 총 10 cm네”라고 말해. 친구의 설명이 기록과 맞는지 확인해 봐. 새 기록에도 맞으면서 총 이동 거리가 다른 경로를 하나 그려 봐. 두 경로를 가려낼 기록도 하나 제안해 봐.</p>
-</details>
-<details><summary>두 판단을 모두 마친 뒤 확인</summary>
-<p>세 사진만 보면 가운데 사진에서 3에 있었으니 가만히 있을 수는 없어. 처음과 끝이 같아 변위는 0 cm야. 왼쪽으로 네 칸, 오른쪽으로 네 칸은 가야 하므로 이동 거리는 최소 8 cm야.</p>
-<p>새 기록을 더하면 8 cm보다 길어야 해. 7에서 2까지 갔다가 돌아오는 길에 3에서 찍혔다면 10 cm야. 하지만 1까지 갔다 돌아와도 같은 기록이 남고 이때는 12 cm야. 이 두 경로만 가려 보려면 처음과 가운데 사진 사이에 2 cm 눈금보다 왼쪽으로 간 적이 있는지 확인하면 돼. 2에서 돌아선 경로에서는 없고 1에서 돌아선 경로에서는 있어.</p>
-</details>
-<footer><a href="#research">맨 위로</a>
-<a href="#cube">04 블록 →</a></footer></article>
+<a href="#cube">03 블록 →</a></footer></article>
 <article id="cube">
 <h1>여덟 조각으로 나누면 겉넓이도 여덟 배일까?</h1>
 <p>앞에서 자의 눈금을 더 잘게 나눠도 막대의 길이는 그대로였어. 이번엔 눈금 대신 물체를 나눠 보자. <strong>작은 블록 여덟 개를 빈틈없이 붙였다가 하나씩 떼어 놓으면, 같은 양의 페인트로 겉을 다 칠할 수 있을까?</strong></p>
@@ -443,8 +528,517 @@ draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
 <p>처음 겉넓이는 6 × 9 = 54 cm²야. 판 한 장의 위아래는 18 cm², 옆면은 세 칸씩 네 줄이라 12 cm²야. 세 장이면 30 × 3 = 90 cm²야. 90 − 54 = 36 cm²로 같은 답이 나와.</p>
 <p>블록은 여전히 27개라서 총부피는 27 cm³야. 같은 부피에 칠할 넓이가 늘었으니 1 cm³당 칠할 넓이도 커졌어.</p>
 </details>
+<details><summary>캠벨의 그림으로 한 걸음 더 · 125개를 떼면 몇 배일까?</summary>
+<p>한 변이 1 cm인 블록을 가로, 세로, 높이로 다섯 개씩 붙였어. 모두 떼어 놓으면 겉넓이는 몇 배가 될까? 아래에서 한 줄에 놓는 블록 수를 바꿔 봐. 매번 <strong>같은 수의 블록을 붙였을 때와 떼었을 때</strong>를 비교하는 거야.</p>
+<section id="layers-lab" aria-label="같은 블록을 붙였을 때와 떼었을 때">
+<style>
+#layers-lab{padding:12px;border-radius:12px;background:#f3f7f6;color:#173e41;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+#layers-lab svg{display:block;width:100%;max-width:400px;margin:auto;font-size:15px}
+#layers-lab input{display:block;width:100%;margin:0;height:40px;accent-color:#155f57}
+#layers-lab output{display:block;margin-top:8px}
+#layers-lab b{color:#155f57}
+</style>
+<label>한 줄에 <b></b>씩<input type="range" min="1" max="5" step="1" value="2" aria-label="가로, 세로, 높이마다 쌓을 블록 수"></label>
+<svg viewBox="0 0 310 165" aria-hidden="true">
+<g fill="#234642" text-anchor="middle"><text x="76" y="17">맨 위 한 층</text><text x="231" y="17">각 층의 윗면</text></g>
+<g class="tiles"></g>
+</svg>
+<output aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('layers-lab'),q=s=>root.querySelector(s);
+ function draw(){
+   const n=q('input').valueAsNumber,area=n*n,count=area*n;
+   q('b').textContent=n+'개';
+   let drawing='';
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+     drawing+='<rect x="'+(76+(c-n/2)*24)+'" y="'+(94+(r-n/2)*24)+'" width="24" height="24" fill="#208275" stroke="white"/>';
+     for(let k=0;k<n;k++){
+       const x=231+((k%2)-.5)*68+(c-n/2)*8;
+       const y=48+Math.floor(k/2)*46+(r-n/2)*8;
+       drawing+='<rect x="'+x+'" y="'+y+'" width="8" height="8" fill="'+(k?'#cc6927':'#208275')+'" stroke="white" stroke-width=".8"/>';
+     }
+   }
+   q('.tiles').innerHTML=drawing;
+   const info='한 층에 '+area+'개씩 '+n+'층, 모두 '+count+'개야. 위를 향한 면은 '+area+'칸에서 '+count+'칸이 돼. 여섯 방향을 다 합치면 겉넓이는 '+6*area+' cm²에서 '+6*count+' cm²로 '+(n===1?'그대로야.':n+'배가 돼.');
+   q('output').textContent=info;
+   if(root.closest('details').open)root.dataset.observation=info;
+   else delete root.dataset.observation;
+ }
+ q('input').oninput=draw;root.closest('details').ontoggle=draw;draw();
+})();
+</script>
+
+<p>큰 블록의 윗면에 보이는 칸 수는 한 층에 든 블록 수와 같아. 모두 떼어 놓으면 밑에 숨어 있던 층의 윗면도 전부 칠할 수 있어. 다섯 층이면 위를 향한 면이 다섯 배야. 나머지 다섯 방향에서도 마찬가지니까 겉넓이도 다섯 배지.</p>
+<p>캠벨 7장 그림 7.7에서 가운데와 오른쪽을 비교해 봐. 양쪽의 총부피는 같은데 한쪽에서 물질이 드나들 수 있는 면이 더 넓어. 세포의 크기를 이야기할 때도 이 차이가 중요해져.</p>
+</details>
 <h2>다음에 다시 만날 질문</h2>
 <p>각설탕을 잘게 부쉈는데 가루가 바닥에 뭉쳐 있다면, 새로 생긴 면에 물이 전부 닿을까? 다음에는 <strong>물이 닿는 넓이</strong>를 어떻게 바꿀지, 다른 조건은 무엇을 같게 둘지 생각해 보자.</p>
 <footer><a href="#cube">맨 위로</a>
+<a href="#research">04 사진 →</a></footer></article>
+<article id="research">
+<h1>사진 한 장이 더 생기면 무엇을 고쳐야 할까?</h1>
+<p><strong>모의 연구 01 · 관찰과 추론</strong></p>
+<p>책상에 자를 고정하고 구슬을 그 옆에서 직선으로 굴렸어. 오른쪽이 양의 방향이야. 카메라는 구슬의 중심이 어느 눈금에 있는지 찍었어. 여기서는 눈금값을 정확히 읽을 수 있다고 하자.</p>
+<figure><img alt="처음 사진에서 구슬의 중심은 2 cm, 마지막 사진에서는 4 cm다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjA0IiB2aWV3Qm94PSIwIDAgMzg0IDIwNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7sspjsnYwgMiBjbSwg66eI7KeA66eJIDQgY208L3RpdGxlPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbGFzcyIgY3g9IjMyJSIgY3k9IjI2JSIgcj0iNzQlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2E5ZWNlMyIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjMjE4ODhjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTA0OTU1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGcgaWQ9InJ1bGVyIj4KICAgICAgPHJlY3QgeD0iMSIgeT0iMiIgd2lkdGg9IjM4MiIgaGVpZ2h0PSI5NyIgcng9IjkiIGZpbGw9IiNmMmY1ZjMiLz4KICAgICAgPHJlY3QgeD0iMTQiIHk9IjQ5IiB3aWR0aD0iMzU2IiBoZWlnaHQ9IjQyIiByeD0iMyIgZmlsbD0iI2Y2ZTZjNCIvPgogICAgICA8cGF0aCBkPSJNMTQgNDlIMzcwIE0zMCA0OXYxMiBNNjYgNDl2MTIgTTEwMiA0OXYxMiBNMTM4IDQ5djEyIE0xNzQgNDl2MTIgTTIxMCA0OXYxMiBNMjQ2IDQ5djEyIE0yODIgNDl2MTIgTTMxOCA0OXYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTk0OTMyIi8+CiAgICAgIDx0ZXh0IHg9IjMwIiB5PSI4MSI+MDwvdGV4dD48dGV4dCB4PSI2NiIgeT0iODEiPjE8L3RleHQ+PHRleHQgeD0iMTAyIiB5PSI4MSI+MjwvdGV4dD48dGV4dCB4PSIxMzgiIHk9IjgxIj4zPC90ZXh0Pjx0ZXh0IHg9IjE3NCIgeT0iODEiPjQ8L3RleHQ+PHRleHQgeD0iMjEwIiB5PSI4MSI+NTwvdGV4dD48dGV4dCB4PSIyNDYiIHk9IjgxIj42PC90ZXh0Pjx0ZXh0IHg9IjI4MiIgeT0iODEiPjc8L3RleHQ+PHRleHQgeD0iMzE4IiB5PSI4MSI+ODwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQ2IiB5PSI4MSI+Y208L3RleHQ+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxnIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxNDJmMzkiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2Ij4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7sspjsnYw8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjEwMiIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTEwMiAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTAyIiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDEwMikiPgogICAgICA8dXNlIGhyZWY9IiNydWxlciIvPgogICAgICA8dGV4dCB4PSIzNDAiIHk9IjMyIj7rp4jsp4Drp4k8L3RleHQ+CiAgICAgIDxjaXJjbGUgY3g9IjE3NCIgY3k9IjI4IiByPSIxNCIgZmlsbD0idXJsKCNnbGFzcykiLz4KICAgICAgPHBhdGggZD0iTTE3NCAyOFY0OSIgc3Ryb2tlPSIjMTI0YjU0IiBzdHJva2UtZGFzaGFycmF5PSIyIDIiLz4KICAgICAgPGNpcmNsZSBjeD0iMTc0IiBjeT0iMjgiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K"></figure>
+<p>처음 자리에서 어느 쪽으로 얼마나 옮겨 갔는지가 <strong>변위</strong>야. 오른쪽이면 +, 왼쪽이면 −를 붙여. <strong>이동 거리</strong>는 구슬이 지나온 길을 따라 잰 길이야. 도중에 돌아섰다면 되짚어 온 길까지 세야 해.</p>
+<p>사진 두 장만 보고 변위와 가능한 가장 짧은 이동 거리를 각각 구해 봐. 구슬이 도중에 어디까지 갔는지는 아직 몰라.</p>
+<section id="frames-lab" aria-label="사진을 한 장 더 본 뒤 판단 고치기" hidden>
+<style>
+#frames-lab{border:1px solid #c9dcd7;border-radius:14px;padding:14px 12px;line-height:1.6;color:#1b4242;background:#fff;word-break:keep-all;font-size:15px}
+#frames-lab [hidden]{display:none}
+#frames-lab .sheet-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+#frames-lab input{display:block;width:100%;font-size:16px;border-radius:7px;border:1px solid #afc7c6;padding:9px;min-height:44px;background:white;color:#173e40}
+#frames-lab button{background:#175f58;color:white;border:0;border-radius:9px;min-height:44px;padding:8px 10px;font:inherit;cursor:pointer;width:100%}
+#frames-lab .again{background:#eff5f3;color:#165a54;margin-top:8px}
+#frames-lab output{display:block;margin-top:10px}
+#frames-lab .record{padding:10px;background:#eff6f3;border-radius:8px}
+#frames-lab img{width:100%;height:auto}
+</style>
+<div class="record" hidden></div>
+<div class="middle" hidden></div>
+<b class="prompt">두 사진으로 내린 판단</b>
+<div class="sheet-row">
+<label>변위 (cm)<input type="text" maxlength="8" autocomplete="off" placeholder="방향과 크기"></label>
+<label>최소 거리 (cm)<input inputmode="decimal" maxlength="8" autocomplete="off" placeholder="몇 cm일까?"></label>
+</div>
+<button type="button" class="go">기록하고 가운데 사진 열기</button>
+<output aria-live="polite"></output>
+<button type="button" class="again" hidden>처음부터 다시 보기</button>
+<script>
+(()=>{
+function initFrames(){
+const root=document.getElementById('frames-lab'),q=s=>root.querySelector(s);
+const [x,d]=root.querySelectorAll('input'),record=q('.record'),middle=q('.middle'),out=q('output');
+const extra=root.nextElementSibling?.nextElementSibling;
+const photo=extra?.querySelector('img');
+if(!photo)return;
+middle.append(photo.cloneNode(true));extra.hidden=true;
+let before=null;
+function read(input){
+  const s=input.value.trim().replace('−','-').replace(',','.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;
+}
+function describe([a,b]){return '변위 '+(a>0?'+':'')+a+' cm, 최소 거리 '+b+' cm'}
+function observe(result){
+  root.dataset.observation=before?'첫 판단은 '+describe(before)+'. 가운데 사진을 열었어. '+result:'두 사진만 보고 판단하는 중. 가운데 사진과 답은 아직 공개하지 말 것.';
+}
+q('.go').onclick=()=>{
+  const a=read(x),b=read(d);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||b<0){
+    out.textContent='두 칸에 숫자를 써 줘. 왼쪽으로 옮겨 갔다면 변위에 −를 붙여. 거리는 0 이상이야.';return;
+  }
+  if(!before){
+    before=[a,b];record.textContent='처음에 적은 값 · '+describe(before);
+    record.hidden=middle.hidden=q('.again').hidden=false;
+    q('.prompt').textContent='세 장을 보고 다시 적어 봐. 세 사진에 모두 맞으면서 이동 거리가 다른 두 경로도 그려 봐.';
+    x.value=d.value='';out.textContent='';q('.go').textContent='처음 판단과 비교하기';observe('');return;
+  }
+  const msg=[];
+  if(a!==2)msg.push('변위는 마지막 눈금 4에서 처음 눈금 2를 빼 봐. 가운데 사진은 어느 쪽 끝도 바꾸지 않아.');
+  if(b!==6)msg.push('2에서 6까지 간 거리와 6에서 4까지 돌아온 거리를 더해 봐.');
+  if(!msg.length)msg.push('맞아. 변위는 처음부터 +2 cm였어. 최소 거리는 두 장일 때 2 cm, 세 장일 때 6 cm야. 실제로는 더 갔을 수도 있지.');
+  out.textContent=msg.join(' ');observe('세 장을 보고 쓴 값은 '+describe([a,b]));
+};
+for(const input of [x,d])input.oninput=()=>{out.textContent='';observe('')};
+q('.again').onclick=()=>{
+  before=null;x.value=d.value=out.textContent='';
+  record.hidden=middle.hidden=q('.again').hidden=true;
+  q('.go').textContent='기록하고 가운데 사진 열기';q('.prompt').textContent='두 사진으로 내린 판단';
+  for(const el of root.parentElement.querySelectorAll('details'))el.open=false;
+  observe('');
+};
+observe('');root.hidden=false;
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFrames,{once:true});
+else initFrames();
+})();
+</script>
+</section>
+
+<details><summary>두 사진으로 내린 판단을 확인하기</summary>
+<p>처음보다 오른쪽으로 2 cm 떨어진 곳에 도착했으니 변위는 <strong>+2 cm</strong>야. 2에서 4로 가려면 적어도 두 칸은 지나야 해. 곧장 갔다면 딱 2 cm지만 3까지 갔다가 2로 돌아온 뒤 4까지 갔다면 4 cm야. 두 사진은 두 경우에 똑같이 찍혀.</p>
+</details>
+<details><summary>처음과 마지막 사이에 찍힌 사진 열기</summary>
+<figure><img alt="중간 사진에서 구슬의 중심은 6 cm다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMTAyIiB2aWV3Qm94PSIwIDAgMzg0IDEwMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImZyYW1lLXRpdGxlIj4KICA8dGl0bGUgaWQ9ImZyYW1lLXRpdGxlIj7spJHqsIQgNiBjbTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdsYXNzIiBjeD0iMzIlIiBjeT0iMjYlIiByPSI3NCUiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYTllY2UzIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiMyMTg4OGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDQ5NTUiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZyBpZD0icnVsZXIiPgogICAgICA8cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMzgyIiBoZWlnaHQ9Ijk3IiByeD0iOSIgZmlsbD0iI2YyZjVmMyIvPgogICAgICA8cmVjdCB4PSIxNCIgeT0iNDkiIHdpZHRoPSIzNTYiIGhlaWdodD0iNDIiIHJ4PSIzIiBmaWxsPSIjZjZlNmM0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNCA0OUgzNzAgTTMwIDQ5djEyIE02NiA0OXYxMiBNMTAyIDQ5djEyIE0xMzggNDl2MTIgTTE3NCA0OXYxMiBNMjEwIDQ5djEyIE0yNDYgNDl2MTIgTTI4MiA0OXYxMiBNMzE4IDQ5djEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1OTQ5MzIiLz4KICAgICAgPHRleHQgeD0iMzAiIHk9IjgxIj4wPC90ZXh0Pjx0ZXh0IHg9IjY2IiB5PSI4MSI+MTwvdGV4dD48dGV4dCB4PSIxMDIiIHk9IjgxIj4yPC90ZXh0Pjx0ZXh0IHg9IjEzOCIgeT0iODEiPjM8L3RleHQ+PHRleHQgeD0iMTc0IiB5PSI4MSI+NDwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjgxIj41PC90ZXh0Pjx0ZXh0IHg9IjI0NiIgeT0iODEiPjY8L3RleHQ+PHRleHQgeD0iMjgyIiB5PSI4MSI+NzwvdGV4dD48dGV4dCB4PSIzMTgiIHk9IjgxIj44PC90ZXh0PgogICAgICA8dGV4dCB4PSIzNDYiIHk9IjgxIj5jbTwvdGV4dD4KICAgIDwvZz4KICA8L2RlZnM+CiAgPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE0MmYzOSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+CiAgICAgIDx1c2UgaHJlZj0iI3J1bGVyIi8+CiAgICAgIDx0ZXh0IHg9IjM0MCIgeT0iMzIiPuykkeqwhDwvdGV4dD4KICAgICAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iMjgiIHI9IjE0IiBmaWxsPSJ1cmwoI2dsYXNzKSIvPgogICAgICA8cGF0aCBkPSJNMjQ2IDI4VjQ5IiBzdHJva2U9IiMxMjRiNTQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPgogICAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIyOCIgcj0iMiIgZmlsbD0id2hpdGUiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo="></figure>
+<p>처음에 적은 두 줄을 다시 봐. 어느 줄을 그대로 두고 어느 줄을 고치겠어? 세 사진에 모두 맞으면서 이동 거리가 다른 두 경로를 그려 봐.</p>
+</details>
+<details><summary>두 경로를 그린 뒤 비교하기</summary>
+<p>변위는 여전히 <strong>+2 cm</strong>야. 그런데 2에서 6까지 가는 데 적어도 네 칸, 6에서 4까지 돌아오는 데 적어도 두 칸이 필요해. 이제 <strong>적어도 6 cm</strong>라고 할 수 있어.</p>
+<p>아래에서 화살표 하나는 도중에 되돌아가지 않은 구간이야. 굵은 수가 사진에 찍힌 위치야.</p>
+<ul><li>가설 A　<strong>2</strong> → <strong>6</strong> → <strong>4</strong>　총 4 + 2 = <strong>6 cm</strong></li><li>가설 B　<strong>2</strong> → 7 → <strong>6</strong> → <strong>4</strong>　총 5 + 1 + 2 = <strong>8 cm</strong></li></ul>
+<p>B에서는 6을 두 번 지나. 두 번째로 6을 지날 때 사진이 찍혔다고 본 거야. 이 두 가설을 가려내려면 첫 사진과 중간 사진 사이에 무엇을 확인하면 좋을까? 각 가설이 맞다면 어떤 기록이 남을지 먼저 말해 봐.</p>
+</details>
+<details><summary>추가 기록으로 가설 시험하기</summary>
+<p>6 cm 눈금 오른쪽으로 구슬의 중심이 넘어갈 때마다 빠짐없이 기록하는 장치를 생각해 보자. 첫 사진부터 중간 사진까지 A라면 넘어간 기록이 없어야 하고, B라면 있어야 해.</p>
+<p><strong>기록이 한 번 남았어.</strong> 어느 가설을 지울 수 있을까? 이제 이동 거리가 정확히 8 cm라고 써도 될까?</p>
+</details>
+<details><summary>결론을 고쳐 쓰기</summary>
+<p>A는 지워야 해. B는 기록과 맞아. 그런데 <strong>2 → 8 → 6 → 4</strong>로 가도 오른쪽으로 넘어간 기록이 한 번 남아. 이때는 6 + 2 + 2 = 10 cm를 굴러. 반대로 6과 7의 딱 중간까지만 갔다 돌아오면 어떨까? 반 칸 더 갔다가 반 칸 돌아오니 6 cm에 1 cm만 더한 7 cm야. 우리가 생각한 두 가설 밖에도 가능한 길이 있었어.</p>
+<p>그래서 연구 노트에 이렇게 적을 수 있어. “변위는 +2 cm다. 구슬이 6 cm 눈금을 넘어갔다가 돌아왔으므로 이동 거리는 6 cm보다 길다. 얼마나 더 갔는지는 아직 모른다.”</p>
+<p>구슬이 돌아설 때마다 사진을 찍었다고 약속했다면 어땠을까? 세 사진 사이에 다른 방향 전환은 없으니 이동 거리는 6 cm로 정해져. 이번에는 그런 약속이 없었지. 같은 숫자를 읽어도 <strong>무엇을 기록했는지</strong>에 따라 내려도 되는 결론이 달라져.</p>
+</details>
+<h2>혼자 확인하기</h2>
+<p>다른 구슬을 찍었어. 차례로 <strong>7 cm, 3 cm, 7 cm</strong>가 찍혔어. 친구가 “처음 자리로 돌아왔으니까 움직이지 않았을 수도 있겠네”라고 해. 어떤 사진을 근거로 뭐라고 답하겠어? 변위와 가장 짧은 이동 거리를 구하고, 그보다 더 움직였을 수도 있는 경로를 하나 만들어 봐.</p>
+<details><summary>내 경로를 그린 뒤 새 기록 열기</summary>
+<p>첫 사진과 가운데 사진 사이에 구슬의 중심이 3 cm 눈금을 왼쪽으로 한 번 넘어갔어. 친구가 이번엔 “그럼 2 cm까지 갔다가 돌아왔구나. 총 10 cm네”라고 말해. 친구의 설명이 기록과 맞는지 확인해 봐. 새 기록에도 맞으면서 총 이동 거리가 다른 경로를 하나 그려 봐. 두 경로를 가려낼 기록도 하나 제안해 봐.</p>
+</details>
+<details><summary>두 판단을 모두 마친 뒤 확인</summary>
+<p>세 사진만 보면 가운데 사진에서 3에 있었으니 가만히 있을 수는 없어. 처음과 끝이 같아 변위는 0 cm야. 왼쪽으로 네 칸, 오른쪽으로 네 칸은 가야 하므로 이동 거리는 최소 8 cm야.</p>
+<p>새 기록을 더하면 8 cm보다 길어야 해. 7에서 2까지 갔다가 돌아오는 길에 3에서 찍혔다면 10 cm야. 하지만 1까지 갔다 돌아와도 같은 기록이 남고 이때는 12 cm야. 이 두 경로만 가려 보려면 처음과 가운데 사진 사이에 2 cm 눈금보다 왼쪽으로 간 적이 있는지 확인하면 돼. 2에서 돌아선 경로에서는 없고 1에서 돌아선 경로에서는 있어.</p>
+</details>
+<footer><a href="#research">맨 위로</a>
+<a href="#sugar">05 각설탕 →</a></footer></article>
+<article id="sugar">
+<h1>각설탕이 먼저 녹은 건 물이 따뜻해서일까?</h1>
+<p>찬물에는 각설탕 한 덩이를 그대로, 따뜻한 물에는 같은 양의 각설탕을 여덟 조각으로 나눠 넣었어. 따뜻한 물에서 설탕이 먼저 다 녹았다고 하자. 친구가 말했어. “역시 물이 따뜻해서 그래.”</p>
+<p>블록을 떼어 놓으면 맞붙어 있던 면까지 칠할 수 있었지. 각설탕도 조각을 떼어 놓으면 물이 닿을 자리가 늘어나. <strong>조각을 작게 만든 것만으로도 녹는 시간이 달라질 수 있지 않을까?</strong> 같은 구슬 사진 세 장에 여러 경로가 맞았듯이, 먼저 녹았다는 관찰 하나에도 여러 설명이 맞을 수 있어.</p>
+<h2>두 컵으로 무엇을 시험할까?</h2>
+<p>같은 모양의 컵에 같은 양의 물을 담아. 같은 제품에서 질량이 같은 각설탕 두 개를 골라 컵마다 하나씩 써. 나눌 때는 크기가 같은 여덟 조각으로 만들어 모두 넣어. 물은 각 컵에서 정한 온도로 유지하고, 젓는 방법도 같게 해.</p>
+<p>설탕을 한꺼번에 넣는 순간부터 <strong>마지막 알갱이가 눈에 보이지 않을 때까지</strong> 시간을 재기로 하자. 두 컵을 같은 조명 아래에서 같은 방법으로 살펴봐. 이 기준으로 재는 건 눈에 보이는 알갱이가 사라질 때까지 걸린 시간이야.</p>
+<p>먼저 <strong>물의 온도</strong>만 시험하려면 B에서 무엇을 바꿔야 할까? 다음에는 <strong>조각 크기</strong>만 시험하도록 B를 바꿔 봐. 매번 두 컵에서 같은 것과 다른 것을 말한 뒤 비교를 확인해 봐. 그림에서는 조각 수가 잘 보이게 펼쳐 놓았어. 실제로 물속에서 이렇게 떠 있는 건 아니야.</p>
+<section id="sugar-lab" aria-label="두 컵의 각설탕 실험 설계">
+<style>
+#sugar-lab{margin:1.5em auto;padding:14px;border:1px solid #ccded9;border-radius:14px;background:#fff;color:#193d40;line-height:1.55;max-width:540px}
+#sugar-lab .cups,#sugar-lab .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+#sugar-lab .cups{background:#f3f7f5;border-radius:10px;padding:12px 0;font-size:15px}
+#sugar-lab .cups b,#sugar-lab .cups span{display:block}
+#sugar-lab svg{display:block;width:100%;max-width:176px;margin:auto}
+#sugar-lab fieldset{margin:12px 0 0;padding:0;border:0;min-width:0}
+#sugar-lab legend{font-size:15px;font-weight:600;margin:0 0 5px;padding:0}
+#sugar-lab button{font:inherit;font-size:15px;font-weight:600;min-height:44px;border-radius:9px;border:1px solid #afc9c2;background:white;color:#215651;cursor:pointer;padding:7px 2px;white-space:normal}
+#sugar-lab button[aria-pressed=true]{background:#dff2ec;border:2px solid #14665b;color:#11463f}
+#sugar-lab button[aria-pressed=true]::before{content:"✓ "}
+#sugar-lab button:focus-visible{outline:3px solid #b45b18;outline-offset:2px}
+#sugar-lab .check{width:100%;margin-top:16px;background:#145d55;color:white;border:0}
+#sugar-lab .result{font-size:15px;margin:12px 0 0}
+</style>
+<div class="cups">
+  <div><b>A · 그대로 두기</b><svg viewBox="0 0 160 116" aria-hidden="true"></svg><span>찬물 · 한 덩이</span></div>
+  <div><b>B · 바꿔 보기</b><svg viewBox="0 0 160 116" aria-hidden="true"></svg><span>따뜻한 물 · 여덟 조각</span></div>
+</div>
+<fieldset><legend>B의 물 온도</legend><div class="choices">
+  <button type="button" aria-pressed="false">찬물</button>
+  <button type="button" aria-pressed="true">따뜻한 물</button>
+</div></fieldset>
+<fieldset><legend>B의 각설탕</legend><div class="choices">
+  <button type="button" aria-pressed="false">한 덩이</button>
+  <button type="button" aria-pressed="true">여덟 조각</button>
+</div></fieldset>
+<button type="button" class="check">무엇을 비교할 수 있을까?</button>
+<div class="result" role="status" aria-live="polite"></div>
+<noscript>찬물에 한 덩이를 넣은 A와 비교할 컵을 종이에 그려 봐. 따뜻한 물과 찬물, 한 덩이와 여덟 조각을 짝지으면 네 가지가 나와.</noscript>
+<script>
+(() => {
+  const root = document.getElementById('sugar-lab');
+  const [cupA,cupB] = root.querySelectorAll('svg');
+  const label = root.querySelector('.cups > div:last-child span');
+  const groups = [...root.querySelectorAll('fieldset')];
+  const result = root.querySelector('.result');
+  const state = [1,1];
+  function cube(x,y,size){
+    return '<g transform="translate('+x+' '+y+') scale('+size+')" stroke="#426369" stroke-width="1" stroke-linejoin="round">'+
+      '<path fill="#fff" d="M-10 -5 0 -10 10 -5 0 0Z"/>'+
+      '<path fill="#f9faf4" d="M-10 -5 0 0V11L-10 6Z"/>'+
+      '<path fill="#d3e2e1" d="M0 0 10 -5V6L0 11Z"/></g>';
+  }
+  function draw(svg,warm,split){
+    const line = warm ? '#a85023' : '#21618a';
+    const pieces = split ? Array.from({length:8},(_,i)=>cube(44+24*(i%4),55+26*Math.floor(i/4),1)).join('') : cube(80,68,2);
+    svg.innerHTML = '<path fill="'+(warm?'#fbe5ce':'#d8edf7')+'" d="M23 36H137L131 98Q131 104 124 104H36Q29 104 29 98Z"/>'+
+      '<path stroke="'+line+'" stroke-width="2" d="M23 36H137"/>'+
+      '<path d="M16 12H21L29 98Q29 104 36 104H124Q131 104 131 98L139 12H144" stroke="#476365" stroke-width="2.3" fill="none" stroke-linecap="round"/>'+pieces;
+  }
+  const messages = [
+    '두 컵의 조건이 같아. 같은 조건에서 시간이 얼마나 달라지는지 살펴볼 수 있어. 온도나 조각 크기를 바꾼 효과는 알 수 없어.',
+    '물은 둘 다 차갑고 조각 크기만 달라. 찬물에서 각설탕을 나누면 시간이 달라지는지 시험할 수 있어.',
+    '각설탕은 둘 다 한 덩이고 물의 온도만 달라. 한 덩이가 녹는 시간이 온도에 따라 달라지는지 시험할 수 있어.',
+    '온도와 조각 크기가 함께 달라. 시간이 달라도 어느 조건이 얼마나 영향을 줬는지 이 두 컵만으로는 가릴 수 없어.'
+  ];
+  function update(check){
+    const [warm,split] = state;
+    groups.forEach((g,i)=>g.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(state[i]===j))));
+    draw(cupB,warm,split);
+    label.textContent = (warm?'따뜻한 물':'찬물')+' · '+(split?'여덟 조각':'한 덩이');
+    result.textContent = check ? messages[2*warm+split] : '';
+    root.dataset.observation = 'A는 찬물 · 한 덩이, B는 '+label.textContent+'. '+(check?result.textContent:'비교 확인 전.');
+  }
+  groups.forEach((g,i)=>g.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>{state[i]=j;update(false);})));
+  root.querySelector('.check').addEventListener('click',()=>update(true));
+  draw(cupA,false,false);
+  update(false);
+})();
+</script>
+</section>
+
+<details><summary>두 가지 비교를 만들었다면</summary>
+<p>A는 찬물에 한 덩이야. B를 따뜻한 물에 한 덩이로 바꾸면 온도만 달라. B를 찬물에 여덟 조각으로 바꾸면 조각 크기만 달라. 두 비교에서 각각 어느 쪽이 먼저 녹을지 예상하고, 새 물과 설탕으로 여러 번 되풀이해 보자.</p>
+<p>조각을 작게 했을 때마다 시간이 짧아졌다면, 이 조건에서는 작게 나누는 것이 도움이 된다는 근거가 생겨. 그런데 조각들이 바닥에 뭉쳐 있으면 새로 드러난 면에 물이 얼마나 닿을까? <strong>조각을 어떻게 나눴는지</strong>는 알아도 <strong>실제로 물이 닿은 넓이</strong>까지 잰 건 아니야.</p>
+</details>
+<h2>혼자 확인하기</h2>
+<p>친구가 이번엔 따뜻한 물 두 컵에 같은 양의 각설탕을 넣었어. 한쪽은 한 덩이로 두고, 다른 쪽은 여덟 조각으로 나눠 넣었어. 조각이 뭉칠까 봐 여덟 조각을 넣은 컵만 저었더니 그쪽에서 먼저 녹았대. 조각 크기의 영향을 알아보려면 무엇을 고쳐야 할까? 이 비교로 물의 온도가 미치는 영향도 알 수 있을까?</p>
+<details><summary>푼 뒤 확인</summary>
+<p>조각 크기와 젓는 방법이 함께 달랐어. 두 컵을 같은 방법으로 저으며 다시 비교해 보자. 두 컵 모두 따뜻한 물이어서 온도를 바꿨을 때의 차이는 알 수 없어. 그걸 알아보려면 한쪽에 찬물을 쓰고, 두 컵의 조각 크기와 젓는 방법은 같게 맞춰야 해.</p>
+</details>
+<footer><a href="#sugar">맨 위로</a>
+<a href="#motion">06 변위 →</a></footer></article>
+<article id="motion">
+<h1>7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?</h1>
+<p>구슬 사진을 보면서 두 사진 사이에 어디까지 갔다 왔을지 상상했지. 이번에는 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심</strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’</p>
+<p>구슬은 한 직선 위에서 2 cm 눈금부터 7 cm까지 굴러간 뒤, 방향을 한 번 바꾸어 5 cm 눈금에 멈췄어. 그림에서는 지나간 순서를 보여 주려고 화살표를 위아래 두 줄에 나눠 그렸어. 위쪽 화살표부터 손가락으로 따라가 봐. 손가락이 두 번 지나가는 구간은 어디일까?</p>
+<figure><img alt="오른쪽으로 갈수록 수가 커지는 자. 첫째 화살표는 2에서 7로, 둘째 화살표는 7에서 5로 돌아온다. 아래 화살표는 출발한 2에서 도착한 5를 바로 잇는다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NjAiIGhlaWdodD0iMjc5IiB2aWV3Qm94PSIwIDAgNDYwIDI3OSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPuq1rOyKrOydtCDsp4DrgpjqsIQg6ri46rO8IOyymOydjMK364KY7KSRIOychOy5mDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPuqwmeydgCDsnpDsl5DshJwgMuyXkOyEnCA366GcLCDsnbTslrQgN+yXkOyEnCA166GcIOqwhOuLpC4g7JWE656Y7JeQ64qUIOyymOydjCAy7JmAIOuCmOykkSA166W8IOuwlOuhnCDsnbTsnYAg7ZmU7IK07ZGc6rCAIOyeiOuLpC4g7IiY7Y+JIOychOy5mOunjCDriIjquIjsnYQg64KY7YOA64K464ukLjwvZGVzYz4KICA8cmVjdCB3aWR0aD0iNDYwIiBoZWlnaHQ9IjI3OSIgcng9IjgiIGZpbGw9IiNmYWY5ZjUiLz4KICA8ZyBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZmlsbD0iIzE0MmYzOSI+CiAgICA8dGV4dCB4PSIyMCIgeT0iMjciIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7si6TsoJzroZwg6rW065+s6rCEIOq4uDwvdGV4dD4KICAgIDx0ZXh0IHg9IjIxIiB5PSI2NSIgZm9udC1zaXplPSIxNSI+4pGgIOqwiCDrlYw8L3RleHQ+CiAgICA8dGV4dCB4PSIyMSIgeT0iMTA2IiBmb250LXNpemU9IjE1Ij7ikaEg64+M7JWE7JisIOuVjDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQyNyIgeT0iMTU3IiBmb250LXNpemU9IjE0Ij5jbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjIwIiB5PSIyMDkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIj7sspjsnYzqs7wg64KY7KSRIOychOy5mOunjCDsnbTsnLzrqbQ8L3RleHQ+CiAgICA8dGV4dCB4PSIxMzkiIHk9IjI2NyIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+7Lac67CcPC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIyNjciIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuuPhOywqTwvdGV4dD4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjOWNhZWIxIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNMTM5IDY1VjEyOSBNMzY5IDY1VjEyOSBNMjc3IDEwNlYxMjkgTTEzOSAxNjdWMTkwIE0yNzcgMTY3VjE5MCBNMTM5IDIxNFYyMzYgTTI3NyAyMTRWMjM2Ii8+CiAgPC9nPgogIDxnIHN0cm9rZT0iIzM0NTQ1ZCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNODggMTMySDQyMCIvPgogICAgPHBhdGggZD0iTTkzIDEyOHYxMCBNMTM5IDEyOHYxMCBNMTg1IDEyOHYxMCBNMjMxIDEyOHYxMCBNMjc3IDEyOHYxMCBNMzIzIDEyOHYxMCBNMzY5IDEyOHYxMCBNNDE1IDEyOHYxMCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjMTQyZjM5IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBLUiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICA8dGV4dCB4PSI5MyIgeT0iMTU4Ij4xPC90ZXh0PgogICAgPHRleHQgeD0iMTM5IiB5PSIxNTgiPjI8L3RleHQ+CiAgICA8dGV4dCB4PSIxODUiIHk9IjE1OCI+MzwvdGV4dD4KICAgIDx0ZXh0IHg9IjIzMSIgeT0iMTU4Ij40PC90ZXh0PgogICAgPHRleHQgeD0iMjc3IiB5PSIxNTgiPjU8L3RleHQ+CiAgICA8dGV4dCB4PSIzMjMiIHk9IjE1OCI+NjwvdGV4dD4KICAgIDx0ZXh0IHg9IjM2OSIgeT0iMTU4Ij43PC90ZXh0PgogICAgPHRleHQgeD0iNDE1IiB5PSIxNTgiPjg8L3RleHQ+CiAgPC9nPgogIDxnIGZpbGw9IiMxNzU5NmMiIHN0cm9rZT0iIzE3NTk2YyI+CiAgICA8Y2lyY2xlIGN4PSIxMzkiIGN5PSI2MCIgcj0iMy41Ii8+PHBhdGggZD0iTTEzOSA2MEgzNTgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0zNjkgNjBsLTEyIC03djE0eiIvPgogICAgPGNpcmNsZSBjeD0iMzY5IiBjeT0iMTAxIiByPSIzLjUiLz48cGF0aCBkPSJNMzY5IDEwMUgyODgiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMTAxbDEyIC03djE0eiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjOTc0NzJiIiBzdHJva2U9IiM5NzQ3MmIiPgogICAgPGNpcmNsZSBjeD0iMTM5IiBjeT0iMjM4IiByPSIzLjUiLz48cGF0aCBkPSJNMTM5IDIzOEgyNjYiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0yNzcgMjM4bC0xMiAtN3YxNHoiLz4KICA8L2c+Cjwvc3ZnPgo="></figure>
+<section id="motion-lab" aria-label="구슬을 움직여 이동 거리와 변위 비교하기" hidden>
+<style>
+#motion-lab{margin:20px 0;border:1px solid #cdded9;border-radius:16px;background:#fff;color:#193e40;font:inherit;font-size:15px;line-height:1.55;overflow:hidden;word-break:keep-all;font-variant-numeric:tabular-nums}
+#motion-lab[hidden]{display:none}
+#motion-lab .ml-intro{margin:14px 14px 4px}
+#motion-lab .ml-intro strong{display:block;color:#125b52;font-size:17px;margin-bottom:4px}
+#motion-lab svg{display:block;width:100%;max-width:500px;margin:auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#motion-lab :focus-visible{outline:3px solid #15589c;outline-offset:-3px}
+#motion-lab .ml-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 12px}
+#motion-lab button{min-width:0;min-height:44px;color:#155f55;font:inherit;font-weight:600;background:#eef7f3;border-radius:9px;border:1px solid #bfd9d0;padding:5px 2px;cursor:pointer}
+#motion-lab button:disabled{opacity:.5;cursor:default}
+#motion-lab button:last-child{background:#fff;color:#445b5d;border-color:#ccdadb}
+#motion-lab .ml-readout{display:flex;text-align:center;border-top:1px solid #dbe6e2}
+#motion-lab .ml-readout div{width:50%;padding:10px 0 8px;background:#eef7f4;color:#135a51}
+#motion-lab .ml-readout div+div{background:#fff4e6;color:#834413}
+#motion-lab b{display:block;font-size:21px;line-height:1.3}
+#motion-lab output{display:block;padding:10px 13px;min-height:3.1em;background:#f8faf9;font-size:14px}
+@media(max-width:360px){#motion-lab button{font-size:14px}#motion-lab .ml-buttons{padding-inline:8px}}
+</style>
+<p class="ml-intro"><strong>구슬을 직접 굴려 봐</strong>구슬을 끌거나 눈금을 눌러 7까지 갔다가 5로 돌아와 봐. 한 칸은 1 cm야. 오른쪽을 +로 정했어.</p>
+<svg viewBox="0 0 360 220" role="slider" tabindex="0" aria-label="구슬 중심의 눈금, 좌우 방향키로 한 칸씩 이동" aria-valuemin="1" aria-valuemax="8" aria-valuenow="2">
+<defs>
+<radialGradient id="ml-ball" cx="32%" cy="24%" r="78%">
+<stop stop-color="#a9e5d3"/><stop offset=".5" stop-color="#218775"/><stop offset="1" stop-color="#0b5549"/>
+</radialGradient>
+</defs>
+<text x="70" y="21" text-anchor="middle" fill="#39575a" font-size="15">출발</text>
+<path d="M70 27V65M70 108V126" stroke="#577674" stroke-dasharray="3 3" stroke-width="1.5"/>
+<rect x="9" y="64" width="342" height="44" rx="6" fill="#f7e8cc" stroke="#e2cca5"/>
+<g class="ml-ticks" font-size="17" fill="#594326" text-anchor="middle"></g>
+<text x="347" y="100" text-anchor="end" fill="#594326" font-size="14">cm</text>
+<circle class="ml-marble" cx="70" cy="48" r="15" fill="url(#ml-ball)" stroke="#0d574c" stroke-width="1.5"/>
+<path class="ml-arrow" stroke="#994f16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="126" r="4" fill="#994f16"/>
+<text x="180" y="153" text-anchor="middle" fill="#834413" font-size="15" class="ml-label"></text>
+<g class="ml-counts" text-anchor="middle" font-size="16" fill="#14564c"></g>
+<text x="180" y="211" text-anchor="middle" fill="#15594e" font-size="15">각 칸을 지나간 횟수</text>
+</svg>
+<div class="ml-buttons">
+<button type="button">← 왼쪽 한 칸</button><button type="button">오른쪽 한 칸 →</button>
+<button type="button">출발점까지 굴리기</button><button type="button">기록 지우고 다시</button>
+</div>
+<div class="ml-readout">
+<div>이동 거리<b>0 cm</b></div><div>변위<b>0 cm</b></div>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('motion-lab'),q=s=>root.querySelector(s);
+  const svg=q('svg'),buttons=root.querySelectorAll('button'),totals=root.querySelectorAll('b');
+  const x=n=>28+(n-1)*42, start=2, steps=Array(7).fill(0);
+  let pos=start, pointer=null;
+  for(let n=1;n<=8;n++){
+    q('.ml-ticks').insertAdjacentHTML('beforeend','<g transform="translate('+x(n)+' 64)"><path d="M0 0v13" stroke="#745634" stroke-width="1.5"/><text y="36">'+n+'</text></g>');
+    if(n<8) q('.ml-counts').insertAdjacentHTML('beforeend','<g transform="translate('+(x(n)+21)+' 177)"><rect x="-19" y="-14" width="38" height="28" rx="5"/><text y="6">0</text></g>');
+  }
+  function draw(){
+    const distance=steps.reduce((sum,n)=>sum+n,0),delta=pos-start;
+    const signed=(delta<0?'−':delta>0?'+':'')+Math.abs(delta)+' cm';
+    const dir=delta>0?'오른쪽':'왼쪽',tip=x(pos),wing=tip-8*Math.sign(delta);
+    q('.ml-marble').setAttribute('cx',tip);
+    q('.ml-arrow').setAttribute('d',delta?'M70 126H'+tip+'M'+wing+' 120L'+tip+' 126L'+wing+' 132':'');
+    q('.ml-label').textContent=delta?'출발점에서 '+dir+'으로 '+Math.abs(delta)+' cm':'출발점과 같은 자리';
+    [...q('.ml-counts').children].forEach((g,i)=>{
+      const n=steps[i], t=g.lastElementChild;
+      g.firstElementChild.setAttribute('fill',n>1?'#16695e':n?'#c6e8dd':'#eff3f1');
+      t.setAttribute('fill',n>1?'#fff':'#15594e');
+      t.setAttribute('font-size',n>=100?12:16);
+      t.textContent=n;
+    });
+    buttons[0].disabled=pos===1;buttons[1].disabled=pos===8;buttons[2].disabled=!delta;
+    totals[0].textContent=distance+' cm';totals[1].textContent=signed;
+    svg.setAttribute('aria-valuenow',pos);
+    svg.setAttribute('aria-valuetext',pos+' cm 눈금');
+    const hint=!distance?'7까지 갔다가 5로 오면 어느 칸의 숫자가 2가 될까?':
+      !delta?'제자리로 돌아왔어. 지나온 길은 남아 있지만 변위는 0이야.':
+      distance>Math.abs(delta)?'두 번 이상 지난 칸도 지날 때마다 세어 봐. 변위는 출발점과 지금 위치만으로 알 수 있어.':
+      '아직 되짚은 칸이 없어. 이제 반대쪽으로 한 칸 가면 두 값은 어떻게 될까?';
+    q('output').textContent=hint;
+    root.dataset.observation='출발 2 cm, 현재 '+pos+' cm, 이동 거리 '+distance+' cm, 변위 '+signed+'. 1~8 사이 각 칸 통과 횟수 '+steps.join(', ')+'.';
+    q('output').setAttribute('aria-label',root.dataset.observation+' '+hint);
+  }
+  function move(to){
+    to=Math.min(8,Math.max(1,to));
+    if(to===pos)return;
+    for(let i=Math.min(pos,to);i<Math.max(pos,to);i++)steps[i-1]++;
+    pos=to;
+    draw();
+  }
+  buttons[0].onclick=()=>move(pos-1);
+  buttons[1].onclick=()=>move(pos+1);
+  buttons[2].onclick=()=>move(start);
+  buttons[3].onclick=()=>{steps.fill(0);pos=start;draw()};
+  svg.addEventListener('keydown',e=>{
+    const keys={ArrowLeft:pos-1,ArrowDown:pos-1,ArrowRight:pos+1,ArrowUp:pos+1,Home:1,End:8};
+    if(Object.hasOwn(keys,e.key)){e.preventDefault();move(keys[e.key])}
+  });
+  function point(e){
+    const rect=svg.getBoundingClientRect();
+    return 1+Math.round(((e.clientX-rect.left)*360/rect.width-28)/42);
+  }
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    pointer={id:e.pointerId,x:e.clientX,dragging:false};
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(e.pointerId!==pointer?.id)return;
+    if(!pointer.dragging&&Math.abs(e.clientX-pointer.x)<5)return;
+    pointer.dragging=true;move(point(e));
+  });
+  svg.addEventListener('pointerup',e=>{
+    if(e.pointerId===pointer?.id){move(point(e));pointer=null}
+  });
+  svg.addEventListener('lostpointercapture',()=>{pointer=null});
+  draw();root.hidden=false;
+})();
+</script>
+
+<p>2에서 7까지 다섯 칸, 7에서 5까지 두 칸을 지났어. 5와 7 사이의 두 칸은 갈 때 한 번, 돌아올 때 한 번씩 지났지. 두 번째로 지난 길도 세면 이동 거리는 5 cm + 2 cm = <strong>7 cm</strong>야.</p>
+<blockquote><strong>이동 거리</strong>(移動距離, distance traveled)는 물체가 실제로 지나간 경로를 따라 잰 길이야.</blockquote>
+<p>이제 첫 그림의 맨 아래 화살표만 보자. 왼손으로 출발점 2를 짚고 오른손으로 도착점 5를 짚어 봐. 구슬은 처음보다 <strong>오른쪽으로 3 cm</strong> 옮겨진 곳에 있어. 7까지 갔다 왔다는 기록을 가려도 두 손가락만 있으면 이 답을 낼 수 있어.</p>
+<blockquote><strong>변위</strong>(變位, displacement)는 처음 위치에서 나중 위치까지의 변화야. 처음 자리에서 보아 나중 자리가 어느 방향에 얼마나 떨어져 있는지 나타내.</blockquote>
+<h2>왼쪽으로 옮겨졌다면 어떻게 적을까?</h2>
+<p>이 자에서 오른쪽을 양의 방향으로 정하자. 그러면 ‘오른쪽으로 3 cm’를 <strong>+3 cm</strong>, ‘왼쪽으로 3 cm’를 <strong>−3 cm</strong>로 적을 수 있어. 여기서 +와 −는 방향을 알려 줘. 처음 구슬의 변위는 +3 cm야. 5 cm는 구슬이 <strong>도착한 눈금</strong>이고, +3 cm는 <strong>처음 위치에서 생긴 변화</strong>야.</p>
+<p>이렇게 방향을 정한 직선 자에서는 <strong>나중 위치의 눈금값에서 처음 위치의 눈금값을 빼면</strong> 변위를 부호까지 적을 수 있어. 첫 그림에서는 5 cm − 2 cm = +3 cm야. 만약 2에서 5까지 곧장 굴렀다면 어떻게 될까? 두 경로 모두 2 cm에서 출발해 5 cm에서 끝나니까 변위는 똑같이 +3 cm야. 곧장 갔을 때는 되짚은 구간이 없어서 이동 거리도 3 cm야.</p>
+<p>이번에는 2에서 7을 거쳐 5까지 온 구슬을 그대로 2까지 굴려 보자. 이동 거리와 변위 중 어느 쪽이 0이 될까?</p>
+<details><summary>출발점으로 돌아오면</summary>
+<p>5에서 2까지 세 칸을 더 지났으니 이동 거리는 7 cm + 3 cm = <strong>10 cm</strong>야. 처음과 나중에 짚은 눈금은 모두 2야. 따라서 변위는 2 cm − 2 cm = <strong>0 cm</strong>야. 변위만 보면 구슬이 내내 가만히 있었는지, 나갔다가 돌아왔는지 구별할 수 없어.</p>
+</details>
+<h2>혼자 확인하기</h2>
+<p>같은 자에서 다른 구슬이 <strong>7 → 1 → 3 cm</strong> 순서로 움직였어. 화살표 하나마다 방향을 바꾸지 않고 굴렀어. 구간마다 어느 쪽으로 몇 cm를 갔을까? 전체 이동 거리와 변위를 구해 봐. 변위의 방향을 정할 때 어떤 두 눈금을 봤는지 말한 다음 부호를 붙여 봐.</p>
+<details><summary>푼 뒤 확인</summary>
+<p>왼쪽으로 6 cm, 오른쪽으로 2 cm 굴렀으니 이동 거리는 <strong>8 cm</strong>야. 처음 눈금 7과 마지막 눈금 3 사이는 7 − 3 = 4칸이야. 마지막에는 오른쪽으로 굴렀지만, 도착점은 출발점보다 <strong>왼쪽으로 4 cm</strong> 떨어져 있어. 그래서 변위는 <strong>−4 cm</strong>야. 이걸 나중 위치에서 처음 위치를 빼는 식으로 쓰면 3 cm − 7 cm = −4 cm가 돼.</p>
+</details>
+<p>개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. <a href="https://openstax.org/books/college-physics-2e/pages/2-1-displacement">Position, Displacement, and Distance Traveled</a></p>
+<footer><a href="#motion">맨 위로</a>
+<a href="#time">07 시간 →</a></footer></article>
+<article id="time">
+<h1>사진에 시각까지 찍혔다면?</h1>
+<p>구슬의 중심이 눈금 2에서 출발해 6을 거쳐 4에 도착했어. 세 사진에는 각각 <strong>0초, 2초, 4초</strong>라고 적혀 있어. 자의 한 칸은 1 cm이고, 오른쪽이 양의 방향이야.</p>
+<p>4초 동안 오른쪽으로 얼마나 옮겨 갔는지는 알 수 있어. 그동안 얼마나 긴 길을 달렸는지도 알 수 있을까?</p>
+<h2>점 세 개를 잇는 두 가지 방법</h2>
+<p>가로로 한 칸 가면 시간이 1초 흘러. 세로로 한 칸 올라가면 구슬이 자에서 오른쪽으로 1 cm 간 거야. 그래프의 위아래는 구슬이 있는 <strong>위치</strong>를 나타내. 공중으로 뛰어올랐다는 뜻은 아니야.</p>
+<p>세 점만 보고 먼저 구슬의 움직임을 상상해 봐. 그런 다음 ‘두 경로 비교’를 누르고 시간을 1초에 맞춰 봐. 그래프에서 더 높은 점은 자에서 어느 쪽에 있을까? 시간을 2초로 옮겨 두 구슬이 어디에서 만나는지도 확인해 봐.</p>
+<section id="time-lab" aria-label="사진과 시간을 대조하는 위치 그래프">
+<style>
+#time-lab{border:1px solid #ccddd9;background:white;color:#173e41;border-radius:16px;margin:18px auto;padding:12px;max-width:520px;font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
+#time-lab svg{display:block;width:100%;font-size:14px;touch-action:pan-y pinch-zoom;user-select:none}
+#time-lab .track{background:#f3f7f6;border-radius:8px;margin:6px 0;touch-action:auto}
+#time-lab .tools{display:flex;align-items:center;gap:6px}
+#time-lab button{font:inherit;font-weight:600;min-height:44px;padding:4px 10px;border:1px solid #b4cecb;border-radius:9px;background:#fff;color:#174e49;cursor:pointer;flex:1}
+#time-lab button[aria-pressed=true]{color:#fff;background:#155f57;border-color:#155f57}
+#time-lab input{width:100%;height:34px;accent-color:#155f57;margin:0}
+#time-lab output{display:block;background:#edf4f2;padding:10px;border-radius:8px;min-height:4.2em;font-size:15px}
+#time-lab .time-read{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+#time-lab .stamp{color:#155f57;font-weight:700}
+#time-lab .key{display:flex;justify-content:space-around;font-weight:600;padding:6px 0}
+#time-lab [hidden]{display:none}
+@media(max-width:380px){#time-lab{padding:8px}#time-lab button{padding:4px;font-size:14px}}
+</style>
+<div class="tools"><button type="button" aria-pressed="true">사진만</button><button type="button" aria-pressed="false">두 경로 비교</button></div>
+<svg viewBox="0 0 330 234" role="img" aria-label="사진에 찍힌 세 위치. 0초에 2 cm, 2초에 6 cm, 4초에 4 cm.">
+<text x="7" y="17" fill="#38555a">위치 (cm)</text>
+<g class="grid"></g>
+<g class="paths" visibility="hidden" fill="none" stroke-linejoin="round" stroke-width="3.4">
+<path d="M36 160L168 72L300 116" stroke="#12776c"/>
+<path d="M36 160L102 50L168 72L300 116" stroke="#b74f1a" stroke-dasharray="7 5"/>
+</g>
+<g class="photos" fill="#18364e" stroke="white" stroke-width="2"><circle cx="36" cy="160" r="6"/><circle cx="168" cy="72" r="6"/><circle cx="300" cy="116" r="6"/></g>
+<path class="cursor" stroke="#486573" stroke-dasharray="3 3" stroke-width="1.6"/>
+<g class="dots" visibility="hidden"><circle r="8" fill="white" stroke="#12776c" stroke-width="3"/><circle r="4.6" fill="#b74f1a" stroke="white" stroke-width="1"/></g>
+<text x="326" y="225" text-anchor="end" fill="#38555a">초</text>
+</svg>
+<div class="key"><span>● 촬영한 위치</span><span style="color:#12776c" hidden>━ A</span><span style="color:#a84310" hidden>┄ B</span></div>
+<svg class="track" viewBox="0 0 330 86" aria-hidden="true">
+<g fill="#244947"><rect x="28" y="30" width="278" height="30" fill="#f8e8c9" rx="4"/><g class="marks"></g><text x="307" y="54">cm</text></g>
+<g class="balls" visibility="hidden">
+<g fill="#12776c"><circle cy="19" r="11"/><text y="24" fill="white" text-anchor="middle">A</text></g>
+<g fill="#a84310"><circle cy="71" r="11"/><text y="76" fill="white" text-anchor="middle">B</text></g>
+</g>
+<circle class="single" cy="19" r="10" fill="#18364e"/>
+</svg>
+<label class="time-read" for="time-slider"><span>시간을 움직여 봐</span><span class="stamp"></span></label>
+<input id="time-slider" aria-label="출발 후 지난 시간(초)" type="range" min="0" max="4" step="0.25" value="1">
+<output aria-live="polite"></output>
+<script>
+(()=>{
+  const root=document.getElementById('time-lab'),q=s=>root.querySelector(s);
+  const svg=q('svg'),slider=q('input'),buttons=[...root.querySelectorAll('button')];
+  let both=false,grid='';
+  for(let n=0;n<=8;n++){
+    const x=36+32*n;
+    q('.marks').innerHTML+='<path d="M'+x+' 30v8" stroke="#795831"/><text x="'+x+'" y="54" text-anchor="middle">'+n+'</text>';
+    const y=204-22*n;
+    grid+='<path d="M36 '+y+'h264" stroke="#dce6e7"/><text x="23" y="'+(y+4)+'" text-anchor="end" fill="#314d59">'+n+'</text>';
+  }
+  for(let t=0;t<=4;t++){
+    const x=36+66*t;
+    grid+='<path d="M'+x+' 28v176" stroke="#dce6e7"/><text x="'+x+'" y="225" text-anchor="middle" fill="#314d59">'+t+'</text>';
+  }
+  q('.grid').innerHTML=grid+'<path d="M36 28V204H300" stroke="#49616b" fill="none"/>';
+  function draw(){
+    const t=slider.valueAsNumber,a=t<=2?2+2*t:8-t,b=t<=1?2+5*t:8-t;
+    const recorded=t===0||t===2||t===4;
+    q('.track').style.display='block';
+    q('.single').setAttribute('visibility',both||!recorded?'hidden':'visible');
+    q('.single').setAttribute('cx',36+32*a);
+    q('.balls').setAttribute('visibility',both?'visible':'hidden');
+    [a,b].forEach((x,i)=>q('.balls').children[i].setAttribute('transform','translate('+(36+32*x)+' 0)'));
+    q('.stamp').textContent=t+'초';
+    q('.cursor').setAttribute('d','M'+(36+66*t)+' 28v176');
+    for(const [i,d] of [...q('.dots').children].entries()){
+      d.setAttribute('cx',36+66*t);d.setAttribute('cy',204-22*(i?b:a));
+    }
+    for(const el of [q('.paths'),q('.dots')])el.setAttribute('visibility',both?'visible':'hidden');
+    buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===Number(both))));
+    root.querySelectorAll('.key span:not(:first-child)').forEach(e=>e.hidden=!both);
+    const note=recorded?'사진에 찍힌 위치는 '+a+' cm야.':both?'이 시각엔 사진이 없어. 두 경로가 예상한 위치야.':'이 시각엔 사진이 없어. 구슬이 어디에 있었을까?';
+    const text=(both?'A '+a+' cm · B '+b+' cm. ':'')+note;
+    q('output').textContent=text;
+    root.dataset.observation=t+'초 · '+text;
+    slider.setAttribute('aria-valuetext',root.dataset.observation);
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>{both=!!i;draw()});slider.oninput=draw;
+  function move(e){
+    const p=svg.getBoundingClientRect();
+    slider.value=String(Math.round(((e.clientX-p.left)*330/p.width-36)/66*4)/4);
+    draw();
+  }
+  svg.onpointerdown=e=>{if(e.isPrimary&&e.button===0){svg.setPointerCapture(e.pointerId);move(e)}};
+  svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+  draw();
+})();
+</script>
+</section>
+
+<p>선 A와 B는 같은 사진 세 장에 맞춰 그린 두 가지 경로야. 꺾은선의 한 구간에서는 일정한 빠르기로 움직이고, 방향을 바꾸는 데 걸리는 시간은 생략했어. 사진만으로 그 사이의 움직임까지 알 수는 없어.</p>
+<details><summary>1초에 사진을 더 찍으면 무엇을 가려낼 수 있을까?</summary>
+<p>A라면 눈금 4, B라면 눈금 7에 찍혀. 1초에 눈금 7이 찍혔다면 A는 지울 수 있어. 그렇다고 B를 확정할 수 있을까? 1초와 2초 사이에 눈금 8까지 갔다가 6으로 돌아오는 경우도 생각해 봐.</p>
+</details>
+<h2>4초 동안의 움직임을 한 수로 말한다면</h2>
+<p>두 구슬 모두 처음보다 오른쪽으로 2 cm 옮겨 갔어. 이 변위를 4초로 나눈 <strong>평균 속도</strong>는 둘 다 +0.5 cm/s야. 여기서 cm/s는 ‘초당 몇 센티미터’라고 읽어. +는 오른쪽을 뜻해.</p>
+<p><strong>평균 속력</strong>을 구할 때는 실제로 지나온 길을 전부 더해서 걸린 시간으로 나눠. A는 4 cm를 갔다가 2 cm를 돌아왔으니 6 cm를 4초로 나눠 1.5 cm/s야. B는 5 cm를 갔다가 3 cm를 돌아왔으니 8 cm를 4초로 나눠 2 cm/s지.</p>
+<p>세 사진으로 <strong>평균 속도는 하나로 정해져.</strong> 평균 속력은 적어도 1.5 cm/s라는 데까지만 알 수 있어. 중간 사진을 찍으려면 눈금 6까지는 가야 하니까.</p>
+<h2>혼자 확인하기</h2>
+<p>첫 사진과 마지막 사진만 남기고 가운데 사진을 지웠어. 평균 속도는 달라질까? 이제 평균 속력이 가장 작아지려면 어떻게 움직이면 될까?</p>
+<details><summary>내 설명과 비교하기</summary>
+<p>처음과 마지막의 위치도, 걸린 시간도 그대로라서 평균 속도는 +0.5 cm/s야. 도중에 왼쪽으로 돌아가지 않고 2에서 4까지 가면 이동 거리는 2 cm야. 그러니 남은 두 사진만으로 보장할 수 있는 평균 속력의 최솟값은 0.5 cm/s로 낮아져. 사진을 지워도 구슬이 실제로 달린 길은 바뀌지 않아. 우리가 확실히 말할 수 있는 범위가 달라졌어.</p>
+</details>
+<footer><a href="#time">맨 위로</a>
 <a href="#length">01 길이 →</a></footer></article>
 </main></html>

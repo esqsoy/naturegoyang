@@ -1,0 +1,119 @@
+<section id="motion-lab" aria-label="구슬을 움직여 이동 거리와 변위 비교하기" hidden>
+<style>
+#motion-lab{margin:20px 0;border:1px solid #cdded9;border-radius:16px;background:#fff;color:#193e40;font:inherit;font-size:15px;line-height:1.55;overflow:hidden;word-break:keep-all;font-variant-numeric:tabular-nums}
+#motion-lab[hidden]{display:none}
+#motion-lab .ml-intro{margin:14px 14px 4px}
+#motion-lab .ml-intro strong{display:block;color:#125b52;font-size:17px;margin-bottom:4px}
+#motion-lab svg{display:block;width:100%;max-width:500px;margin:auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#motion-lab :focus-visible{outline:3px solid #15589c;outline-offset:-3px}
+#motion-lab .ml-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 12px}
+#motion-lab button{min-width:0;min-height:44px;color:#155f55;font:inherit;font-weight:600;background:#eef7f3;border-radius:9px;border:1px solid #bfd9d0;padding:5px 2px;cursor:pointer}
+#motion-lab button:disabled{opacity:.5;cursor:default}
+#motion-lab button:last-child{background:#fff;color:#445b5d;border-color:#ccdadb}
+#motion-lab .ml-readout{display:flex;text-align:center;border-top:1px solid #dbe6e2}
+#motion-lab .ml-readout div{width:50%;padding:10px 0 8px;background:#eef7f4;color:#135a51}
+#motion-lab .ml-readout div+div{background:#fff4e6;color:#834413}
+#motion-lab b{display:block;font-size:21px;line-height:1.3}
+#motion-lab output{display:block;padding:10px 13px;min-height:3.1em;background:#f8faf9;font-size:14px}
+@media(max-width:360px){#motion-lab button{font-size:14px}#motion-lab .ml-buttons{padding-inline:8px}}
+</style>
+<p class="ml-intro"><strong>구슬을 직접 굴려 봐</strong>구슬을 끌거나 눈금을 눌러 7까지 갔다가 5로 돌아와 봐. 한 칸은 1 cm야. 오른쪽을 +로 정했어.</p>
+<svg viewBox="0 0 360 220" role="slider" tabindex="0" aria-label="구슬 중심의 눈금, 좌우 방향키로 한 칸씩 이동" aria-valuemin="1" aria-valuemax="8" aria-valuenow="2">
+<defs>
+<radialGradient id="ml-ball" cx="32%" cy="24%" r="78%">
+<stop stop-color="#a9e5d3"/><stop offset=".5" stop-color="#218775"/><stop offset="1" stop-color="#0b5549"/>
+</radialGradient>
+</defs>
+<text x="70" y="21" text-anchor="middle" fill="#39575a" font-size="15">출발</text>
+<path d="M70 27V65M70 108V126" stroke="#577674" stroke-dasharray="3 3" stroke-width="1.5"/>
+<rect x="9" y="64" width="342" height="44" rx="6" fill="#f7e8cc" stroke="#e2cca5"/>
+<g class="ml-ticks" font-size="17" fill="#594326" text-anchor="middle"></g>
+<text x="347" y="100" text-anchor="end" fill="#594326" font-size="14">cm</text>
+<circle class="ml-marble" cx="70" cy="48" r="15" fill="url(#ml-ball)" stroke="#0d574c" stroke-width="1.5"/>
+<path class="ml-arrow" stroke="#994f16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="126" r="4" fill="#994f16"/>
+<text x="180" y="153" text-anchor="middle" fill="#834413" font-size="15" class="ml-label"></text>
+<g class="ml-counts" text-anchor="middle" font-size="16" fill="#14564c"></g>
+<text x="180" y="211" text-anchor="middle" fill="#15594e" font-size="15">각 칸을 지나간 횟수</text>
+</svg>
+<div class="ml-buttons">
+<button type="button">← 왼쪽 한 칸</button><button type="button">오른쪽 한 칸 →</button>
+<button type="button">출발점까지 굴리기</button><button type="button">기록 지우고 다시</button>
+</div>
+<div class="ml-readout">
+<div>이동 거리<b>0 cm</b></div><div>변위<b>0 cm</b></div>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('motion-lab'),q=s=>root.querySelector(s);
+  const svg=q('svg'),buttons=root.querySelectorAll('button'),totals=root.querySelectorAll('b');
+  const x=n=>28+(n-1)*42, start=2, steps=Array(7).fill(0);
+  let pos=start, pointer=null;
+  for(let n=1;n<=8;n++){
+    q('.ml-ticks').insertAdjacentHTML('beforeend','<g transform="translate('+x(n)+' 64)"><path d="M0 0v13" stroke="#745634" stroke-width="1.5"/><text y="36">'+n+'</text></g>');
+    if(n<8) q('.ml-counts').insertAdjacentHTML('beforeend','<g transform="translate('+(x(n)+21)+' 177)"><rect x="-19" y="-14" width="38" height="28" rx="5"/><text y="6">0</text></g>');
+  }
+  function draw(){
+    const distance=steps.reduce((sum,n)=>sum+n,0),delta=pos-start;
+    const signed=(delta<0?'−':delta>0?'+':'')+Math.abs(delta)+' cm';
+    const dir=delta>0?'오른쪽':'왼쪽',tip=x(pos),wing=tip-8*Math.sign(delta);
+    q('.ml-marble').setAttribute('cx',tip);
+    q('.ml-arrow').setAttribute('d',delta?'M70 126H'+tip+'M'+wing+' 120L'+tip+' 126L'+wing+' 132':'');
+    q('.ml-label').textContent=delta?'출발점에서 '+dir+'으로 '+Math.abs(delta)+' cm':'출발점과 같은 자리';
+    [...q('.ml-counts').children].forEach((g,i)=>{
+      const n=steps[i], t=g.lastElementChild;
+      g.firstElementChild.setAttribute('fill',n>1?'#16695e':n?'#c6e8dd':'#eff3f1');
+      t.setAttribute('fill',n>1?'#fff':'#15594e');
+      t.setAttribute('font-size',n>=100?12:16);
+      t.textContent=n;
+    });
+    buttons[0].disabled=pos===1;buttons[1].disabled=pos===8;buttons[2].disabled=!delta;
+    totals[0].textContent=distance+' cm';totals[1].textContent=signed;
+    svg.setAttribute('aria-valuenow',pos);
+    svg.setAttribute('aria-valuetext',pos+' cm 눈금');
+    const hint=!distance?'7까지 갔다가 5로 오면 어느 칸의 숫자가 2가 될까?':
+      !delta?'제자리로 돌아왔어. 지나온 길은 남아 있지만 변위는 0이야.':
+      distance>Math.abs(delta)?'두 번 이상 지난 칸도 지날 때마다 세어 봐. 변위는 출발점과 지금 위치만으로 알 수 있어.':
+      '아직 되짚은 칸이 없어. 이제 반대쪽으로 한 칸 가면 두 값은 어떻게 될까?';
+    q('output').textContent=hint;
+    root.dataset.observation='출발 2 cm, 현재 '+pos+' cm, 이동 거리 '+distance+' cm, 변위 '+signed+'. 1~8 사이 각 칸 통과 횟수 '+steps.join(', ')+'.';
+    q('output').setAttribute('aria-label',root.dataset.observation+' '+hint);
+  }
+  function move(to){
+    to=Math.min(8,Math.max(1,to));
+    if(to===pos)return;
+    for(let i=Math.min(pos,to);i<Math.max(pos,to);i++)steps[i-1]++;
+    pos=to;
+    draw();
+  }
+  buttons[0].onclick=()=>move(pos-1);
+  buttons[1].onclick=()=>move(pos+1);
+  buttons[2].onclick=()=>move(start);
+  buttons[3].onclick=()=>{steps.fill(0);pos=start;draw()};
+  svg.addEventListener('keydown',e=>{
+    const keys={ArrowLeft:pos-1,ArrowDown:pos-1,ArrowRight:pos+1,ArrowUp:pos+1,Home:1,End:8};
+    if(Object.hasOwn(keys,e.key)){e.preventDefault();move(keys[e.key])}
+  });
+  function point(e){
+    const rect=svg.getBoundingClientRect();
+    return 1+Math.round(((e.clientX-rect.left)*360/rect.width-28)/42);
+  }
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    pointer={id:e.pointerId,x:e.clientX,dragging:false};
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(e.pointerId!==pointer?.id)return;
+    if(!pointer.dragging&&Math.abs(e.clientX-pointer.x)<5)return;
+    pointer.dragging=true;move(point(e));
+  });
+  svg.addEventListener('pointerup',e=>{
+    if(e.pointerId===pointer?.id){move(point(e));pointer=null}
+  });
+  svg.addEventListener('lostpointercapture',()=>{pointer=null});
+  draw();root.hidden=false;
+})();
+</script>

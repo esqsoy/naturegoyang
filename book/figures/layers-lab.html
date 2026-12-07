@@ -1,0 +1,39 @@
+<section id="layers-lab" aria-label="같은 블록을 붙였을 때와 떼었을 때">
+<style>
+#layers-lab{padding:12px;border-radius:12px;background:#f3f7f6;color:#173e41;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+#layers-lab svg{display:block;width:100%;max-width:400px;margin:auto;font-size:15px}
+#layers-lab input{display:block;width:100%;margin:0;height:40px;accent-color:#155f57}
+#layers-lab output{display:block;margin-top:8px}
+#layers-lab b{color:#155f57}
+</style>
+<label>한 줄에 <b></b>씩<input type="range" min="1" max="5" step="1" value="2" aria-label="가로, 세로, 높이마다 쌓을 블록 수"></label>
+<svg viewBox="0 0 310 165" aria-hidden="true">
+<g fill="#234642" text-anchor="middle"><text x="76" y="17">맨 위 한 층</text><text x="231" y="17">각 층의 윗면</text></g>
+<g class="tiles"></g>
+</svg>
+<output aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('layers-lab'),q=s=>root.querySelector(s);
+ function draw(){
+   const n=q('input').valueAsNumber,area=n*n,count=area*n;
+   q('b').textContent=n+'개';
+   let drawing='';
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+     drawing+='<rect x="'+(76+(c-n/2)*24)+'" y="'+(94+(r-n/2)*24)+'" width="24" height="24" fill="#208275" stroke="white"/>';
+     for(let k=0;k<n;k++){
+       const x=231+((k%2)-.5)*68+(c-n/2)*8;
+       const y=48+Math.floor(k/2)*46+(r-n/2)*8;
+       drawing+='<rect x="'+x+'" y="'+y+'" width="8" height="8" fill="'+(k?'#cc6927':'#208275')+'" stroke="white" stroke-width=".8"/>';
+     }
+   }
+   q('.tiles').innerHTML=drawing;
+   const info='한 층에 '+area+'개씩 '+n+'층, 모두 '+count+'개야. 위를 향한 면은 '+area+'칸에서 '+count+'칸이 돼. 여섯 방향을 다 합치면 겉넓이는 '+6*area+' cm²에서 '+6*count+' cm²로 '+(n===1?'그대로야.':n+'배가 돼.');
+   q('output').textContent=info;
+   if(root.closest('details').open)root.dataset.observation=info;
+   else delete root.dataset.observation;
+ }
+ q('input').oninput=draw;root.closest('details').ontoggle=draw;draw();
+})();
+</script>
