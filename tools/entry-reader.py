@@ -13,8 +13,9 @@ LESSONS = [
     (BOOK / 'cube.md', 'cube', '03 블록'),
     (BOOK / 'missing-frame.md', 'research', '04 사진'),
     (BOOK / 'sugar.md', 'sugar', '05 각설탕'),
-    (BOOK / 'distance-and-displacement.md', 'motion', '06 변위'),
-    (BOOK / 'photo-time.md', 'time', '07 시간'),
+    (BOOK / 'count.md', 'count', '06 경우의 수'),
+    (BOOK / 'distance-and-displacement.md', 'motion', '07 변위'),
+    (BOOK / 'photo-time.md', 'time', '08 시간'),
 ]
 
 STYLE = """
@@ -79,7 +80,7 @@ def lesson(path):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.svg)\)', block)
-        marker = re.fullmatch(r'<!-- (paper|cube|layers|time|sugar|frames)-lab -->', block)
+        marker = re.fullmatch(r'<!-- (paper|count|cube|layers|time|sugar|frames)-lab -->', block)
         if marker:
             yield (BOOK / f'figures/{marker[1]}-lab.html').read_text(encoding='utf-8')
         elif image:
@@ -128,7 +129,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if (html.count('<img ') != 5 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames')) or html.count('id="rulelab"') != 1
+    if (html.count('<img ') != 5 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames','count')) or html.count('id="rulelab"') != 1
             or html.count('id="paper"') != 1 or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

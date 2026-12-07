@@ -1,0 +1,64 @@
+<section id="count-lab" aria-label="관측소 사이의 신호와 통신선">
+<style>
+#count-lab{max-width:460px;margin:16px auto;background:#f4f8f7;padding:12px;border-radius:14px;color:#163d40;line-height:1.6;font-size:15px}
+#count-lab button{font:inherit;min-height:44px;border:1px solid #a9c9c4;border-radius:9px;color:#16564d;background:white;cursor:pointer;flex:1}
+#count-lab .bar{display:flex;gap:6px}
+#count-lab button[aria-pressed=true]{background:#175f58;color:white}
+#count-lab svg{display:block;width:100%;max-width:340px;margin:auto;touch-action:pan-y}
+#count-lab .node{cursor:pointer;outline-offset:1px}
+#count-lab output{display:block;padding:8px 0;min-height:3.8em}
+#count-lab .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#count-lab .pairs span{background:white;text-align:center;border-radius:7px;padding:4px;color:#155b52}
+#count-lab b{display:block;margin-bottom:6px}
+</style>
+<div class="bar"><button type="button">세 곳</button><button type="button">네 곳</button><button type="button">지우기</button></div>
+<svg viewBox="0 0 300 212" aria-label="첫 번째로 누른 곳에서 두 번째로 누른 곳으로 신호 보내기">
+<defs><marker id="count-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44813"/></marker></defs>
+<g class="lines"></g><g class="nodes"></g>
+</svg>
+<output aria-live="polite"></output>
+<b></b><div class="pairs"></div>
+<script>
+(()=>{
+ const root=document.getElementById('count-lab'),q=s=>root.querySelector(s);
+ const name='가나다라',buttons=root.querySelectorAll('button'),seen=new Set();
+ let n,from,last,coords;
+ function draw(note){
+   const wires=new Set([...seen].map(k=>k.split('').sort().join('')));
+   const path=(key,active)=>{
+     const [[x,y],[a,b]]=[...key].map(i=>coords[i]),d=Math.hypot(a-x,b-y),dx=30*(a-x)/d,dy=30*(b-y)/d;
+     return '<path d="M'+(x+dx)+' '+(y+dy)+'L'+(a-dx)+' '+(b-dy)+'" '+(active?'stroke="#b44813" stroke-width="4" marker-end="url(#count-tip)"':'stroke="#438780" stroke-width="3"')+'/>';
+   };
+   q('.lines').innerHTML=[...wires].map(k=>path(k,false)).join('')+(last?path(last,true):'');
+   [...q('.nodes').children].forEach((g,i)=>{
+     g.firstChild.setAttribute('fill',i===from?'#175f58':'white');
+     g.lastChild.setAttribute('fill',i===from?'white':'#175f58');
+     g.setAttribute('aria-pressed',String(i===from));
+   });
+   q('output').textContent=note;
+   const tally='신호 '+seen.size+'방향 · 통신선 '+wires.size+'개';
+   q('b').textContent=tally;
+   const pairs=[...wires].sort().map(([i,j])=>name[i]+(seen.has(i+j)?seen.has(j+i)?' ↔ ':' → ':' ← ')+name[j]);
+   q('.pairs').innerHTML=pairs.map(t=>'<span>'+t+'</span>').join('');
+   root.dataset.observation='관측소 '+n+'곳. '+tally+'. '+pairs.join(', ')+' '+note;
+ }
+ function choose(i){
+   if(from===null){from=i;last='';draw(name[i]+'에서 보낼 거야. 받을 곳을 눌러 봐.');return}
+   if(from===i){from=null;draw('선택을 풀었어. 보낼 곳을 다시 골라 봐.');return}
+   last=''+from+i;
+   const note=name[from]+' → '+name[i]+(seen.has(last)?' · 이미 찾은 방향이야.':seen.has(''+i+from)?' · 같은 선을 거꾸로 썼어.':' · 새 선을 하나 이었어.');
+   seen.add(last);from=null;
+   draw(note+(seen.size===n*(n-1)?' 모든 방향을 찾았어.':''));
+ }
+ function reset(size){
+   n=size;seen.clear();from=null;last='';
+   coords=n===3?[[150,33],[51,177],[249,177]]:[[51,33],[249,33],[51,177],[249,177]];
+   buttons[0].setAttribute('aria-pressed',String(n===3));buttons[1].setAttribute('aria-pressed',String(n===4));
+   q('.nodes').innerHTML=coords.map(([x,y],i)=>'<g class="node" role="button" tabindex="0" aria-label="관측소 '+name[i]+'" transform="translate('+x+' '+y+')"><circle r="28" stroke="#175f58" stroke-width="2"/><text text-anchor="middle" y="7" font-size="21">'+name[i]+'</text></g>').join('');
+   [...q('.nodes').children].forEach((g,i)=>{g.onclick=()=>choose(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}}});
+   draw('먼저 신호를 보낼 곳을 눌러 봐.');
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>reset(i===2?n:i+3));reset(3);
+})();
+</script>
+</section>

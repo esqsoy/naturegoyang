@@ -10,7 +10,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
   p.setDefaultTimeout(3500);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const l=s=>p.locator(s),click=s=>l(s).click(),scene=()=>l('[data-scene]').getAttribute('data-scene');
-  for(const key of ['length','units','cube','research','sugar','motion','time']){
+  for(const key of ['length','units','cube','research','sugar','count','motion','time']){
    await p.goto(base+'study.html#'+key);assert.equal(await scene(),key);
    assert.equal(await l('.shelf').count(),1);
    let id='#'+({length:'rulelab',research:'frames-lab'}[key]||key+'-lab');
@@ -31,6 +31,15 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    }
    if(key==='sugar'){
     await l(id+' button').nth(2).click();await click(id+' .check');assert.match(await l(id+' .result').innerText(),/온도/);
+   }
+   if(key==='count'){
+    const station=i=>l('#count-lab .node').nth(i).click();
+    for(const n of [3,4]){
+     await l('#count-lab button').nth(n-3).click();
+     for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){await station(i);await station(j)}
+     await station(0);await station(1);
+     assert.equal(await l('#count-lab b').innerText(),'신호 '+n*(n-1)+'방향 · 통신선 '+n*(n-1)/2+'개');
+    }
    }
    if(key==='motion'){
     await l(id+' button').nth(1).click();assert.match(await l(id).getAttribute('data-observation'),/현재 3/);
@@ -67,7 +76,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await click('.rd-next');
    }
    assert(await l('.rd-next').isDisabled());
-   assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time']);
+   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','motion','time']);
    console.log('pages',seen.length);
    await p.reload();assert(await l('.rd-next').isDisabled());
   }

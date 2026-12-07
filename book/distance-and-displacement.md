@@ -40,6 +40,6 @@
 
 [첫 모의 연구 · 사진 한 장이 더 생기면 무엇을 고쳐야 할까?](missing-frame.md)
 
-[앞 수업 · 각설탕](sugar.md) · [입문부 차례](README.md)
+[앞 수업 · 경우의 수](count.md) · [입문부 차례](README.md)
 
 개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. [Position, Displacement, and Distance Traveled](https://openstax.org/books/college-physics-2e/pages/2-1-displacement)

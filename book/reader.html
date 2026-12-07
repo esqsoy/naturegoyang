@@ -45,8 +45,9 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 <a href="#cube">03 블록</a>
 <a href="#research">04 사진</a>
 <a href="#sugar">05 각설탕</a>
-<a href="#motion">06 변위</a>
-<a href="#time">07 시간</a>
+<a href="#count">06 경우의 수</a>
+<a href="#motion">07 변위</a>
+<a href="#time">08 시간</a>
 </nav>
 <article id="length">
 <h1>눈금 0이 지워진 자로도 길이를 잴 수 있을까?</h1>
@@ -782,7 +783,88 @@ else initFrames();
 <p>조각 크기와 젓는 방법이 함께 달랐어. 두 컵을 같은 방법으로 저으며 다시 비교해 보자. 두 컵 모두 따뜻한 물이어서 온도를 바꿨을 때의 차이는 알 수 없어. 그걸 알아보려면 한쪽에 찬물을 쓰고, 두 컵의 조각 크기와 젓는 방법은 같게 맞춰야 해.</p>
 </details>
 <footer><a href="#sugar">맨 위로</a>
-<a href="#motion">06 변위 →</a></footer></article>
+<a href="#count">06 경우의 수 →</a></footer></article>
+<article id="count">
+<h1>두 곳을 잇는 선 하나로 신호는 몇 방향으로 갈까?</h1>
+<p>관측소 세 곳이 서로 신호를 주고받아. 가에서 나로 보낸 신호를 기록했어. 잠시 뒤 나에서 가로 답이 왔어. 기록은 두 줄인데, 지도에 그려야 할 선은 몇 개일까?</p>
+<p>먼저 가와 나를 차례로 누르고, 이번에는 나와 가를 차례로 눌러 봐. 화살표가 뒤집힐 때 아래의 통신선도 하나 더 생기는지 살펴봐.</p>
+<section id="count-lab" aria-label="관측소 사이의 신호와 통신선">
+<style>
+#count-lab{max-width:460px;margin:16px auto;background:#f4f8f7;padding:12px;border-radius:14px;color:#163d40;line-height:1.6;font-size:15px}
+#count-lab button{font:inherit;min-height:44px;border:1px solid #a9c9c4;border-radius:9px;color:#16564d;background:white;cursor:pointer;flex:1}
+#count-lab .bar{display:flex;gap:6px}
+#count-lab button[aria-pressed=true]{background:#175f58;color:white}
+#count-lab svg{display:block;width:100%;max-width:340px;margin:auto;touch-action:pan-y}
+#count-lab .node{cursor:pointer;outline-offset:1px}
+#count-lab output{display:block;padding:8px 0;min-height:3.8em}
+#count-lab .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#count-lab .pairs span{background:white;text-align:center;border-radius:7px;padding:4px;color:#155b52}
+#count-lab b{display:block;margin-bottom:6px}
+</style>
+<div class="bar"><button type="button">세 곳</button><button type="button">네 곳</button><button type="button">지우기</button></div>
+<svg viewBox="0 0 300 212" aria-label="첫 번째로 누른 곳에서 두 번째로 누른 곳으로 신호 보내기">
+<defs><marker id="count-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b44813"/></marker></defs>
+<g class="lines"></g><g class="nodes"></g>
+</svg>
+<output aria-live="polite"></output>
+<b></b><div class="pairs"></div>
+<script>
+(()=>{
+ const root=document.getElementById('count-lab'),q=s=>root.querySelector(s);
+ const name='가나다라',buttons=root.querySelectorAll('button'),seen=new Set();
+ let n,from,last,coords;
+ function draw(note){
+   const wires=new Set([...seen].map(k=>k.split('').sort().join('')));
+   const path=(key,active)=>{
+     const [[x,y],[a,b]]=[...key].map(i=>coords[i]),d=Math.hypot(a-x,b-y),dx=30*(a-x)/d,dy=30*(b-y)/d;
+     return '<path d="M'+(x+dx)+' '+(y+dy)+'L'+(a-dx)+' '+(b-dy)+'" '+(active?'stroke="#b44813" stroke-width="4" marker-end="url(#count-tip)"':'stroke="#438780" stroke-width="3"')+'/>';
+   };
+   q('.lines').innerHTML=[...wires].map(k=>path(k,false)).join('')+(last?path(last,true):'');
+   [...q('.nodes').children].forEach((g,i)=>{
+     g.firstChild.setAttribute('fill',i===from?'#175f58':'white');
+     g.lastChild.setAttribute('fill',i===from?'white':'#175f58');
+     g.setAttribute('aria-pressed',String(i===from));
+   });
+   q('output').textContent=note;
+   const tally='신호 '+seen.size+'방향 · 통신선 '+wires.size+'개';
+   q('b').textContent=tally;
+   const pairs=[...wires].sort().map(([i,j])=>name[i]+(seen.has(i+j)?seen.has(j+i)?' ↔ ':' → ':' ← ')+name[j]);
+   q('.pairs').innerHTML=pairs.map(t=>'<span>'+t+'</span>').join('');
+   root.dataset.observation='관측소 '+n+'곳. '+tally+'. '+pairs.join(', ')+' '+note;
+ }
+ function choose(i){
+   if(from===null){from=i;last='';draw(name[i]+'에서 보낼 거야. 받을 곳을 눌러 봐.');return}
+   if(from===i){from=null;draw('선택을 풀었어. 보낼 곳을 다시 골라 봐.');return}
+   last=''+from+i;
+   const note=name[from]+' → '+name[i]+(seen.has(last)?' · 이미 찾은 방향이야.':seen.has(''+i+from)?' · 같은 선을 거꾸로 썼어.':' · 새 선을 하나 이었어.');
+   seen.add(last);from=null;
+   draw(note+(seen.size===n*(n-1)?' 모든 방향을 찾았어.':''));
+ }
+ function reset(size){
+   n=size;seen.clear();from=null;last='';
+   coords=n===3?[[150,33],[51,177],[249,177]]:[[51,33],[249,33],[51,177],[249,177]];
+   buttons[0].setAttribute('aria-pressed',String(n===3));buttons[1].setAttribute('aria-pressed',String(n===4));
+   q('.nodes').innerHTML=coords.map(([x,y],i)=>'<g class="node" role="button" tabindex="0" aria-label="관측소 '+name[i]+'" transform="translate('+x+' '+y+')"><circle r="28" stroke="#175f58" stroke-width="2"/><text text-anchor="middle" y="7" font-size="21">'+name[i]+'</text></g>').join('');
+   [...q('.nodes').children].forEach((g,i)=>{g.onclick=()=>choose(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}}});
+   draw('먼저 신호를 보낼 곳을 눌러 봐.');
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>reset(i===2?n:i+3));reset(3);
+})();
+</script>
+</section>
+
+<p><strong>신호를 빠짐없이 찾아 봐.</strong> 보내는 곳을 하나 정하고 받을 수 있는 곳을 모두 짚어 본 뒤, 보내는 곳을 바꿔 봐. 같은 신호를 두 번 눌러도 기록은 한 줄만 남아.</p>
+<details><summary>찾은 신호를 통신선끼리 짝지어 보면?</summary>
+<p>가에서 두 방향, 나에서 두 방향, 다에서 두 방향으로 보낼 수 있어. 여섯 방향이지. 가와 나, 가와 다, 나와 다를 잇는 선이 각각 두 방향을 맡으니 선은 세 개면 돼.</p>
+<p>관측소를 네 곳으로 늘려 봐. 새로 온 라에서 기존 세 곳으로 가는 방향도 세 가지, 반대로 오는 방향도 세 가지야. 선은 세 개만 더 있으면 되지.</p>
+</details>
+<h2>혼자 확인하기</h2>
+<p>네 곳 중 한 곳에서만 신호를 보낼 수 없게 됐어. 받을 수는 있어. 이제도 방향의 수를 2로 나누면 필요한 통신선의 수가 될까?</p>
+<details><summary>방향이 하나만 남은 선 찾기</summary>
+<p>보낼 수 있는 세 곳에서 각각 세 방향으로 보내니까 아홉 방향이야. 고장 난 곳과 이어진 선 세 개는 한 방향으로만 써. 나머지 세 개는 두 방향으로 써. 필요한 선은 여전히 여섯 개야. 두 번씩 셌다고 확신할 수 있을 때만 2로 나눌 수 있어.</p>
+</details>
+<footer><a href="#count">맨 위로</a>
+<a href="#motion">07 변위 →</a></footer></article>
 <article id="motion">
 <h1>7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?</h1>
 <p>구슬 사진을 보면서 두 사진 사이에 어디까지 갔다 왔을지 상상했지. 이번에는 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심</strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’</p>
@@ -926,7 +1008,7 @@ else initFrames();
 </details>
 <p>개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. <a href="https://openstax.org/books/college-physics-2e/pages/2-1-displacement">Position, Displacement, and Distance Traveled</a></p>
 <footer><a href="#motion">맨 위로</a>
-<a href="#time">07 시간 →</a></footer></article>
+<a href="#time">08 시간 →</a></footer></article>
 <article id="time">
 <h1>사진에 시각까지 찍혔다면?</h1>
 <p>구슬의 중심이 눈금 2에서 출발해 6을 거쳐 4에 도착했어. 세 사진에는 각각 <strong>0초, 2초, 4초</strong>라고 적혀 있어. 자의 한 칸은 1 cm이고, 오른쪽이 양의 방향이야.</p>
