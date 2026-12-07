@@ -1,0 +1,44 @@
+[
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "x=\"487\" y=\"145\">cm</text>",
+    "x=\"487\" y=\"145\">mm</text>",
+    true,
+    "아래 자만 밀리미터로 표시하면 같은 막대가 위에서는 5 cm, 아래에서는 5 mm로 읽힌다."
+  ],
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "x=\"194\" y=\"99\" width=\"215\"",
+    "x=\"194.0\" y=\"99\" width=\"215.0\"",
+    false,
+    "아래 막대의 시작점과 길이에 소수점 이하 0을 붙여도 양 끝은 4와 9에 그대로 놓인다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "M99.0 64v7",
+    "M101.4 64v7",
+    true,
+    "2.5 cm의 중간 눈금이 반 칸 밀려 이웃 눈금과의 간격이 각각 7.2와 2.4가 된다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "M291.0 64v7",
+    "M291 71V64",
+    false,
+    "6.5 cm 눈금을 아래에서 위로 그려도 위치와 높이가 동일하다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M369 101H288",
+    "M288 101H369",
+    false,
+    "돌아오는 화살표 몸통의 양 끝을 맞바꾸어도 선분과 별도로 그린 왼쪽 화살촉은 그대로다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "<path d=\"M369 60l-12 -7v14z\"/>",
+    "<path d=\"M357 60L369 53 369 67Z\"/>",
+    true,
+    "첫 화살표의 끝에서 삼각형이 왼쪽을 향해 2에서 7로 가는 진행 방향과 반대가 된다."
+  ]
+]

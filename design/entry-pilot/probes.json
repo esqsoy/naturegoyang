@@ -1,0 +1,44 @@
+[
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "M280 116v12",
+    "M293 116v12",
+    true,
+    "아래 자의 6 cm 눈금만 오른쪽으로 13만큼 밀려 양옆 간격이 달라지고 숫자와 어긋난다."
+  ],
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "M280 116v12",
+    "M280 116V128",
+    false,
+    "아래 자의 눈금 끝을 같은 절대 좌표로 썼다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "y=\"119\">mm</text>",
+    "y=\"119\">cm</text>",
+    true,
+    "2 cm 아래의 20이 20 cm로 읽혀 10배 차이가 난다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "한 칸은 1 mm",
+    "한 칸의 길이는 1 mm",
+    false,
+    "확대 눈금 한 칸의 길이와 단위가 같다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M277 101l12 -7v14z",
+    "M289 101l-12 -7v14z",
+    true,
+    "7에서 5로 돌아오는 구간의 화살촉이 오른쪽을 향한다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M277 101l12 -7v14z",
+    "M277 101L289 94V108Z",
+    false,
+    "화살촉 세 꼭짓점과 왼쪽 방향을 그대로 유지했다."
+  ]
+]

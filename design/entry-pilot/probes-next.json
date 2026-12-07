@@ -1,0 +1,44 @@
+[
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "x=\"108\" y=\"22\" width=\"215\"",
+    "x=\"108\" y=\"22\" width=\"172\"",
+    true,
+    "첫 막대의 오른쪽 끝이 7 대신 6 눈금에 닿아 두 막대의 길이가 1 cm 달라진다."
+  ],
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "x=\"487\" y=\"68\">cm",
+    "x=\"485\" y=\"68\">cm",
+    false,
+    "단위 문자를 왼쪽으로 2만큼 옮겨도 숫자와 겹치지 않고 같은 자에 적용된다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "M242 183v26",
+    "M207 183v26",
+    true,
+    "확대한 자의 26 mm 눈금이 25 mm 눈금과 겹쳐 눈금선 하나가 사라진다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "2–3 cm 사이를 확대하면",
+    "20–30 mm 사이를 확대하면",
+    false,
+    "확대한 구간의 양 끝을 모두 밀리미터로 환산해 같은 범위를 표시했다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M277 238l-12 -7v14z",
+    "M265 238l12 -7v14z",
+    true,
+    "출발점 2에서 도착점 5로 가는 변위 화살표의 촉이 왼쪽을 가리킨다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M139 60H358",
+    "M139 60h219",
+    false,
+    "갈 때 화살표의 가로선을 같은 끝점에 이르는 상대 길이로 표시했다."
+  ]
+]

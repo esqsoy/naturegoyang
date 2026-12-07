@@ -1,0 +1,44 @@
+[
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "x=\"194\" y=\"145\" text-anchor=\"middle\">4",
+    "x=\"194\" y=\"145\" text-anchor=\"middle\">−4",
+    true,
+    "둘째 막대의 시작 눈금에 음수 부호가 붙어 이웃한 3과 5 사이의 값과 맞지 않는다."
+  ],
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "M409 108V120",
+    "M409 120V108",
+    false,
+    "화살촉이 없는 오른쪽 보조선의 시작과 끝만 맞바꿔 보이는 선분이 같다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    ">30 mm</text>",
+    ">30 μm</text>",
+    true,
+    "확대 구간 오른쪽의 길이 단위가 마이크로미터로 바뀌어 왼쪽 20 mm보다 작은 값이 된다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "M32 207h350",
+    "M382 207h-350",
+    false,
+    "확대 눈금의 수평 기준선을 반대로 그려도 두 끝과 전체 길이가 같다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M369 60l-12 -7v14z",
+    "M369 60l-12 -7v14z\" transform=\"rotate(180 363 60)",
+    true,
+    "첫 구간의 화살촉을 중심에서 반 바퀴 돌려 2에서 7로 가는 방향과 반대로 표시했다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M369 60l-12 -7v14z",
+    "M369 60l-12 7v-14z",
+    false,
+    "첫 구간 화살촉의 밑변을 반대 순서로 그려도 꼭짓점과 진행 방향은 같다."
+  ]
+]

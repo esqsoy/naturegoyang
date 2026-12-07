@@ -1,0 +1,44 @@
+[
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "M151 39v12",
+    "M164 39v12",
+    true,
+    "윗줄의 3 눈금이 오른쪽으로 밀려 2와 3의 간격은 56, 3과 4의 간격은 30이 되어 같은 1 cm를 나타내지 못한다."
+  ],
+  [
+    "design/entry-pilot/ruler-shift.svg",
+    "M151 39v12",
+    "M151 51v-12",
+    false,
+    "세로로 그리는 순서만 바뀌고 3 눈금의 위치와 길이는 같다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "x=\"267\" y=\"119\" text-anchor=\"middle\">60",
+    "x=\"267\" y=\"119\" text-anchor=\"middle\">06",
+    true,
+    "6 cm에 대응하는 수가 6 mm로 표시되어 50 mm와 70 mm 사이에 올 수 없다."
+  ],
+  [
+    "design/entry-pilot/centimetre-detail.svg",
+    "x=\"267\" y=\"119\" text-anchor=\"middle\">60",
+    "x=\"267\" y=\"119\" text-anchor=\"middle\">6&#48;",
+    false,
+    "XML의 숫자 문자 참조가 0으로 표시되므로 6 cm와 60 mm가 일치한다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M277 238l-12 -7v14z",
+    "M265 231v14l12 -7z",
+    false,
+    "밑변 위쪽부터 아래쪽을 거쳐 5 눈금에 해당하는 오른쪽 끝을 이은 같은 삼각형이다."
+  ],
+  [
+    "book/figures/distance-and-displacement.svg",
+    "M277 238l-12 -7v14z",
+    "M277 231v14l-12 -7z",
+    true,
+    "변위 화살촉의 세로 밑변이 오른쪽에 있고 꼭짓점이 왼쪽에 있어 2에서 5로 향하는 변위와 반대이다."
+  ]
+]

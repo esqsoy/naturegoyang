@@ -25,6 +25,8 @@ AGENTS.md → [PRINCIPLES](PRINCIPLES.md)(결정과 그 이유) → [HANDOFF](HA
 
 ## 일하는 법
 
+- **한 작업을 마칠 때마다 [재귀적 개선](PRINCIPLES.md)을 적용한다.** 판 고정 → 기존 방식으로 검수 → 검수법 수정 → 같은 판 재검수와 차이 판정 → 수정본과 연결 자료 재확인. 각 단원 check.md 또는 [시범 기록](design/entry-pilot/review-notes.md)에 채택·보류 이유와 다음 시험을 남긴다. 입문 도판은 저장소에서 `python3 -I tools/entry-review.py --compare design/entry-pilot/probes*.json`으로 재현한다.
+
 - **시작할 때 `git pull`.** 맥미니와 Windows PC 두 곳에서 일한다. 받지 않고 작업하면 다른 쪽 결정과 어긋난다(26.11.13).
 - **설명·카드는 미리 만들어 검수한다(PRINCIPLES 5, 26.11.09).** 원본은 `content/<단원 id>/`(lesson.md, cards.json, check.md, 확인 문제 은행 quiz.json), 형식은 [content/README](content/README.md). 순서: 초안 → 교과서 대조(`tools/unit-sources.py <id> --text`) → `python3 -I tools/content-check.py <id>` 오류 0 → `--upload <id> --out <폴더>`로 만든 JSON을 ArtifactData `batch`로 `lessons/<id>--v3`, `cards/<id>`, `quiz/<id>`에 올림(덮어쓸 때는 받은 판을 `if_version`으로) → 검수 페이지 다시 올림(`tools/review-page.py`) → DEPLOYMENT에 판 번호.
   - 영신이 그 단원에 닿기 전에 올린다. 앱은 저장소에 설명·카드가 없을 때만 그 자리에서 만든다.
