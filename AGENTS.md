@@ -25,6 +25,8 @@ AGENTS.md → [PRINCIPLES](PRINCIPLES.md)(결정과 그 이유) → [HANDOFF](HA
 
 ## 일하는 법
 
+- **디지털 학습을 기준으로 설계한다.** [12월 8일 결정](PRINCIPLES.md)을 읽는다. 그림과 조작이 설명의 핵심을 맡을 수 있다. 소장 교재를 스스로 읽도록 돕고 과학고양 인쇄본 제작은 현재 고려하지 않는다.
+
 - **한 작업을 마칠 때마다 [재귀적 개선](PRINCIPLES.md)을 적용한다.** 판 고정 → 기존 방식으로 검수 → 검수법 수정 → 같은 판 재검수와 차이 판정 → 수정본과 연결 자료 재확인. 각 단원 check.md 또는 [시범 기록](design/entry-pilot/review-notes.md)에 채택·보류 이유와 다음 시험을 남긴다. 입문 도판은 저장소에서 `python3 -I tools/entry-review.py --compare design/entry-pilot/probes*.json`으로 재현한다.
 
 - **시작할 때 `git pull`.** 맥미니와 Windows PC 두 곳에서 일한다. 받지 않고 작업하면 다른 쪽 결정과 어긋난다(26.11.13).
