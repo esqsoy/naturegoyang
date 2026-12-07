@@ -20,6 +20,8 @@ STYLE = """
 body{margin:0;background:#f7f8f4;color:#1c3032;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{width:min(100% - 36px,660px);margin:auto;padding:24px 0 64px}
 header{font-weight:700;letter-spacing:.04em}
+header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
+header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
 nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
@@ -78,6 +80,8 @@ def lesson(path):
         elif image:
             data = b64encode((path.parent / image[2]).read_bytes()).decode()
             yield f'<figure><img alt="{escape(image[1])}" src="data:image/svg+xml;base64,{data}"></figure>'
+            if image[2] == 'ruler-shift.svg':
+                yield (BOOK / 'figures/ruler-lab.html').read_text(encoding='utf-8')
         elif block.startswith(('[앞 수업 ·', '[첫 모의 연구 ·')):
             continue
         elif block.startswith('[앞 수업]'):
@@ -100,7 +104,7 @@ def build():
     yield '<!doctype html><html lang="ko"><meta charset="utf-8">'
     yield '<meta name="viewport" content="width=device-width, initial-scale=1">'
     yield '<title>과학고양 · 입문부</title><style>' + STYLE + '</style>'
-    yield '<main id="top"><header>과학고양<span>입문부　/　자와 구슬, 블록</span></header><nav>'
+    yield '<main id="top"><header>과학고양<span>입문부</span><a href="https://claude.ai/artifact/F41365G2ctAVkpdP9qnscp" target="_blank" rel="noopener noreferrer">기존 앱 · 질문과 메모 ↗</a></header><nav>'
     for _, key, name in LESSONS:
         yield f'<a href="#{key}">{name}</a>'
     yield '</nav>'
@@ -115,7 +119,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if (html.count('<img ') != 5 or html.count('id="cube-lab"') != 1
+    if (html.count('<img ') != 5 or html.count('id="cube-lab"') != 1 or html.count('id="rulelab"') != 1
             or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

@@ -1,0 +1,108 @@
+<section id="rulelab" aria-label="막대와 자를 움직여 길이 재기" hidden>
+<style>
+#rulelab{margin:18px 0;background:#fff;border:1px solid #d3dfda;border-radius:16px;overflow:hidden;color:#173e40;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+#rulelab .hint{margin:0;padding:13px 14px 0}
+#rulelab svg{display:block;width:100%;max-width:510px;margin:auto;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+#rulelab [data-grab]{cursor:grab;touch-action:pan-y pinch-zoom}
+#rulelab [data-grab]:active{cursor:grabbing}
+#rulelab .buttons{display:flex;align-items:center;gap:6px;padding:8px 10px 11px}
+#rulelab button{min-height:44px;min-width:44px;background:#edf4f0;color:#13594e;border:none;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;padding:5px 9px}
+#rulelab button:disabled{opacity:.38;cursor:default}
+#rulelab .check{flex:1;background:#145d55;color:white}
+#rulelab .reset{background:transparent;font-size:14px;padding:4px}
+#rulelab .arrow{font-size:20px}
+#rulelab output{display:block;text-align:center;background:#f0f6f3;border-top:1px solid #deebe5;padding:10px;font-size:16px}
+#rulelab output b{color:#12544f;font-size:19px}
+#rulelab .grabbed{filter:brightness(1.08)}
+#rulelab .edge{fill:#16594f;font-size:17px;font-weight:700}
+#rulelab .mark{fill:#574732;font-size:15px}
+#rulelab .hot{fill:#fff;font-weight:bold}
+</style>
+<p class="hint">막대나 자를 좌우로 끌어 봐.<br><span>왼쪽 끝이 4에 오면 오른쪽 끝은?</span></p>
+<svg viewBox="0 0 360 177" role="img" aria-label="위에는 초록색 막대, 아래에는 한 칸이 1 cm인 자가 있어.">
+<g data-grab="scale">
+<rect width="360" y="89" height="83" fill="transparent"/>
+<g class="scale">
+<rect x="-12" y="94" width="424" height="65" rx="6" fill="#f6e4bf" stroke="#d7b981"/>
+<path d="M-5 101l10 6m-9 0 8 5" stroke="#e5c998" stroke-width="3" stroke-linecap="round"/>
+<g class="ticks"></g>
+</g>
+</g>
+<g class="stick" data-grab="bar">
+<rect x="-10" width="170" height="89" fill="transparent"/>
+<path d="M0 65V98M150 65V98" stroke="#17665c" stroke-width="1.7" stroke-dasharray="3 3"/>
+<rect x="0" y="31" width="150" height="43" rx="5" fill="#15685d"/>
+<path d="M30 32v41M60 32v41M90 32v41M120 32v41" stroke="#9ccfc2" stroke-width="1.4"/>
+<g class="count" fill="white" font-size="16" text-anchor="middle"></g>
+<text class="edge" x="0" y="23" text-anchor="middle"></text><text class="edge" x="150" y="23" text-anchor="middle"></text>
+</g>
+<text x="180" y="173" text-anchor="middle" fill="#6a614d" font-size="12">한 칸은 1 cm</text>
+</svg>
+<div class="buttons">
+<button class="arrow" aria-label="막대를 왼쪽으로 한 칸">←</button>
+<button class="arrow" aria-label="막대를 오른쪽으로 한 칸">→</button>
+<button class="check" aria-expanded="false" aria-controls="rule-result">길이 확인</button>
+<button class="reset">처음으로</button>
+</div>
+<output id="rule-result" aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+const lab=document.getElementById('rulelab'),q=s=>lab.querySelector(s),svg=q('svg');
+const [left,right,check,reset]=lab.querySelectorAll('button');
+const ends=lab.querySelectorAll('.edge'),stick=q('.stick'),scale=q('.scale');
+const marks=Array.from({length:13},(_,i)=>i+1);
+q('.ticks').innerHTML=marks.map(n=>'<g transform="translate('+30*n+' 94)"><path d="M0 0v16" stroke="#765f3c" stroke-width="1.5"/><circle cy="39" r="13" fill="#16594f"/><text y="44" text-anchor="middle" class="mark">'+n+'</text></g>').join('');
+const ticks=[...q('.ticks').children];
+q('.count').innerHTML=[1,2,3,4,5].map(i=>'<text x="'+(30*i-15)+'" y="58">'+i+'</text>').join('');
+let start=2,x=90,shown=false,drag=null;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function draw(){
+  const end=start+5;
+  stick.setAttribute('transform','translate('+x+' 0)');
+  scale.setAttribute('transform','translate('+(x-30*start)+' 0)');
+  ends[0].textContent=start;ends[1].textContent=end;
+  ticks.forEach((t,i)=>{
+    const hit=i+1===start||i+1===end;
+    const center=x+30*(i+1-start);
+    t.children[2].setAttribute('visibility',center<12||center>348?'hidden':'visible');
+    t.children[1].setAttribute('visibility',hit?'visible':'hidden');
+    t.children[2].classList.toggle('hot',hit);
+  });
+  left.disabled=start===1;right.disabled=start===8;
+  q('.hint span').textContent=shown?'다시 움직여도 다섯 칸일까?':start===2?'왼쪽 끝이 4에 오면 오른쪽 끝은?':start===4?'4에서 9까지 몇 칸일까?':'처음과 비교해 봐. 길이도 달라졌을까?';
+  q('.count').setAttribute('visibility',shown?'visible':'hidden');
+  check.textContent=shown?'길이 가리기':'길이 확인';
+  check.setAttribute('aria-expanded',String(shown));
+  q('output').innerHTML=shown?'<b>'+end+' − '+start+' = 5</b> &nbsp;·&nbsp; 길이 <b>5 cm</b>':'왼쪽 끝 <b>'+start+'</b>　오른쪽 끝 <b>'+end+'</b>';
+}
+function move(base,pos,delta,bar){
+  const next=clamp(base+delta,1,8);
+  const newX=bar?clamp(pos+(next-base)*30,30,180):pos;
+  if(start===next&&x===newX)return;
+  start=next;x=newX;draw();
+}
+svg.addEventListener('pointerdown',e=>{
+  const target=e.target.closest('[data-grab]');
+  if(!target||drag||e.button!==0)return;
+  svg.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,base:start,pos:x,px:e.clientX,step:svg.getBoundingClientRect().width/12,bar:target===stick,target};
+  target.classList.add('grabbed');
+});
+svg.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const d=(e.clientX-drag.px)/drag.step;
+  move(drag.base,drag.pos,Math.round(drag.bar?d:-d),drag.bar);
+});
+function release(e){
+  if(drag?.id!==e.pointerId)return;
+  drag.target.classList.remove('grabbed');drag=null;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,release);
+left.onclick=()=>move(start,x,-1,true);
+right.onclick=()=>move(start,x,1,true);
+check.onclick=()=>{shown=!shown;draw()};
+reset.onclick=()=>{start=2;x=90;shown=false;draw()};
+draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
+})();
+</script>

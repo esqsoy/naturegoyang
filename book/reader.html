@@ -5,6 +5,8 @@
 body{margin:0;background:#f7f8f4;color:#1c3032;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{width:min(100% - 36px,660px);margin:auto;padding:24px 0 64px}
 header{font-weight:700;letter-spacing:.04em}
+header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
+header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
 nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
@@ -35,7 +37,7 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 .term{white-space:nowrap}
 @media(max-width:480px){nav a{font-size:13px}details{padding:0 12px}body{font-size:16px}nav{gap:0}}
 </style>
-<main id="top"><header>과학고양<span>입문부　/　자와 구슬, 블록</span></header><nav>
+<main id="top"><header>과학고양<span>입문부</span><a href="https://claude.ai/artifact/F41365G2ctAVkpdP9qnscp" target="_blank" rel="noopener noreferrer">기존 앱 · 질문과 메모 ↗</a></header><nav>
 <a href="#length">01 길이</a>
 <a href="#units">02 단위</a>
 <a href="#motion">03 변위</a>
@@ -44,14 +46,123 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 </nav>
 <article id="length">
 <h1>눈금 0이 지워진 자로도 길이를 잴 수 있을까?</h1>
-<p>오래 쓰던 자를 꺼냈더니 눈금 0이 지워져 있어. 막대의 왼쪽 끝을 눈금 2에 맞춰 봤어. 오른쪽 끝은 눈금 7에 딱 맞네. 막대의 길이는 얼마일까?</p>
+<p>오래 쓰던 자를 꺼냈더니 눈금 0이 지워졌어. 막대의 왼쪽 끝을 눈금 2에 맞추니 오른쪽 끝이 눈금 7에 와. 막대의 길이는 얼마일까?</p>
 <figure><img alt="같은 막대를 자와 나란히 놓았다. 위 그림에서 막대는 눈금 2부터 7까지, 아래 그림에서는 눈금 4부터 9까지 걸쳐 있다. 한 칸은 1 cm다." src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMTY2IiB2aWV3Qm94PSIwIDAgNTIwIDE2NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPjx0aXRsZSBpZD0idGl0bGUiPuqwmeydgCDrp4nrjIDsnZgg65GQIOuBneqzvCDsnpDsnZgg64iI6riIPC90aXRsZT48ZGVzYyBpZD0iZGVzYyI+MSBjbSDqsITqsqnsnZgg7J6QLiDqsJnsnYAg6ri47J207J2YIOunieuMgOqwgCDssqsg7J6l66m07J2AIDLsl5DshJwgN+q5jOyngCwg65GY7Ke464qUIDTsl5DshJwgOeq5jOyngCDqsbjss5Ag7J6I64ukLjwvZGVzYz48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE2NiIgZmlsbD0id2hpdGUiLz48ZyBmaWxsPSIjMjAyNzJhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNNTUgNDNINDY0Ii8+PHJlY3QgeD0iMTA4IiB5PSIyMiIgd2lkdGg9IjIxNSIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iIzM1NWY3NCIvPjxwYXRoIHN0cm9rZT0iIzM1NWY3NCIgZD0iTTEwOCAzMVY0MyIvPjxwYXRoIHN0cm9rZT0iIzM1NWY3NCIgZD0iTTMyMyAzMVY0MyIvPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTY1IDM5djEyIi8+PHRleHQgeD0iNjUiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTEwOCAzOXYxMiIvPjx0ZXh0IHg9IjEwOCIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMTUxIDM5djEyIi8+PHRleHQgeD0iMTUxIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0xOTQgMzl2MTIiLz48dGV4dCB4PSIxOTQiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTIzNyAzOXYxMiIvPjx0ZXh0IHg9IjIzNyIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjU8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMjgwIDM5djEyIi8+PHRleHQgeD0iMjgwIiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0zMjMgMzl2MTIiLz48dGV4dCB4PSIzMjMiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj43PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTM2NiAzOXYxMiIvPjx0ZXh0IHg9IjM2NiIgeT0iNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNNDA5IDM5djEyIi8+PHRleHQgeD0iNDA5IiB5PSI2OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik00NTIgMzl2MTIiLz48dGV4dCB4PSI0NTIiIHk9IjY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD48dGV4dCB4PSI0ODciIHk9IjY4Ij5jbTwvdGV4dD48L2c+PGcgZmlsbD0iIzIwMjcyYSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTU1IDEyMEg0NjQiLz48cmVjdCB4PSIxOTQiIHk9Ijk5IiB3aWR0aD0iMjE1IiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjMzU1Zjc0Ii8+PHBhdGggc3Ryb2tlPSIjMzU1Zjc0IiBkPSJNMTk0IDEwOFYxMjAiLz48cGF0aCBzdHJva2U9IiMzNTVmNzQiIGQ9Ik00MDkgMTA4VjEyMCIvPjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTY1IDExNnYxMiIvPjx0ZXh0IHg9IjY1IiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMTA4IDExNnYxMiIvPjx0ZXh0IHg9IjEwOCIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTE1MSAxMTZ2MTIiLz48dGV4dCB4PSIxNTEiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0xOTQgMTE2djEyIi8+PHRleHQgeD0iMTk0IiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMjM3IDExNnYxMiIvPjx0ZXh0IHg9IjIzNyIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTI4MCAxMTZ2MTIiLz48dGV4dCB4PSIyODAiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik0zMjMgMTE2djEyIi8+PHRleHQgeD0iMzIzIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjc8L3RleHQ+PHBhdGggc3Ryb2tlPSIjMjAyNzJhIiBkPSJNMzY2IDExNnYxMiIvPjx0ZXh0IHg9IjM2NiIgeT0iMTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIHN0cm9rZT0iIzIwMjcyYSIgZD0iTTQwOSAxMTZ2MTIiLz48dGV4dCB4PSI0MDkiIHk9IjE0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48cGF0aCBzdHJva2U9IiMyMDI3MmEiIGQ9Ik00NTIgMTE2djEyIi8+PHRleHQgeD0iNDUyIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0Pjx0ZXh0IHg9IjQ4NyIgeT0iMTQ1Ij5jbTwvdGV4dD48L2c+PC9zdmc+Cg=="></figure>
-<p>위 그림에서 눈금 2에 손가락을 대 봐. 이제 눈금 3까지 옮겨 봐. 여기까지가 한 칸이야. 눈금 7까지 가려면 몇 칸을 더 가야 할까?</p>
+<section id="rulelab" aria-label="막대와 자를 움직여 길이 재기" hidden>
+<style>
+#rulelab{margin:18px 0;background:#fff;border:1px solid #d3dfda;border-radius:16px;overflow:hidden;color:#173e40;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+#rulelab .hint{margin:0;padding:13px 14px 0}
+#rulelab svg{display:block;width:100%;max-width:510px;margin:auto;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+#rulelab [data-grab]{cursor:grab;touch-action:pan-y pinch-zoom}
+#rulelab [data-grab]:active{cursor:grabbing}
+#rulelab .buttons{display:flex;align-items:center;gap:6px;padding:8px 10px 11px}
+#rulelab button{min-height:44px;min-width:44px;background:#edf4f0;color:#13594e;border:none;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;padding:5px 9px}
+#rulelab button:disabled{opacity:.38;cursor:default}
+#rulelab .check{flex:1;background:#145d55;color:white}
+#rulelab .reset{background:transparent;font-size:14px;padding:4px}
+#rulelab .arrow{font-size:20px}
+#rulelab output{display:block;text-align:center;background:#f0f6f3;border-top:1px solid #deebe5;padding:10px;font-size:16px}
+#rulelab output b{color:#12544f;font-size:19px}
+#rulelab .grabbed{filter:brightness(1.08)}
+#rulelab .edge{fill:#16594f;font-size:17px;font-weight:700}
+#rulelab .mark{fill:#574732;font-size:15px}
+#rulelab .hot{fill:#fff;font-weight:bold}
+</style>
+<p class="hint">막대나 자를 좌우로 끌어 봐.<br><span>왼쪽 끝이 4에 오면 오른쪽 끝은?</span></p>
+<svg viewBox="0 0 360 177" role="img" aria-label="위에는 초록색 막대, 아래에는 한 칸이 1 cm인 자가 있어.">
+<g data-grab="scale">
+<rect width="360" y="89" height="83" fill="transparent"/>
+<g class="scale">
+<rect x="-12" y="94" width="424" height="65" rx="6" fill="#f6e4bf" stroke="#d7b981"/>
+<path d="M-5 101l10 6m-9 0 8 5" stroke="#e5c998" stroke-width="3" stroke-linecap="round"/>
+<g class="ticks"></g>
+</g>
+</g>
+<g class="stick" data-grab="bar">
+<rect x="-10" width="170" height="89" fill="transparent"/>
+<path d="M0 65V98M150 65V98" stroke="#17665c" stroke-width="1.7" stroke-dasharray="3 3"/>
+<rect x="0" y="31" width="150" height="43" rx="5" fill="#15685d"/>
+<path d="M30 32v41M60 32v41M90 32v41M120 32v41" stroke="#9ccfc2" stroke-width="1.4"/>
+<g class="count" fill="white" font-size="16" text-anchor="middle"></g>
+<text class="edge" x="0" y="23" text-anchor="middle"></text><text class="edge" x="150" y="23" text-anchor="middle"></text>
+</g>
+<text x="180" y="173" text-anchor="middle" fill="#6a614d" font-size="12">한 칸은 1 cm</text>
+</svg>
+<div class="buttons">
+<button class="arrow" aria-label="막대를 왼쪽으로 한 칸">←</button>
+<button class="arrow" aria-label="막대를 오른쪽으로 한 칸">→</button>
+<button class="check" aria-expanded="false" aria-controls="rule-result">길이 확인</button>
+<button class="reset">처음으로</button>
+</div>
+<output id="rule-result" aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+const lab=document.getElementById('rulelab'),q=s=>lab.querySelector(s),svg=q('svg');
+const [left,right,check,reset]=lab.querySelectorAll('button');
+const ends=lab.querySelectorAll('.edge'),stick=q('.stick'),scale=q('.scale');
+const marks=Array.from({length:13},(_,i)=>i+1);
+q('.ticks').innerHTML=marks.map(n=>'<g transform="translate('+30*n+' 94)"><path d="M0 0v16" stroke="#765f3c" stroke-width="1.5"/><circle cy="39" r="13" fill="#16594f"/><text y="44" text-anchor="middle" class="mark">'+n+'</text></g>').join('');
+const ticks=[...q('.ticks').children];
+q('.count').innerHTML=[1,2,3,4,5].map(i=>'<text x="'+(30*i-15)+'" y="58">'+i+'</text>').join('');
+let start=2,x=90,shown=false,drag=null;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function draw(){
+  const end=start+5;
+  stick.setAttribute('transform','translate('+x+' 0)');
+  scale.setAttribute('transform','translate('+(x-30*start)+' 0)');
+  ends[0].textContent=start;ends[1].textContent=end;
+  ticks.forEach((t,i)=>{
+    const hit=i+1===start||i+1===end;
+    const center=x+30*(i+1-start);
+    t.children[2].setAttribute('visibility',center<12||center>348?'hidden':'visible');
+    t.children[1].setAttribute('visibility',hit?'visible':'hidden');
+    t.children[2].classList.toggle('hot',hit);
+  });
+  left.disabled=start===1;right.disabled=start===8;
+  q('.hint span').textContent=shown?'다시 움직여도 다섯 칸일까?':start===2?'왼쪽 끝이 4에 오면 오른쪽 끝은?':start===4?'4에서 9까지 몇 칸일까?':'처음과 비교해 봐. 길이도 달라졌을까?';
+  q('.count').setAttribute('visibility',shown?'visible':'hidden');
+  check.textContent=shown?'길이 가리기':'길이 확인';
+  check.setAttribute('aria-expanded',String(shown));
+  q('output').innerHTML=shown?'<b>'+end+' − '+start+' = 5</b> &nbsp;·&nbsp; 길이 <b>5 cm</b>':'왼쪽 끝 <b>'+start+'</b>　오른쪽 끝 <b>'+end+'</b>';
+}
+function move(base,pos,delta,bar){
+  const next=clamp(base+delta,1,8);
+  const newX=bar?clamp(pos+(next-base)*30,30,180):pos;
+  if(start===next&&x===newX)return;
+  start=next;x=newX;draw();
+}
+svg.addEventListener('pointerdown',e=>{
+  const target=e.target.closest('[data-grab]');
+  if(!target||drag||e.button!==0)return;
+  svg.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,base:start,pos:x,px:e.clientX,step:svg.getBoundingClientRect().width/12,bar:target===stick,target};
+  target.classList.add('grabbed');
+});
+svg.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const d=(e.clientX-drag.px)/drag.step;
+  move(drag.base,drag.pos,Math.round(drag.bar?d:-d),drag.bar);
+});
+function release(e){
+  if(drag?.id!==e.pointerId)return;
+  drag.target.classList.remove('grabbed');drag=null;
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,release);
+left.onclick=()=>move(start,x,-1,true);
+right.onclick=()=>move(start,x,1,true);
+check.onclick=()=>{shown=!shown;draw()};
+reset.onclick=()=>{start=2;x=90;shown=false;draw()};
+draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
+})();
+</script>
+
+<p>처음에는 눈금 2에서 7까지였지. 2에서 3까지가 한 칸이야. 거기서 7까지 가려면 몇 칸을 더 가야 할까?</p>
 <p>네 칸을 더 가면 돼. 처음 한 칸까지 합치면 다섯 칸이야. 양 끝을 포함해 눈금선은 여섯 개지만 그 사이는 다섯 칸이지.</p>
 <p>그림을 보지 못한 친구에게 전화로 이 막대만큼 긴 선을 그려 달라고 해 보자. “다섯 칸만큼 그으면 돼.” 친구는 모눈종이에 다섯 칸짜리 선을 그었어. 그 선은 막대와 길이가 같을까?</p>
 <p>모눈종이 한 칸이 자의 한 칸보다 작으면 선도 더 짧겠지. 친구에게는 <strong>한 칸이 얼마나 긴지</strong>도 알려 줘야 해.</p>
 <p>이 자의 한 칸은 1센티미터야. 센티미터는 줄여서 cm라고 써. 그러니까 이번에는 이렇게 말해 보자. “자로 <strong>5 cm</strong> 길이의 선을 그어 줘.”</p>
-<p>아래 그림에서는 같은 막대를 오른쪽으로 두 칸 옮겼어. 이번엔 왼쪽 끝이 눈금 4에, 오른쪽 끝이 눈금 9에 있어. 한 칸씩 세지 않고도 몇 칸인지 알 수 있을까?</p>
+<p>이번엔 막대를 가만히 두고 자를 왼쪽으로 밀어 봐. 막대 왼쪽 끝에 눈금 4가 오면 오른쪽 끝에는 눈금 9가 와. 자만 움직였는데 막대가 길어졌을 리는 없겠지?</p>
 <p>오른쪽으로 한 칸 갈 때마다 눈금에 적힌 수가 1씩 커져. 그러니 4에서 9까지 몇 칸을 갔는지 알려면 9에서 4를 빼면 돼. 위 그림에서도 마찬가지야. 7에서 2를 빼면 똑같이 5가 나와.</p>
 <p><strong>혼자 확인하기.</strong> 이번엔 같은 막대의 왼쪽 끝을 눈금 3에 맞췄어. 오른쪽 끝은 어느 눈금에 맞을까? 친구가 “오른쪽 끝에 적힌 숫자만 보면 길이를 알 수 있잖아”라고 해. 이 막대를 예로 들어 친구에게 설명해 봐.</p>
 <details><summary>푼 뒤 확인</summary>
