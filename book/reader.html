@@ -160,7 +160,82 @@ draw();lab.hidden=false;lab.previousElementSibling.hidden=true;
 <p>처음에는 눈금 2에서 7까지였지. 2에서 3까지가 한 칸이야. 거기서 7까지 가려면 몇 칸을 더 가야 할까?</p>
 <p>네 칸을 더 가면 돼. 처음 한 칸까지 합치면 다섯 칸이야. 양 끝을 포함해 눈금선은 여섯 개지만 그 사이는 다섯 칸이지.</p>
 <p>그림을 보지 못한 친구에게 전화로 이 막대만큼 긴 선을 그려 달라고 해 보자. “다섯 칸만큼 그으면 돼.” 친구는 모눈종이에 다섯 칸짜리 선을 그었어. 그 선은 막대와 길이가 같을까?</p>
-<p>모눈종이 한 칸이 자의 한 칸보다 작으면 선도 더 짧겠지. 친구에게는 <strong>한 칸이 얼마나 긴지</strong>도 알려 줘야 해.</p>
+<p>막대를 처음처럼 눈금 2에 맞춰 놓고, 그 아래에 친구가 그은 선을 나란히 놓았어. 왼쪽 끝은 맞췄는데 오른쪽 끝은 어때? 모눈을 어떻게 바꾸면 양쪽 끝이 모두 맞을까?</p>
+<section id="paper" aria-label="자의 다섯 칸과 모눈종이의 다섯 칸 비교">
+<style>
+#paper{scroll-margin-top:88px;margin:20px auto;border:1px solid #d4e0db;border-radius:15px;background:#fff;color:#193e40;overflow:hidden;line-height:1.5}
+#paper svg{display:block;width:100%;max-width:490px;margin:auto;font-family:inherit}
+#paper .options{display:flex;gap:6px;padding:8px 12px 12px}
+#paper button{flex:1;min-height:44px;border:1px solid #c7d9de;color:#284d60;background:#f6fafb;font-family:inherit;font-size:15px;font-weight:600;border-radius:9px;cursor:pointer;padding:5px 2px}
+#paper button[aria-pressed=true]{background:#235b80;color:#fff;border-color:#235b80}
+#paper output{display:block;padding:12px;text-align:center;font-size:15px;background:#eff5f8;color:#214965;word-break:keep-all}
+#paper .ask{font-size:15px;text-align:center;margin:8px 4px 0;font-weight:600}
+#paper [hidden]{display:none}
+@media(max-width:390px){.ex-content #paper{margin-inline:-9px}#paper .options{padding-inline:8px}#paper button{font-size:14px}}
+</style>
+<svg viewBox="0 0 360 240" role="img" aria-labelledby="paper-desc">
+<title id="paper-desc">자의 눈금 2부터 7까지와 모눈종이 다섯 칸을 같은 자리에서 시작했어. 모눈 한 칸의 너비가 자 한 칸의 절반이라서 선도 절반 길이야.</title>
+<defs>
+<pattern id="paper-grid" patternUnits="userSpaceOnUse" x="28" y="180" width="20" height="20">
+<path d="M20 0H0V20" fill="none" stroke="#8bb6cf" stroke-width="1.5"/>
+</pattern>
+</defs>
+<text x="16" y="25" fill="#12594f" font-size="16" font-weight="700">내 막대</text>
+<text x="344" y="25" text-anchor="end" fill="#45655e" font-size="14">자에서 다섯 칸</text>
+<rect x="9" y="53" width="342" height="46" rx="5" fill="#f7e5c3" stroke="#dec69c"/>
+<path d="M28 53v15m40 -15v15m40 -15v15m40 -15v15m40 -15v15m40 -15v15m40 -15v15m40 -15v15" stroke="#735631" stroke-width="1.5"/>
+<g fill="#604a2c" font-size="15" text-anchor="middle">
+<text x="28" y="88">2</text><text x="68" y="88">3</text><text x="108" y="88">4</text><text x="148" y="88">5</text><text x="188" y="88">6</text><text x="228" y="88">7</text><text x="268" y="88">8</text><text x="308" y="88">9</text>
+</g>
+<rect x="28" y="36" width="200" height="17" rx="3" fill="#15685d"/>
+<path d="M68 36V53M108 36V53M148 36V53M188 36V53" stroke="#bde6d9" stroke-width="1.5"/>
+<text x="40" y="124" font-size="16" font-weight="700" fill="#22587e">친구가 그은 선</text>
+<rect x="9" y="135" width="342" height="99" fill="#f4f9fc"/>
+<rect x="9" y="135" width="342" height="99" fill="url(#paper-grid)" stroke="#b5cfde"/>
+<path d="M28 99V180M228 99V230" stroke="#17675b" stroke-dasharray="4 4" stroke-width="1.5"/>
+<g class="paper-marks" text-anchor="middle" font-size="14" font-weight="600" fill="#194967">
+<text x="38" y="170">1</text><text x="58" y="170">2</text><text x="78" y="170">3</text><text x="98" y="170">4</text><text x="118" y="170">5</text>
+</g>
+<line class="paper-line" x1="28" x2="128" y1="180" y2="180" stroke="#225b87" stroke-width="4"/>
+<g fill="#225b87"><circle cx="28" cy="180" r="4"/><circle class="paper-end" cx="128" cy="180" r="4"/></g>
+</svg>
+<div class="paper-controls" hidden>
+<p class="ask">모눈 한 칸의 너비를 바꿔 봐.</p>
+<div class="options" role="group" aria-label="자 한 칸과 비교한 모눈의 너비">
+<button type="button" aria-pressed="true">더 좁게</button>
+<button type="button" aria-pressed="false">똑같게</button>
+<button type="button" aria-pressed="false">더 넓게</button>
+</div>
+<output aria-live="polite">친구가 그은 선은 막대 길이의 절반이야.</output>
+</div>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('paper'),q=s=>root.querySelector(s);
+  const buttons=[...root.querySelectorAll('button')];
+  const grid=q('#paper-grid');
+  function draw(i){
+    const step=[20,40,60][i],end=28+5*step;
+    for(const attr of ['width','height'])grid.setAttribute(attr,step);
+    q('pattern path').setAttribute('d','M'+step+' 0H0V'+step);
+    root.querySelectorAll('.paper-marks text').forEach((t,j)=>{
+      t.setAttribute('x',28+(j+0.5)*step);
+      t.setAttribute('y',185-step/2);
+    });
+    q('.paper-line').setAttribute('x2',end);
+    q('.paper-end').setAttribute('cx',end);
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    const msg=['친구가 그은 선은 막대 길이의 절반이야.','오른쪽 끝도 딱 맞아. 한 칸의 너비가 같거든.','다섯 칸을 다 그으니 막대 끝을 지나쳤어.'][i];
+    q('output').textContent=msg;
+    root.dataset.observation='모눈 한 칸과 자 한 칸의 너비 비율 '+['1:2','1:1','3:2'][i]+'. '+msg;
+    q('title').textContent='눈금 2부터 7까지 놓인 막대와 모눈종이에 그은 다섯 칸짜리 선을 비교해 봐. '+msg;
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>draw(i));
+  draw(0);q('.paper-controls').hidden=false;
+})();
+</script>
+
+<p>둘 다 다섯 칸을 셌는데도 길이가 달라질 수 있어. 그러니 친구에게는 <strong>한 칸이 얼마나 긴지</strong>도 알려 줘야 해.</p>
 <p>이 자의 한 칸은 1센티미터야. 센티미터는 줄여서 cm라고 써. 그러니까 이번에는 이렇게 말해 보자. “자로 <strong>5 cm</strong> 길이의 선을 그어 줘.”</p>
 <p>이번엔 막대를 가만히 두고 자를 왼쪽으로 밀어 봐. 막대 왼쪽 끝에 눈금 4가 오면 오른쪽 끝에는 눈금 9가 와. 자만 움직였는데 막대가 길어졌을 리는 없겠지?</p>
 <p>오른쪽으로 한 칸 갈 때마다 눈금에 적힌 수가 1씩 커져. 그러니 4에서 9까지 몇 칸을 갔는지 알려면 9에서 4를 빼면 돼. 위 그림에서도 마찬가지야. 7에서 2를 빼면 똑같이 5가 나와.</p>

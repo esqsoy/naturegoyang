@@ -12,11 +12,11 @@ parts = {}
 init = []
 for path, key, _ in reader['LESSONS']:
     html = '\n'.join(reader['lesson'](path))
-    # Only the two maintained local widgets have executable source.
+    # Only the maintained local widgets have executable source.
     codes = re.findall(r'<script>(.*?)</script>', html, re.S)
-    assert len(codes) == int(key in ('length', 'cube'))
+    assert len(codes) == {'length':2, 'cube':1}.get(key,0)
     if codes:
-        init.append("if(key==" + json.dumps(key) + "){\n" + codes[0] + "\n}")
+        init.append("if(key==" + json.dumps(key) + "){\n" + "\n".join(codes) + "\n}")
     html = re.sub(r'<script>.*?</script>', '', html, flags=re.S)
     html = html.replace('<h1>', '<h3 class="rd-sub">').replace('</h1>', '</h3>')
     html = html.replace('<a href="#motion">앞 수업</a>에서는', '구슬의 이동 경로를 화살표로 그린 예에서는')

@@ -75,7 +75,9 @@ def lesson(path):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.svg)\)', block)
-        if block == '<!-- cube-lab -->':
+        if block == '<!-- paper-lab -->':
+            yield (BOOK / 'figures/paper-lab.html').read_text(encoding='utf-8')
+        elif block == '<!-- cube-lab -->':
             yield (BOOK / 'figures/cube-lab.html').read_text(encoding='utf-8')
         elif image:
             data = b64encode((path.parent / image[2]).read_bytes()).decode()
@@ -120,6 +122,6 @@ def build():
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
     if (html.count('<img ') != 5 or html.count('id="cube-lab"') != 1 or html.count('id="rulelab"') != 1
-            or '](' in html or html.count('<details>') != html.count('</details>')):
+            or html.count('id="paper"') != 1 or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')
