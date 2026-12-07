@@ -1,0 +1,61 @@
+<section id="cone-lab" aria-label="원뿔 컵에 물과 원기둥 채우기">
+<style>
+#cone-lab{max-width:470px;margin:16px auto;padding:12px;border-radius:16px;background:#f2f7f6;color:#183e40;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+#cone-lab svg{display:block;width:100%;max-width:380px;margin:auto}
+#cone-lab label{display:flex;justify-content:space-between;font-weight:650}
+#cone-lab input{width:100%;height:38px;accent-color:#155f57;margin:0}
+#cone-lab .modes{display:flex;gap:4px;margin:4px 0 12px}
+#cone-lab button{flex:1;border:1px solid #abc6c0;background:white;color:#15554d;border-radius:8px;font:inherit;font-size:14px;line-height:1.35;padding:6px 2px;min-height:46px;cursor:pointer}
+#cone-lab button[aria-pressed=true]{color:white;background:#155f57}
+#cone-lab output{display:block;background:white;padding:10px;border-radius:8px;font-variant-numeric:tabular-nums}
+#cone-lab [hidden]{display:none}
+</style>
+<svg viewBox="0 0 340 204" role="img">
+<defs><linearGradient id="cone-water"><stop stop-color="#26879b"/><stop offset=".48" stop-color="#a1ded8"/><stop offset="1" stop-color="#277e94"/></linearGradient></defs>
+<path d="M38 43L166 181 294 43" fill="#dae9e9"/>
+<ellipse cx="166" cy="43" rx="128" ry="27" fill="#fff" stroke="#819da2" stroke-dasharray="4 3"/>
+<g class="shape"></g>
+<path d="M38 43L166 181 294 43M38 43a128 27 0 0 0 256 0" stroke="#234a55" stroke-width="2" fill="none"/>
+<path d="M311 43v138M305 43h12M305 181h12" stroke="#698989"/>
+<text x="328" y="112" transform="rotate(-90 328 112)" text-anchor="middle" fill="#35555e">3 cm</text>
+<g class="level"></g>
+</svg>
+<label for="cone-height">물의 높이 <span></span></label>
+<input id="cone-height" type="range" min="0" max="3" step="0.125" value="1.5">
+<div class="modes"><button type="button">물만 보기</button><button type="button">안에 쌓기</button><button type="button">밖까지 채우기</button></div>
+<div class="layers" hidden><label for="cone-steps">층 수 <span></span></label>
+<input id="cone-steps" type="range" min="1" max="5" step="1" value="2"></div>
+<output aria-live="polite"></output>
+<script>
+(()=>{
+ const root=document.getElementById('cone-lab'),q=s=>root.querySelector(s),buttons=root.querySelectorAll('button');
+ let mode=0;
+ function draw(){
+  const h=q('#cone-height').valueAsNumber,n=2**q('#cone-steps').valueAsNumber,t=h/3,r=128*t,y=181-138*t;
+  const vol=16*Math.PI*t**3,fmt=x=>Number(x.toFixed(3));
+  q('label span').textContent=h+' cm';q('.layers span').textContent=n+'층';
+  q('.layers').hidden=!mode;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode?'true':'false'));
+  const face=(z,w,fill)=>'<ellipse cx="166" cy="'+z+'" rx="'+w+'" ry="'+(w*27/128)+'" fill="'+fill+'" stroke="#276678" stroke-width=".85"/>';
+  let shape='',low=0,high=0;
+  if(!mode&&r>0)shape='<path d="M'+(166-r)+' '+y+'L166 181L'+(166+r)+' '+y+'Z" fill="url(#cone-water)"/>'+face(y,r,'#8bd3d5');
+  for(let j=0;j<n;j++){
+   const a=4*t*j/n,b=4*t*(j+1)/n;
+   low+=Math.PI*a*a*h/n;high+=Math.PI*b*b*h/n;
+   if(!mode)continue;
+   const w=(mode===1?a:b)*32,z=181-138*t*(j+1)/n,d=138*t/n;
+   if(!w)continue;
+   shape+='<path d="M'+(166-w)+' '+z+'v'+d+'a'+w+' '+w*27/128+' 0 0 0 '+2*w+' 0v-'+d+'Z" fill="url(#cone-water)" stroke="#24667a" stroke-width=".8"/>'+face(z,w,mode===1?'#95ddd5':'#ffd6a5');
+  }
+  q('.shape').innerHTML=shape;
+  q('.level').innerHTML='<path d="M10 '+y+'H'+(166-r)+'" stroke="#8b4922" stroke-dasharray="3 3"/><text x="9" y="'+(y-7)+'" fill="#82401b" font-size="14">'+h+'</text>';
+  const text=mode?'안쪽 '+fmt(low)+' cm³ · 바깥쪽 '+fmt(high)+' cm³. 두 값의 차이는 약 '+fmt(high-low)+' cm³야.':'가득 찼을 때의 '+Number((100*t**3).toFixed(2))+'% · 물의 부피는 약 '+fmt(vol)+' cm³야.';
+  q('output').textContent=text;
+  root.dataset.observation='물높이 '+h+' cm · '+buttons[mode].textContent+(mode?' '+n+'층':'')+'. '+text;
+  q('svg').setAttribute('aria-label',root.dataset.observation);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
+ q('#cone-height').oninput=q('#cone-steps').oninput=draw;draw();
+})();
+</script>
+</section>

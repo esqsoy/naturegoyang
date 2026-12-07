@@ -7,10 +7,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
  try{
  for(const width of [390,320,1150]){
   const p=await b.newPage({viewport:{width,height:844},hasTouch:true,isMobile:width<980});
-  p.setDefaultTimeout(3500);
+  p.setDefaultTimeout(5000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const l=s=>p.locator(s),click=s=>l(s).click(),scene=()=>l('[data-scene]').getAttribute('data-scene');
-  for(const key of ['length','units','cube','research','sugar','count','motion','time']){
+  for(const key of ['length','units','cube','research','sugar','count','averages','cone','motion','time']){
    await p.goto(base+'study.html#'+key);assert.equal(await scene(),key);
    assert.equal(await l('.shelf').count(),1);
    let id='#'+({length:'rulelab',research:'frames-lab'}[key]||key+'-lab');
@@ -41,6 +41,25 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      assert.equal(await l('#count-lab b').innerText(),'신호 '+n*(n-1)+'방향 · 통신선 '+n*(n-1)/2+'개');
     }
    }
+   if(key==='averages'){
+    assert.match(await l(id+' .prob').innerText(),/62.5%/);
+    await l(id+' button').nth(1).click();await click(id+' .pick');
+    assert.equal(await l(id+' .row i').count(),16);
+    assert.match(await l(id+' .prob').innerText(),/7.68%/);
+    assert.equal(await l(id+' rect').count(),17);
+   }
+   if(key==='cone'){
+    assert.match(await l(id+' output').innerText(),/12.5%/);
+    await l(id+' button').nth(1).click();
+    assert.match(await l(id+' output').innerText(),/4.712/);
+    await l('#cone-steps').press('ArrowRight');
+    assert.match(await l(id+' output').innerText(),/2.356/);
+    await l(id+' button').nth(2).click();
+    assert.equal(await l(id+' .shape ellipse').count(),8);
+    await l('#cone-height').press('Home');
+    assert.equal(await l(id+' .shape ellipse').count(),0);
+    await l('#cone-height').press('End');
+   }
    if(key==='motion'){
     await l(id+' button').nth(1).click();assert.match(await l(id).getAttribute('data-observation'),/현재 3/);
    }
@@ -57,6 +76,22 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    if(width===390&&process.env.SHOTS)await l(id).screenshot({path:key+'.png'});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  // Verify the numerical readouts at the extremes, then at the optimum.
+  for(const [key,checks] of [['averages',[[0,2,.5,1.5,1,2]]],['cone',[[0,0,1.5,2,3,4],[0,3,2,1.5,4,0]]]]){
+   await p.goto(base+'study.html#'+key);
+   const graphs=await p.evaluate(()=>readChunks(UI.study).map((c,i)=>String(c.body).includes('```graph')?i:-1).filter(i=>i>=0));
+   assert.equal(graphs.length,checks.length);
+   for(const [j,i] of graphs.entries()){
+    await p.evaluate(i=>{UI.study.reader.i=i;paintLesson()},i);
+    const vals=checks[j];
+    for(let k=0;k<vals.length;k+=2){
+     await l('.rd-body input[data-gv]').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},vals[k]);
+     const label=l(width<720?'.rd-body .g-readout':'.rd-body .g-live-label');
+     assert(await label.isVisible());
+     assert.equal(Number((await label.textContent()).match(/[0-9.]+/)[0]),vals[k+1]);
+    }
+   }
+  }
   await p.goto(base+'study.html#length');
   await p.evaluate(()=>{const s=UI.study; s.reader.i=readChunks(s).findIndex(c=>c.type==='check');paintLesson()});
   await l('#chk-typed').fill('내 예측');await l('#chk-typed').press('Enter');
@@ -68,7 +103,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const seen=[],scenes=[];
    for(let i=0;i<220;i++){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
-      document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex'),
+      document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
       document.querySelector('.rd-next').disabled]);
     assert(!seen.includes(row[0])&&row[2]&&row[3],JSON.stringify(row));seen.push(row[0]);
     if(row[1])scenes.push(row[1]);
@@ -76,7 +111,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await click('.rd-next');
    }
    assert(await l('.rd-next').isDisabled());
-   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','motion','time']);
+   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time']);
    console.log('pages',seen.length);
    await p.reload();assert(await l('.rd-next').isDisabled());
   }

@@ -8,11 +8,14 @@ header{font-weight:700;letter-spacing:.04em}
 header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
 header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
-nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
 main:not(:has(article:target)) nav a:first-child,
+main:has(#averages:target) nav a[href="#averages"],
+main:has(#count:target) nav a[href="#count"],
+main:has(#cone:target) nav a[href="#cone"],
 main:has(#sugar:target) nav a[href="#sugar"],
 main:has(#time:target) nav a[href="#time"],
 main:has(#length:target) a[href="#length"]:is(nav a),
@@ -22,7 +25,7 @@ main:has(#research:target) nav a[href="#research"],
 main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
 article:target,main:not(:has(article:target)) #length{display:block}
-@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -46,8 +49,10 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 <a href="#research">04 사진</a>
 <a href="#sugar">05 각설탕</a>
 <a href="#count">06 경우의 수</a>
-<a href="#motion">07 변위</a>
-<a href="#time">08 시간</a>
+<a href="#averages">07 평균</a>
+<a href="#cone">08 원뿔 컵</a>
+<a href="#motion">09 변위</a>
+<a href="#time">10 시간</a>
 </nav>
 <article id="length">
 <h1>눈금 0이 지워진 자로도 길이를 잴 수 있을까?</h1>
@@ -864,7 +869,168 @@ else initFrames();
 <p>보낼 수 있는 세 곳에서 각각 세 방향으로 보내니까 아홉 방향이야. 고장 난 곳과 이어진 선 세 개는 한 방향으로만 써. 나머지 세 개는 두 방향으로 써. 필요한 선은 여전히 여섯 개야. 두 번씩 셌다고 확신할 수 있을 때만 2로 나눌 수 있어.</p>
 </details>
 <footer><a href="#count">맨 위로</a>
-<a href="#motion">07 변위 →</a></footer></article>
+<a href="#averages">07 평균 →</a></footer></article>
+<article id="averages">
+<h1>네 번씩 재던 시간을 열여섯 번씩 재면?</h1>
+<p>따뜻한 물에서 각설탕이 녹는 시간을 쟀던 실험을 기억해? 같은 온도에서도 마지막 알갱이가 사라지는 시각은 조금씩 달랐어. 네 번 재서 평균을 냈더니 61초야. 다른 친구가 네 번 재면 평균도 꼭 61초가 될까?</p>
+<h2>평균을 여러 개 모아 보자</h2>
+<p>계산을 끝까지 해 볼 수 있도록 실험을 단순하게 바꾸자. 한 번 잴 때마다 58초와 62초 중 하나가 반반의 확률로 나온다고 해 보자. 앞에서 나온 값은 다음 측정에 영향을 주지 않아. 실제로 시간을 잰 자료가 아니라 가짓수를 세어 보려고 만든 예야.</p>
+<p>처음에는 네 번 중 세 번이 62초인 예를 놓았어. ‘한 묶음 뽑기’를 여러 번 눌러 봐. 점 하나가 측정 한 번이고, 점에 해당하는 시간을 모두 더해 그 개수로 나누면 그 묶음의 평균이야. 아래 막대는 가능한 기록을 빠짐없이 세어 구한 확률이야. 새로 뽑을 때마다 삼각형만 움직이고 막대는 그대로야.</p>
+<p><strong>네 번에서 열여섯 번으로 늘리면 평균이 60초에서 1초 이상 벗어나는 일이 더 잦아질까, 드물어질까?</strong></p>
+<section id="averages-lab" aria-label="측정 횟수에 따른 평균의 분포">
+<style>
+#averages-lab{max-width:480px;background:#f2f7f6;color:#153f42;line-height:1.65;font-size:15px;padding:12px;margin:18px auto;border-radius:14px;word-break:keep-all}
+#averages-lab .buttons{display:flex;gap:6px}
+#averages-lab button{flex:1;font:inherit;font-weight:600;color:#16584f;background:white;border:1px solid #a6c5bf;border-radius:9px;min-height:44px;padding:5px;cursor:pointer}
+#averages-lab button[aria-pressed=true],#averages-lab .pick{background:#155f57;color:white}
+#averages-lab .pick{display:block;width:100%;margin:12px auto}
+#averages-lab .row{display:flex;align-items:center;justify-content:center;gap:3px;min-height:22px}
+#averages-lab .dot{width:12px;height:12px;border-radius:50%;background:#16746a}
+#averages-lab .high{border-radius:2px;background:#a94619}
+#averages-lab .avg-legend{display:flex;justify-content:center;align-items:center;gap:7px;padding:10px}
+#averages-lab output{display:block;text-align:center;margin:6px 0}
+#averages-lab svg{display:block;width:100%;font:14px system-ui}
+#averages-lab .prob{padding:9px 10px;background:white;border-radius:9px}
+#averages-lab small{display:block;font-size:14px}
+</style>
+<div class="buttons"><button type="button">4번씩</button><button type="button">16번씩</button></div>
+<div class="avg-legend"><i class="dot"></i>58초　<i class="dot high"></i>62초</div>
+<div class="row" aria-hidden="true"></div>
+<output aria-live="polite"></output>
+<button type="button" class="pick">한 묶음 뽑기</button>
+<b>가능한 모든 묶음의 평균</b>
+<svg viewBox="0 0 338 203" role="img"></svg>
+<small>▲ 지금 본 평균　<span style="color:#9b421e">■ 60초와 1초 이상 차이</span></small>
+<div class="prob"></div>
+<script>
+(()=>{
+ const root=document.getElementById('averages-lab'),q=s=>root.querySelector(s),buttons=root.querySelectorAll('button');
+ let n=4;
+ function plot(sample){
+  const k=sample.filter(Boolean).length,mean=58+4*k/n,total=2**n;
+  q('.row').innerHTML=sample.map(x=>'<i class="dot'+(x?' high':'')+'"></i>').join('');
+  const result='58초가 '+(n-k)+'번, 62초가 '+k+'번. 평균 '+mean+'초';
+  q('output').textContent=result;
+  let html='',tail=0,ways=1;
+  const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#26464c">'+t+'</text>';
+  for(let i=0;i<=4;i++){
+   const y=151-33*i;
+   html+='<path d="M42 '+y+'h272" stroke="#c5d8d4"/>'+txt(36,y+5,10*i+'%','end')+txt(53+62*i,190,58+i);
+  }
+  for(let j=0;j<=n;j++){
+   const outside=Math.abs(j-n/2)>=n/4;
+   if(outside)tail+=ways;
+   const h=330*ways/total,x=53+248*j/n;
+   html+='<rect x="'+(x-6)+'" y="'+(151-h)+'" width="12" height="'+h+'" fill="'+(outside?'#b95226':'#18766b')+'"><title>'+(58+4*j/n)+'초 · '+ways+'/'+total+'</title></rect>';
+   ways=ways*(n-j)/(j+1);
+  }
+  html+='<path d="M'+(53+248*k/n)+' 154l-6 11h12Z" fill="#193c52"/>'+txt(332,190,'초','end');
+  const prob='60초에서 1초 이상 벗어날 확률은 '+total.toLocaleString('ko-KR')+'가지 중 '+tail.toLocaleString('ko-KR')+'가지, '+Number((100*tail/total).toFixed(2))+'%야.';
+  q('svg').innerHTML=html;q('svg').setAttribute('aria-label',n+'번씩 잰 평균의 확률 분포. '+prob);
+  q('.prob').textContent=prob;
+  root.dataset.observation=n+'회 측정. '+result+'. '+prob;
+ }
+ function set(size){
+  n=size;
+  [4,16].forEach((v,i)=>buttons[i].setAttribute('aria-pressed',String(v===n)));
+  plot(Array.from({length:n},(_,j)=>j%2===0||j===1));
+ }
+ buttons[0].onclick=()=>set(4);buttons[1].onclick=()=>set(16);
+ buttons[2].onclick=()=>plot(Array.from({length:n},()=>Math.random()<0.5));
+ set(4);
+})();
+</script>
+</section>
+
+<details><summary>그래프의 양쪽 끝부터 읽어 보기</summary>
+<p>네 번의 평균이 58초라면 네 번 모두 58초가 나왔다는 뜻이야. 가능한 기록 16가지 가운데 단 한 가지지. 반면 평균이 60초가 되려면 62초가 두 번 나와야 해. 그 두 자리를 고르는 방법은 여섯 가지야. 그래서 가운데 막대가 왼쪽 끝 막대보다 여섯 배 높아.</p>
+<p>열여섯 번 모두 58초인 기록도 딱 하나야. 그런데 전체 기록은 65,536가지로 늘었어. 끝 막대는 화면에서 거의 보이지 않을 만큼 낮아져. 여전히 일어날 수는 있어.</p>
+</details>
+<h2>무엇이 덜 흔들릴까?</h2>
+<p>한 번 잰 값은 여전히 58초 아니면 62초야. 변한 건 <strong>여러 번 재서 낸 평균</strong>이야. 그 평균이 얼마나 퍼져 있는지 재는 수를 표준오차라고 해. 여기서 네 번씩 잰 평균의 표준오차는 1초, 열여섯 번씩 잰 평균의 표준오차는 0.5초야.</p>
+<details><summary>그렇다면 시계가 늘 2초 늦게 멈춘다면?</summary>
+<p>실제로는 58초, 62초인 시간을 시계가 매번 60초, 64초로 기록해. 두 값의 중심은 62초야. 횟수를 늘리면 평균이 그 잘못된 중심 근처에 더 빽빽하게 모여. 시계의 잘못을 고치려면 시간을 이미 아는 기준과 대조해야 해.</p>
+</details>
+<footer><a href="#averages">맨 위로</a>
+<a href="#cone">08 원뿔 컵 →</a></footer></article>
+<article id="cone">
+<h1>컵의 절반 높이까지 따르면 반 컵일까?</h1>
+<p>끝이 뾰족한 종이컵이 있어. 꼭짓점을 아래로 세웠더니 높이가 3 cm야. 입구의 반지름은 4 cm고. 물을 1.5 cm 높이까지 담았어. 이만큼 더 부으면 컵이 가득 찰까?</p>
+<p>먼저 물의 높이를 바꿔 봐. <strong>같은 높이만큼 올라가도 위쪽에서 물이 더 많이 드는 이유</strong>가 어디에 보일까?</p>
+<section id="cone-lab" aria-label="원뿔 컵에 물과 원기둥 채우기">
+<style>
+#cone-lab{max-width:470px;margin:16px auto;padding:12px;border-radius:16px;background:#f2f7f6;color:#183e40;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+#cone-lab svg{display:block;width:100%;max-width:380px;margin:auto}
+#cone-lab label{display:flex;justify-content:space-between;font-weight:650}
+#cone-lab input{width:100%;height:38px;accent-color:#155f57;margin:0}
+#cone-lab .modes{display:flex;gap:4px;margin:4px 0 12px}
+#cone-lab button{flex:1;border:1px solid #abc6c0;background:white;color:#15554d;border-radius:8px;font:inherit;font-size:14px;line-height:1.35;padding:6px 2px;min-height:46px;cursor:pointer}
+#cone-lab button[aria-pressed=true]{color:white;background:#155f57}
+#cone-lab output{display:block;background:white;padding:10px;border-radius:8px;font-variant-numeric:tabular-nums}
+#cone-lab [hidden]{display:none}
+</style>
+<svg viewBox="0 0 340 204" role="img">
+<defs><linearGradient id="cone-water"><stop stop-color="#26879b"/><stop offset=".48" stop-color="#a1ded8"/><stop offset="1" stop-color="#277e94"/></linearGradient></defs>
+<path d="M38 43L166 181 294 43" fill="#dae9e9"/>
+<ellipse cx="166" cy="43" rx="128" ry="27" fill="#fff" stroke="#819da2" stroke-dasharray="4 3"/>
+<g class="shape"></g>
+<path d="M38 43L166 181 294 43M38 43a128 27 0 0 0 256 0" stroke="#234a55" stroke-width="2" fill="none"/>
+<path d="M311 43v138M305 43h12M305 181h12" stroke="#698989"/>
+<text x="328" y="112" transform="rotate(-90 328 112)" text-anchor="middle" fill="#35555e">3 cm</text>
+<g class="level"></g>
+</svg>
+<label for="cone-height">물의 높이 <span></span></label>
+<input id="cone-height" type="range" min="0" max="3" step="0.125" value="1.5">
+<div class="modes"><button type="button">물만 보기</button><button type="button">안에 쌓기</button><button type="button">밖까지 채우기</button></div>
+<div class="layers" hidden><label for="cone-steps">층 수 <span></span></label>
+<input id="cone-steps" type="range" min="1" max="5" step="1" value="2"></div>
+<output aria-live="polite"></output>
+<script>
+(()=>{
+ const root=document.getElementById('cone-lab'),q=s=>root.querySelector(s),buttons=root.querySelectorAll('button');
+ let mode=0;
+ function draw(){
+  const h=q('#cone-height').valueAsNumber,n=2**q('#cone-steps').valueAsNumber,t=h/3,r=128*t,y=181-138*t;
+  const vol=16*Math.PI*t**3,fmt=x=>Number(x.toFixed(3));
+  q('label span').textContent=h+' cm';q('.layers span').textContent=n+'층';
+  q('.layers').hidden=!mode;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode?'true':'false'));
+  const face=(z,w,fill)=>'<ellipse cx="166" cy="'+z+'" rx="'+w+'" ry="'+(w*27/128)+'" fill="'+fill+'" stroke="#276678" stroke-width=".85"/>';
+  let shape='',low=0,high=0;
+  if(!mode&&r>0)shape='<path d="M'+(166-r)+' '+y+'L166 181L'+(166+r)+' '+y+'Z" fill="url(#cone-water)"/>'+face(y,r,'#8bd3d5');
+  for(let j=0;j<n;j++){
+   const a=4*t*j/n,b=4*t*(j+1)/n;
+   low+=Math.PI*a*a*h/n;high+=Math.PI*b*b*h/n;
+   if(!mode)continue;
+   const w=(mode===1?a:b)*32,z=181-138*t*(j+1)/n,d=138*t/n;
+   if(!w)continue;
+   shape+='<path d="M'+(166-w)+' '+z+'v'+d+'a'+w+' '+w*27/128+' 0 0 0 '+2*w+' 0v-'+d+'Z" fill="url(#cone-water)" stroke="#24667a" stroke-width=".8"/>'+face(z,w,mode===1?'#95ddd5':'#ffd6a5');
+  }
+  q('.shape').innerHTML=shape;
+  q('.level').innerHTML='<path d="M10 '+y+'H'+(166-r)+'" stroke="#8b4922" stroke-dasharray="3 3"/><text x="9" y="'+(y-7)+'" fill="#82401b" font-size="14">'+h+'</text>';
+  const text=mode?'안쪽 '+fmt(low)+' cm³ · 바깥쪽 '+fmt(high)+' cm³. 두 값의 차이는 약 '+fmt(high-low)+' cm³야.':'가득 찼을 때의 '+Number((100*t**3).toFixed(2))+'% · 물의 부피는 약 '+fmt(vol)+' cm³야.';
+  q('output').textContent=text;
+  root.dataset.observation='물높이 '+h+' cm · '+buttons[mode].textContent+(mode?' '+n+'층':'')+'. '+text;
+  q('svg').setAttribute('aria-label',root.dataset.observation);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
+ q('#cone-height').oninput=q('#cone-steps').oninput=draw;draw();
+})();
+</script>
+</section>
+
+<details><summary>물을 절반 높이까지 담았을 때 세어 보기</summary>
+<p>물도 작은 원뿔 모양이지. 큰 원뿔과 비교하면 높이도 반, 가로와 세로의 폭도 각각 반이야. 세 방향으로 길이를 반씩 줄였으니 부피는 ½ × ½ × ½, 곧 한 컵의 ⅛이야. 화면에 나온 12.5%가 바로 그만큼이야. 같은 양을 일곱 번 더 부어야 가득 차.</p>
+</details>
+<h2>컵의 부피 공식을 몰랐다면?</h2>
+<p>‘안에 쌓기’를 누르면 각 층의 아래쪽에 꼭 맞는 원기둥이 생겨. 위쪽에는 틈이 남지. 맨 아래층은 꼭짓점에서 시작해서 원기둥의 반지름이 0이야. 이번에는 ‘밖까지 채우기’를 눌러 봐. 각 층의 윗면에 맞추면 원기둥이 컵 밖까지 나가.</p>
+<p><strong>같은 물높이에서 층 수만 늘려 봐.</strong> 두 방법으로 구한 부피 사이의 차이는 어떻게 될까?</p>
+<details><summary>틈의 크기를 한꺼번에 재는 방법</summary>
+<p>두 묶음의 원기둥을 층별로 비교해 봐. 바깥쪽 첫 원기둥은 안쪽 두 번째 원기둥과 똑같아. 바깥쪽 두 번째는 안쪽 세 번째와 같지. 이렇게 짝을 지어 지우면 바깥쪽 맨 위의 원기둥 하나만 남아.</p>
+<p>그 원기둥의 밑면은 수면과 같아. 층 수를 두 배로 늘리면 두께만 절반이 되지. 그래서 두 어림값의 차이도 절반이야. 물의 부피는 그 두 값 사이에 있어.</p>
+</details>
+<footer><a href="#cone">맨 위로</a>
+<a href="#motion">09 변위 →</a></footer></article>
 <article id="motion">
 <h1>7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?</h1>
 <p>구슬 사진을 보면서 두 사진 사이에 어디까지 갔다 왔을지 상상했지. 이번에는 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심</strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’</p>
@@ -1008,7 +1174,7 @@ else initFrames();
 </details>
 <p>개념 대조 자료는 OpenStax의 *College Physics 2e* 2.1절이야. <a href="https://openstax.org/books/college-physics-2e/pages/2-1-displacement">Position, Displacement, and Distance Traveled</a></p>
 <footer><a href="#motion">맨 위로</a>
-<a href="#time">08 시간 →</a></footer></article>
+<a href="#time">10 시간 →</a></footer></article>
 <article id="time">
 <h1>사진에 시각까지 찍혔다면?</h1>
 <p>구슬의 중심이 눈금 2에서 출발해 6을 거쳐 4에 도착했어. 세 사진에는 각각 <strong>0초, 2초, 4초</strong>라고 적혀 있어. 자의 한 칸은 1 cm이고, 오른쪽이 양의 방향이야.</p>

@@ -14,8 +14,10 @@ LESSONS = [
     (BOOK / 'missing-frame.md', 'research', '04 사진'),
     (BOOK / 'sugar.md', 'sugar', '05 각설탕'),
     (BOOK / 'count.md', 'count', '06 경우의 수'),
-    (BOOK / 'distance-and-displacement.md', 'motion', '07 변위'),
-    (BOOK / 'photo-time.md', 'time', '08 시간'),
+    (BOOK / 'averages.md', 'averages', '07 평균'),
+    (BOOK / 'cone.md', 'cone', '08 원뿔 컵'),
+    (BOOK / 'distance-and-displacement.md', 'motion', '09 변위'),
+    (BOOK / 'photo-time.md', 'time', '10 시간'),
 ]
 
 STYLE = """
@@ -26,11 +28,14 @@ header{font-weight:700;letter-spacing:.04em}
 header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
 header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
-nav{display:flex;gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
 main:not(:has(article:target)) nav a:first-child,
+main:has(#averages:target) nav a[href="#averages"],
+main:has(#count:target) nav a[href="#count"],
+main:has(#cone:target) nav a[href="#cone"],
 main:has(#sugar:target) nav a[href="#sugar"],
 main:has(#time:target) nav a[href="#time"],
 main:has(#length:target) a[href="#length"]:is(nav a),
@@ -40,7 +45,7 @@ main:has(#research:target) nav a[href="#research"],
 main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
 article:target,main:not(:has(article:target)) #length{display:block}
-@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:16px}article{scroll-margin-top:180px}}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -80,7 +85,7 @@ def lesson(path):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.svg)\)', block)
-        marker = re.fullmatch(r'<!-- (paper|count|cube|layers|time|sugar|frames)-lab -->', block)
+        marker = re.fullmatch(r'<!-- (paper|averages|cone|count|cube|layers|time|sugar|frames)-lab -->', block)
         if marker:
             yield (BOOK / f'figures/{marker[1]}-lab.html').read_text(encoding='utf-8')
         elif image:
@@ -129,7 +134,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if (html.count('<img ') != 5 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames','count')) or html.count('id="rulelab"') != 1
+    if (html.count('<img ') != 5 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames','count','averages','cone')) or html.count('id="rulelab"') != 1
             or html.count('id="paper"') != 1 or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

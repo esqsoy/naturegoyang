@@ -1,0 +1,64 @@
+<section id="averages-lab" aria-label="측정 횟수에 따른 평균의 분포">
+<style>
+#averages-lab{max-width:480px;background:#f2f7f6;color:#153f42;line-height:1.65;font-size:15px;padding:12px;margin:18px auto;border-radius:14px;word-break:keep-all}
+#averages-lab .buttons{display:flex;gap:6px}
+#averages-lab button{flex:1;font:inherit;font-weight:600;color:#16584f;background:white;border:1px solid #a6c5bf;border-radius:9px;min-height:44px;padding:5px;cursor:pointer}
+#averages-lab button[aria-pressed=true],#averages-lab .pick{background:#155f57;color:white}
+#averages-lab .pick{display:block;width:100%;margin:12px auto}
+#averages-lab .row{display:flex;align-items:center;justify-content:center;gap:3px;min-height:22px}
+#averages-lab .dot{width:12px;height:12px;border-radius:50%;background:#16746a}
+#averages-lab .high{border-radius:2px;background:#a94619}
+#averages-lab .avg-legend{display:flex;justify-content:center;align-items:center;gap:7px;padding:10px}
+#averages-lab output{display:block;text-align:center;margin:6px 0}
+#averages-lab svg{display:block;width:100%;font:14px system-ui}
+#averages-lab .prob{padding:9px 10px;background:white;border-radius:9px}
+#averages-lab small{display:block;font-size:14px}
+</style>
+<div class="buttons"><button type="button">4번씩</button><button type="button">16번씩</button></div>
+<div class="avg-legend"><i class="dot"></i>58초　<i class="dot high"></i>62초</div>
+<div class="row" aria-hidden="true"></div>
+<output aria-live="polite"></output>
+<button type="button" class="pick">한 묶음 뽑기</button>
+<b>가능한 모든 묶음의 평균</b>
+<svg viewBox="0 0 338 203" role="img"></svg>
+<small>▲ 지금 본 평균　<span style="color:#9b421e">■ 60초와 1초 이상 차이</span></small>
+<div class="prob"></div>
+<script>
+(()=>{
+ const root=document.getElementById('averages-lab'),q=s=>root.querySelector(s),buttons=root.querySelectorAll('button');
+ let n=4;
+ function plot(sample){
+  const k=sample.filter(Boolean).length,mean=58+4*k/n,total=2**n;
+  q('.row').innerHTML=sample.map(x=>'<i class="dot'+(x?' high':'')+'"></i>').join('');
+  const result='58초가 '+(n-k)+'번, 62초가 '+k+'번. 평균 '+mean+'초';
+  q('output').textContent=result;
+  let html='',tail=0,ways=1;
+  const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#26464c">'+t+'</text>';
+  for(let i=0;i<=4;i++){
+   const y=151-33*i;
+   html+='<path d="M42 '+y+'h272" stroke="#c5d8d4"/>'+txt(36,y+5,10*i+'%','end')+txt(53+62*i,190,58+i);
+  }
+  for(let j=0;j<=n;j++){
+   const outside=Math.abs(j-n/2)>=n/4;
+   if(outside)tail+=ways;
+   const h=330*ways/total,x=53+248*j/n;
+   html+='<rect x="'+(x-6)+'" y="'+(151-h)+'" width="12" height="'+h+'" fill="'+(outside?'#b95226':'#18766b')+'"><title>'+(58+4*j/n)+'초 · '+ways+'/'+total+'</title></rect>';
+   ways=ways*(n-j)/(j+1);
+  }
+  html+='<path d="M'+(53+248*k/n)+' 154l-6 11h12Z" fill="#193c52"/>'+txt(332,190,'초','end');
+  const prob='60초에서 1초 이상 벗어날 확률은 '+total.toLocaleString('ko-KR')+'가지 중 '+tail.toLocaleString('ko-KR')+'가지, '+Number((100*tail/total).toFixed(2))+'%야.';
+  q('svg').innerHTML=html;q('svg').setAttribute('aria-label',n+'번씩 잰 평균의 확률 분포. '+prob);
+  q('.prob').textContent=prob;
+  root.dataset.observation=n+'회 측정. '+result+'. '+prob;
+ }
+ function set(size){
+  n=size;
+  [4,16].forEach((v,i)=>buttons[i].setAttribute('aria-pressed',String(v===n)));
+  plot(Array.from({length:n},(_,j)=>j%2===0||j===1));
+ }
+ buttons[0].onclick=()=>set(4);buttons[1].onclick=()=>set(16);
+ buttons[2].onclick=()=>plot(Array.from({length:n},()=>Math.random()<0.5));
+ set(4);
+})();
+</script>
+</section>
