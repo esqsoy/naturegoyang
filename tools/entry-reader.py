@@ -1,4 +1,4 @@
-"""입문부 원고 네 편을 그림까지 포함한 오프라인 열람본으로 묶는다."""
+"""입문부 원고를 그림까지 포함한 오프라인 열람본으로 묶는다."""
 from base64 import b64encode
 from html import escape
 from pathlib import Path
@@ -8,10 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'book'
 PILOT = ROOT / 'design/entry-pilot'
 LESSONS = [
-    (PILOT / 'measuring-length.md', 'length', '01　길이'),
-    (PILOT / 'reading-centimetres-and-millimetres.md', 'units', '02　단위'),
-    (BOOK / 'distance-and-displacement.md', 'motion', '03　변위'),
+    (PILOT / 'measuring-length.md', 'length', '01 길이'),
+    (PILOT / 'reading-centimetres-and-millimetres.md', 'units', '02 단위'),
+    (BOOK / 'distance-and-displacement.md', 'motion', '03 변위'),
     (BOOK / 'missing-frame.md', 'research', '모의 연구'),
+    (BOOK / 'cube.md', 'cube', '04 블록'),
 ]
 
 STYLE = """
@@ -28,10 +29,11 @@ main:not(:has(article:target)) nav a:last-child,
 main:has(#length:target) a[href="#length"]:is(nav a),
 main:has(#units:target) a[href="#units"]:is(nav a),
 main:has(#motion:target) a[href="#motion"]:is(nav a),
-main:has(#research:target) a[href="#research"]:is(nav a){background:#145d55;color:white}
+main:has(#research:target) nav a[href="#research"],
+main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
-article:target,#research{display:block}
-article:target ~ #research{display:none}
+article:target,#cube{display:block}
+article:target ~ #cube{display:none}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -71,7 +73,9 @@ def lesson(path):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.svg)\)', block)
-        if image:
+        if block == '<!-- cube-lab -->':
+            yield (BOOK / 'figures/cube-lab.html').read_text(encoding='utf-8')
+        elif image:
             data = b64encode((path.parent / image[2]).read_bytes()).decode()
             yield f'<figure><img alt="{escape(image[1])}" src="data:image/svg+xml;base64,{data}"></figure>'
         elif block.startswith(('[앞 수업 ·', '[첫 모의 연구 ·')):
@@ -95,8 +99,8 @@ def lesson(path):
 def build():
     yield '<!doctype html><html lang="ko"><meta charset="utf-8">'
     yield '<meta name="viewport" content="width=device-width, initial-scale=1">'
-    yield '<title>과학고양 · 자와 구슬</title><style>' + STYLE + '</style>'
-    yield '<main id="top"><header>과학고양<span>입문부　/　자와 구슬</span></header><nav>'
+    yield '<title>과학고양 · 입문부</title><style>' + STYLE + '</style>'
+    yield '<main id="top"><header>과학고양<span>입문부　/　자와 구슬, 블록</span></header><nav>'
     for _, key, name in LESSONS:
         yield f'<a href="#{key}">{name}</a>'
     yield '</nav>'
@@ -111,6 +115,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if html.count('<img ') != 5 or '](' in html or html.count('<details>') != html.count('</details>'):
+    if (html.count('<img ') != 5 or html.count('id="cube-lab"') != 1
+            or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>과학고양 · 자와 구슬</title><style>
+<title>과학고양 · 입문부</title><style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8f4;color:#1c3032;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{width:min(100% - 36px,660px);margin:auto;padding:24px 0 64px}
@@ -14,10 +14,11 @@ main:not(:has(article:target)) nav a:last-child,
 main:has(#length:target) a[href="#length"]:is(nav a),
 main:has(#units:target) a[href="#units"]:is(nav a),
 main:has(#motion:target) a[href="#motion"]:is(nav a),
-main:has(#research:target) a[href="#research"]:is(nav a){background:#145d55;color:white}
+main:has(#research:target) nav a[href="#research"],
+main:has(#cube:target) nav a[href="#cube"]{background:#145d55;color:white}
 article{display:none;scroll-margin-top:128px}
-article:target,#research{display:block}
-article:target ~ #research{display:none}
+article:target,#cube{display:block}
+article:target ~ #cube{display:none}
 h1{font-size:clamp(1.55rem,4vw,2rem);line-height:1.42;letter-spacing:-.04em;margin:0 0 24px}
 h2{font-size:1.28em;margin:36px 0 12px}
 p{margin:1em 0}
@@ -34,11 +35,12 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 .term{white-space:nowrap}
 @media(max-width:480px){nav a{font-size:13px}details{padding:0 12px}body{font-size:16px}nav{gap:0}}
 </style>
-<main id="top"><header>과학고양<span>입문부　/　자와 구슬</span></header><nav>
-<a href="#length">01　길이</a>
-<a href="#units">02　단위</a>
-<a href="#motion">03　변위</a>
+<main id="top"><header>과학고양<span>입문부　/　자와 구슬, 블록</span></header><nav>
+<a href="#length">01 길이</a>
+<a href="#units">02 단위</a>
+<a href="#motion">03 변위</a>
 <a href="#research">모의 연구</a>
+<a href="#cube">04 블록</a>
 </nav>
 <article id="length">
 <h1>막대 끝을 0 눈금에 맞출 수 없어도 길이를 잴 수 있을까?</h1>
@@ -53,7 +55,7 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 </details>
 <p><strong>실제로 잰다면?</strong> 그림에서는 막대 끝이 눈금선의 한가운데에 꼭 맞아. 실제 막대를 대었더니 끝이 두 눈금 사이에 있다면, 길이를 어디까지 읽어 적을 수 있을까? 두 끝의 차를 구하는 방법은 그대로 쓸 수 있어. 다만 이번에는 자의 가장 작은 눈금과 끝을 얼마나 분명히 볼 수 있는지도 살펴야 해. 이 물음은 측정의 정밀도를 배울 때 다시 만나.</p>
 <footer><a href="#length">맨 위로</a>
-<a href="#units">02　단위 →</a></footer></article>
+<a href="#units">02 단위 →</a></footer></article>
 <article id="units">
 <h1>같은 막대를 더 작은 눈금으로 읽으면</h1>
 <p>앞 수업의 첫 그림으로 돌아가자. 막대의 왼쪽 끝은 2 cm, 오른쪽 끝은 7 cm 눈금에 있다. 이번에는 두 끝을 그대로 두고 그 사이를 더 작은 칸으로 세어 본다. <strong>수학의 관점에서, 한 칸을 더 잘게 나누면 같은 길이를 나타내는 수가 어떻게 달라지는지 보자.</strong> 더 작은 칸으로 세면 다섯 칸보다 많아질까, 적어질까?</p>
@@ -74,7 +76,7 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 </details>
 <p><strong>실제 측정에서는 무엇이 달라질까?</strong> 어제 적어 둔 길이 5 cm를 오늘 50 mm로 옮겨 써도 새로운 관찰이 생기지는 않는다. 반면 눈금이 더 촘촘한 자를 실제로 막대에 대면, 전에는 한 칸 사이에 놓였던 끝을 더 자세히 읽을 수도 있다. 단위를 바꾸는 계산과 자를 대고 다시 재는 일은 이렇게 구별할 수 있다.</p>
 <footer><a href="#units">맨 위로</a>
-<a href="#motion">03　변위 →</a></footer></article>
+<a href="#motion">03 변위 →</a></footer></article>
 <article id="motion">
 <h1>7 cm를 굴렀는데 처음 자리에서 3 cm밖에 안 떨어졌다고?</h1>
 <p>앞 수업에서는 같은 순간에 막대의 왼쪽 끝과 오른쪽 끝을 읽었어. 이번에는 자를 책상에 붙여 두고, 작은 구슬의 <strong>중심</strong>이 어느 눈금을 지나는지 따라가 보자. 물리학에서 물체의 움직임을 기록할 때는 두 가지 질문을 할 수 있어. ‘얼마나 긴 길을 지나왔지?’ 그리고 ‘처음 자리에서 어느 쪽으로 얼마나 옮겨졌지?’</p>
@@ -133,5 +135,119 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 <p>새 기록을 더하면 8 cm보다 길어야 해. 7에서 2까지 갔다가 돌아오는 길에 3에서 찍혔다면 10 cm야. 하지만 1까지 갔다 돌아와도 같은 기록이 남고 이때는 12 cm야. 이 두 경로만 가려 보려면 처음과 가운데 사진 사이에 2 cm 눈금보다 왼쪽으로 간 적이 있는지 확인하면 돼. 2에서 돌아선 경로에서는 없고 1에서 돌아선 경로에서는 있어.</p>
 </details>
 <footer><a href="#research">맨 위로</a>
-<a href="#length">01　길이 →</a></footer></article>
+<a href="#cube">04 블록 →</a></footer></article>
+<article id="cube">
+<h1>여덟 조각으로 나누면 겉넓이도 여덟 배일까?</h1>
+<p>앞에서 자의 눈금을 더 잘게 나눠도 막대의 길이는 그대로였어. 이번엔 눈금 대신 물체를 나눠 보자. <strong>작은 블록 여덟 개를 빈틈없이 붙였다가 하나씩 떼어 놓으면, 같은 양의 페인트로 겉을 다 칠할 수 있을까?</strong></p>
+<p>블록은 여섯 면이 모두 똑같은 정사각형인 <strong>정육면체</strong>야. 한 변이 1 cm라서 면 하나의 넓이는 1 cm²(제곱센티미터), 블록 하나가 차지하는 부피는 1 cm³(세제곱센티미터)야.</p>
+<h2>어느 면에 페인트가 닿을까?</h2>
+<p>여덟 개를 가로, 세로, 높이로 두 개씩 붙였어. 페인트는 밑면과 벌어진 틈 안쪽까지 고르게 칠할 수 있지만, 딱 붙은 면 사이로는 들어가지 않아. 매번 칠하지 않은 블록으로 시작해. 먼저 위층만 들어 올리면 칠할 넓이가 얼마나 늘지 예상해 봐.</p>
+<section id="cube-lab" aria-label="블록 여덟 개를 방향별로 벌려 보기">
+<style>
+#cube-lab{margin:1.5em 0;background:#fff;border:1px solid #d8e2dd;border-radius:16px;padding:14px}
+#cube-lab .lab-title,#cube-lab .metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cube-lab .lab-title{font-size:14px;color:#45635e}
+#cube-lab svg{display:block;width:100%;max-width:420px;margin:0 auto}
+#cube-lab .block{transition:transform .48s ease-in-out}
+#cube-lab polygon{stroke:#193e40;stroke-width:1.15;stroke-linejoin:round}
+#cube-lab .metric{border-top:1px solid #dde7e2;padding:10px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#cube-lab .metric strong{font-size:1.22em;color:#124d4a}
+#cube-lab .actions{display:grid;grid-template-columns:1fr 1.8fr;gap:8px}
+#cube-lab button{font:inherit;font-size:15px;font-weight:600;min-height:46px;border-radius:9px;background:#145d55;color:white;border:none;cursor:pointer}
+#cube-lab button:first-child{background:#eaf2ed;color:#145d55}
+#cube-lab button:disabled{opacity:.48;cursor:default}
+#cube-lab .key{font-size:14px;text-align:center;color:#704223}
+#cube-lab .key::before{content:"";display:inline-block;width:.8em;height:.8em;background:#f6aa58;margin-right:6px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){#cube-lab .block{transition:none}}
+</style>
+<div class="lab-title"><b>정육면체 8개</b><span>작은 블록 한 변 1 cm · 총부피 8 cm³</span></div>
+<svg viewBox="0 0 340 322" role="img" aria-label="한 층에 네 개씩 붙인 두 층의 블록"></svg>
+<div class="key">떼면서 드러난 면 · 뒤쪽도 함께 세기</div>
+<div class="metric" aria-live="polite"><span></span><strong></strong></div>
+<div class="actions"><button type="button" disabled>이전</button><button type="button">위층 들어 올리기</button></div>
+<noscript>블록을 움직이려면 브라우저에서 열어 봐. 아래 설명을 펼쳐도 각 단계의 넓이를 확인할 수 있어.</noscript>
+<script>
+(() => {
+  const root = document.getElementById('cube-lab');
+  const svg = root.querySelector('svg');
+  const [prev,next] = root.querySelectorAll('button');
+  const axes = [[0,-44],[39,17],[-28,23]];
+  const project = coords => [0,1].map(i => coords.reduce((s,v,j) => s + v*axes[j][i],0));
+  const blocks = [];
+  const fills = ['#c9e9de','#58948d','#8fbfb7'];
+  const cut = ['#ffc67e','#dc853b','#f3a453'];
+  const moves = ['위층 들어 올리기','좌우로 벌리기','앞뒤로 벌리기','다시 붙이기'];
+  const names = ['모두 붙인 상태','위아래 두 층','두 개씩 붙은 네 쌍','모두 떨어진 상태'];
+  const tag = name => document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(let n=0;n<8;n++){
+    const pos = [n&1,(n>>1)&1,(n>>2)&1];
+    const g = tag('g');
+    g.setAttribute('class','block');
+    const faces = axes.map((axis,k) => {
+      const face = tag('polygon');
+      const points = [[0,0],[0,1],[1,1],[1,0]].map(([a,b])=>{
+        const corner = [.5,.5,.5];
+        corner[(k+1)%3] = a-.5;
+        corner[(k+2)%3] = b-.5;
+        return project(corner).join(',');
+      });
+      face.setAttribute('points',points.join(' '));
+      g.append(face);
+      return face;
+    });
+    blocks.push({pos,g,faces});
+  }
+  blocks.sort((a,b)=>a.pos.reduce((s,v,i)=>s+v-b.pos[i],0));
+  blocks.forEach(b=>svg.append(b.g));
+  let step = 0;
+  function draw(){
+    let area = 0;
+    for(const {pos,g,faces} of blocks){
+      const [x,y] = project(pos.map((v,i)=>(v-.5)*(i<step?[3.35,2.04,2.04][i]:1)));
+      g.style.transform = 'translate('+(170+x)+'px,'+(161+y)+'px)';
+      faces.forEach((face,i)=>{
+        area += i<step ? 2 : 1;
+        face.setAttribute('fill',i<step && !pos[i] ? cut[i] : fills[i]);
+      });
+    }
+    const label = names[step];
+    svg.setAttribute('aria-label',label+' · '+step*4+'쌍의 면이 떨어짐');
+    root.querySelector('.metric span').textContent = label;
+    root.querySelector('.metric strong').textContent = '겉넓이 '+area+' cm²';
+    next.textContent = moves[step];
+    prev.disabled = step===0;
+  }
+  prev.onclick = ()=>{step=Math.max(0,step-1); draw()};
+  next.onclick = ()=>{step=(step+1)%4; draw()};
+  draw();
+})();
+</script>
+</section>
+
+<details><summary>위층을 들자 왜 두 면이 생길까?</summary>
+<p>처음에는 큰 정육면체 한 면에 작은 정사각형이 네 개씩 있어. 밑면까지 여섯 면이니 <strong>6 × 4 = 24 cm²</strong>를 칠하면 돼.</p>
+<p>위층을 들어 올리면 아래층 윗면 네 칸이 보여. 위층을 뒤집어 보면 그 바닥에도 네 칸이 있어. 서로 맞닿던 한 쌍이 떨어질 때마다 <strong>두 칸</strong>을 더 칠해야 해. 그래서 24 + 4 + 4 = <strong>32 cm²</strong>야.</p>
+</details>
+<details><summary>모두 떼어 놓은 뒤 두 가지 방법으로 검산하기</summary>
+<p>두 층을 각각 좌우로 벌리면 층마다 두 쌍씩, 모두 네 쌍이 떨어져. 여덟 칸이 더 드러나서 40 cm²야. 마지막으로 남은 네 쌍을 앞뒤로 떼면 여덟 칸이 또 드러나서 <strong>48 cm²</strong>가 돼.</p>
+<p>처음부터 따로 놓인 작은 블록을 세어도 돼. 여덟 개에 여섯 면씩이니 8 × 6 = 48 cm²야. 블록을 여덟 조각으로 나눠도 칠할 넓이는 처음의 <strong>두 배</strong>야. 같은 두께로 칠하려면 페인트도 두 배가 필요해.</p>
+</details>
+<h2>작아진 건 무엇이고 그대로인 건 무엇일까?</h2>
+<p>블록 하나가 차지하는 부피는 1 cm³야. 여덟 개를 어떻게 벌려 놓아도 블록 자체의 부피를 더하면 8 cm³야. 사이에 들어온 공기는 세지 않아.</p>
+<p>재료 1 cm³마다 바깥과 닿는 면이 평균적으로 얼마나 되는지 보자. 처음에는 24를 8로 나눠 <strong>3 cm²</strong>, 다 떼면 48을 8로 나눠 <strong>6 cm²</strong>야. 이렇게 표면적을 부피로 나눈 값을 <strong>표면적 대 부피 비</strong>라고 해.</p>
+<details><summary>왜 교과서에서는 단위를 1/cm로 쓸까?</summary>
+<p>밑면이 1 cm²이고 높이가 1 cm인 블록의 부피가 1 cm³였지. 그래서 cm³를 cm² × cm로 풀어 쓸 수 있어. 넓이 단위를 부피 단위로 나눌 때 위아래에 있는 cm²가 소거돼. cm² ÷ (cm² × cm) = 1/cm야. 그래서 처음의 비를 3/cm라고도 써. 재료 1 cm³당 바깥과 맞닿은 넓이가 3 cm²라는 뜻이야.</p>
+</details>
+<h2>혼자 확인하기</h2>
+<p>같은 블록 27개를 가로, 세로, 높이로 세 개씩 쌓았어. 이번에는 층과 층 사이만 벌려서, 아홉 개가 붙어 있는 판 세 장을 만들었어. 위판, 가운데판, 아래판에서 각각 몇 칸이 새로 드러날까? 처음보다 몇 cm²를 더 칠해야 할까?</p>
+<p>블록 자체의 총부피는 얼마일까? 재료 1 cm³당 칠할 넓이가 처음보다 커졌는지, 작아졌는지, 그대로인지 나눗셈 없이 설명해 봐.</p>
+<details><summary>판을 하나씩 세어 확인하기</summary>
+<p>위판은 바닥 아홉 칸, 가운데판은 위아래 열여덟 칸, 아래판은 윗면 아홉 칸이 새로 드러나. 9 + 18 + 9 = <strong>36 cm²</strong>가 더 필요해. 틈마다 한쪽만 세면 반대편 열여덟 칸을 놓쳐.</p>
+<p>처음 겉넓이는 6 × 9 = 54 cm²야. 판 한 장의 위아래는 18 cm², 옆면은 세 칸씩 네 줄이라 12 cm²야. 세 장이면 30 × 3 = 90 cm²야. 90 − 54 = 36 cm²로 같은 답이 나와.</p>
+<p>블록은 여전히 27개라서 총부피는 27 cm³야. 같은 부피에 칠할 넓이가 늘었으니 1 cm³당 칠할 넓이도 커졌어.</p>
+</details>
+<h2>다음에 다시 만날 질문</h2>
+<p>각설탕을 잘게 부쉈는데 가루가 바닥에 뭉쳐 있다면, 새로 생긴 면에 물이 전부 닿을까? 다음에는 <strong>물이 닿는 넓이</strong>를 어떻게 바꿀지, 다른 조건은 무엇을 같게 둘지 생각해 보자.</p>
+<footer><a href="#cube">맨 위로</a>
+<a href="#length">01 길이 →</a></footer></article>
 </main></html>

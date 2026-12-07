@@ -1,0 +1,81 @@
+<section id="cube-lab" aria-label="블록 여덟 개를 방향별로 벌려 보기">
+<style>
+#cube-lab{margin:1.5em 0;background:#fff;border:1px solid #d8e2dd;border-radius:16px;padding:14px}
+#cube-lab .lab-title,#cube-lab .metric{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cube-lab .lab-title{font-size:14px;color:#45635e}
+#cube-lab svg{display:block;width:100%;max-width:420px;margin:0 auto}
+#cube-lab .block{transition:transform .48s ease-in-out}
+#cube-lab polygon{stroke:#193e40;stroke-width:1.15;stroke-linejoin:round}
+#cube-lab .metric{border-top:1px solid #dde7e2;padding:10px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#cube-lab .metric strong{font-size:1.22em;color:#124d4a}
+#cube-lab .actions{display:grid;grid-template-columns:1fr 1.8fr;gap:8px}
+#cube-lab button{font:inherit;font-size:15px;font-weight:600;min-height:46px;border-radius:9px;background:#145d55;color:white;border:none;cursor:pointer}
+#cube-lab button:first-child{background:#eaf2ed;color:#145d55}
+#cube-lab button:disabled{opacity:.48;cursor:default}
+#cube-lab .key{font-size:14px;text-align:center;color:#704223}
+#cube-lab .key::before{content:"";display:inline-block;width:.8em;height:.8em;background:#f6aa58;margin-right:6px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){#cube-lab .block{transition:none}}
+</style>
+<div class="lab-title"><b>정육면체 8개</b><span>작은 블록 한 변 1 cm · 총부피 8 cm³</span></div>
+<svg viewBox="0 0 340 322" role="img" aria-label="한 층에 네 개씩 붙인 두 층의 블록"></svg>
+<div class="key">떼면서 드러난 면 · 뒤쪽도 함께 세기</div>
+<div class="metric" aria-live="polite"><span></span><strong></strong></div>
+<div class="actions"><button type="button" disabled>이전</button><button type="button">위층 들어 올리기</button></div>
+<noscript>블록을 움직이려면 브라우저에서 열어 봐. 아래 설명을 펼쳐도 각 단계의 넓이를 확인할 수 있어.</noscript>
+<script>
+(() => {
+  const root = document.getElementById('cube-lab');
+  const svg = root.querySelector('svg');
+  const [prev,next] = root.querySelectorAll('button');
+  const axes = [[0,-44],[39,17],[-28,23]];
+  const project = coords => [0,1].map(i => coords.reduce((s,v,j) => s + v*axes[j][i],0));
+  const blocks = [];
+  const fills = ['#c9e9de','#58948d','#8fbfb7'];
+  const cut = ['#ffc67e','#dc853b','#f3a453'];
+  const moves = ['위층 들어 올리기','좌우로 벌리기','앞뒤로 벌리기','다시 붙이기'];
+  const names = ['모두 붙인 상태','위아래 두 층','두 개씩 붙은 네 쌍','모두 떨어진 상태'];
+  const tag = name => document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(let n=0;n<8;n++){
+    const pos = [n&1,(n>>1)&1,(n>>2)&1];
+    const g = tag('g');
+    g.setAttribute('class','block');
+    const faces = axes.map((axis,k) => {
+      const face = tag('polygon');
+      const points = [[0,0],[0,1],[1,1],[1,0]].map(([a,b])=>{
+        const corner = [.5,.5,.5];
+        corner[(k+1)%3] = a-.5;
+        corner[(k+2)%3] = b-.5;
+        return project(corner).join(',');
+      });
+      face.setAttribute('points',points.join(' '));
+      g.append(face);
+      return face;
+    });
+    blocks.push({pos,g,faces});
+  }
+  blocks.sort((a,b)=>a.pos.reduce((s,v,i)=>s+v-b.pos[i],0));
+  blocks.forEach(b=>svg.append(b.g));
+  let step = 0;
+  function draw(){
+    let area = 0;
+    for(const {pos,g,faces} of blocks){
+      const [x,y] = project(pos.map((v,i)=>(v-.5)*(i<step?[3.35,2.04,2.04][i]:1)));
+      g.style.transform = 'translate('+(170+x)+'px,'+(161+y)+'px)';
+      faces.forEach((face,i)=>{
+        area += i<step ? 2 : 1;
+        face.setAttribute('fill',i<step && !pos[i] ? cut[i] : fills[i]);
+      });
+    }
+    const label = names[step];
+    svg.setAttribute('aria-label',label+' · '+step*4+'쌍의 면이 떨어짐');
+    root.querySelector('.metric span').textContent = label;
+    root.querySelector('.metric strong').textContent = '겉넓이 '+area+' cm²';
+    next.textContent = moves[step];
+    prev.disabled = step===0;
+  }
+  prev.onclick = ()=>{step=Math.max(0,step-1); draw()};
+  next.onclick = ()=>{step=(step+1)%4; draw()};
+  draw();
+})();
+</script>
+</section>
