@@ -10,7 +10,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
   p.setDefaultTimeout(5000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const l=s=>p.locator(s),click=s=>l(s).click(),scene=()=>l('[data-scene]').getAttribute('data-scene');
-  for(const key of ['length','units','cube','research','sugar','count','averages','cone','motion','time']){
+  for(const key of ['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices']){
    await p.goto(base+'study.html#'+key);assert.equal(await scene(),key);
    assert.equal(await l('.shelf').count(),1);
    let id='#'+({length:'rulelab',research:'frames-lab'}[key]||key+'-lab');
@@ -63,6 +63,25 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    if(key==='motion'){
     await l(id+' button').nth(1).click();assert.match(await l(id).getAttribute('data-observation'),/현재 3/);
    }
+   if(key==='space'||key==='slices'){
+    await l('[data-scene] img').evaluate(img=>img.decode());
+    assert.equal(await l('[data-scene] img').evaluate(img=>img.naturalWidth),960);
+   }
+   if(key==='space'){
+    const angle=l('#space-angle'),info=()=>l(id+' output').innerText();
+    await click('[data-top]');await l(id+' [data-top][aria-pressed=true]').waitFor();
+    await click('[data-swap]');assert.match(await info(),/넓이 1 · B × A · 아래쪽/);
+    await angle.press('Home');assert.match(await info(),/영벡터/);
+    for(let i=0;i<6;i++)await angle.press('ArrowRight');
+    assert.match(await info(),/넓이 0.5/);
+    await angle.press('End');assert.match(await info(),/영벡터/);
+    for(let i=0;i<6;i++)await angle.press('ArrowLeft');
+    assert.match(await info(),/넓이 0.5/);await click(id+' [data-reset]');
+   }
+   if(key==='slices'){
+    await click(id+' [data-z="-3"]');assert.match(await l(id+' output').innerText(),/오른쪽 2/);
+    await click(id+' [data-z="0"]');assert.match(await l(id+' output').innerText(),/왼쪽 2, 오른쪽 1/);
+   }
    if(key==='time'){
     await l(id+' button').last().click();assert.match(await l(id+' output').innerText(),/A 4 cm · B 7 cm/);
     await l('#time-slider').press('ArrowRight');assert.equal(await scene(),'time');await l('#time-slider').press('ArrowLeft');
@@ -101,7 +120,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
   if(width<980){
    await p.goto(base+'study.html#length');
    const seen=[],scenes=[];
-   for(let i=0;i<220;i++){
+   for(let i=0;i<400;i++){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
       document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
       document.querySelector('.rd-next').disabled]);
@@ -111,7 +130,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await click('.rd-next');
    }
    assert(await l('.rd-next').isDisabled());
-   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time']);
+   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices']);
    console.log('pages',seen.length);
    await p.reload();assert(await l('.rd-next').isDisabled());
   }

@@ -1,0 +1,45 @@
+<section id="slices-lab" aria-label="두 곡면의 수평 단면">
+<style>
+#slices-lab{background:#f4f7f3;color:#203d3c;padding:12px;border-radius:16px;margin:18px 0;font:normal 15px/1.6 system-ui,sans-serif}
+#slices-lab svg{display:block;width:100%;max-width:420px;height:auto;margin:auto}
+#slices-lab .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#slices-lab button{background:white;border:1px solid #a1b8ad;color:#194d46;min-height:44px;padding:6px 10px;font:inherit;border-radius:12px;cursor:pointer}
+#slices-lab button[aria-pressed=true]{background:#195e54;color:white}
+#slices-lab input{display:block;box-sizing:border-box;width:100%;margin:0;height:42px;accent-color:#13685e}
+#slices-lab output,#slices-lab label{display:block;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+#slices-lab output{margin:12px 0 4px}
+</style>
+<svg viewBox="0 0 340 314" role="img" aria-label="자른 높이와 위에서 본 두 원"></svg>
+<label for="slices-level">자르는 높이 z = <span></span></label>
+<input type="range" id="slices-level" min="-3" max="3" step=".5" value="3">
+<div class="row"><button type="button" data-z="-3">맨 아래</button><button type="button" data-z="0">가운데</button><button type="button" data-z="3">맨 위</button></div>
+<output aria-live="polite"></output>
+</section>
+<script>
+(()=>{
+const root=document.getElementById('slices-lab'),q=s=>root.querySelector(s),slider=q('input'),svg=q('svg');
+const r=z=>Math.sqrt(1+z*z/3);
+function draw(){
+ const z=+slider.value,y=100-24*z;
+ let html='<path d="M8 '+y+'H332" stroke="#3f5676" stroke-dasharray="4 4"/>';
+ for(const [x,fn,color] of [[85,()=>2,'#00776b'],[255,r,'#b64b0e']]){
+   const w=24*fn(z),side=[];
+   for(let i=-60;i<=60;i++)side.push([24*fn(i/20),100-24*i/20]);
+   const contour=side.map(([u,v])=>[x-u,v]).concat(side.reverse().map(([u,v])=>[x+u,v]));
+   html+='<g stroke="'+color+'" stroke-width="2" fill="'+color+'" fill-opacity=".09"><polygon points="'+contour.join(' ')+'"/>';
+   for(const h of [28,172])html+='<ellipse cx="'+x+'" cy="'+h+'" rx="48" ry="10"/>';
+   html+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+w/4.8+'" stroke-width="3" fill-opacity=".32"/>';
+   html+='<circle cx="'+x+'" cy="255" r="48" fill="none" stroke-dasharray="3 4" opacity=".45"/><circle cx="'+x+'" cy="255" r="'+w+'" stroke-width="3"/><path d="M'+x+' 255h'+w+'"/></g>';
+ }
+ svg.innerHTML=html+'<text x="170" y="202" text-anchor="middle" fill="#28454c" font-size="15">위에서 본 단면</text>';
+ q('label span').textContent=z;
+ for(const b of root.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',+b.dataset.z===z);
+ const info='반지름 · 왼쪽 2, 오른쪽 '+(Number.isInteger(r(z))?r(z):'약 '+r(z).toFixed(2));
+ q('output').textContent=info;
+ root.dataset.observation='높이 '+z+'에서 자른 원의 '+info;
+ svg.setAttribute('aria-label',root.dataset.observation);
+}
+for(const b of root.querySelectorAll('[data-z]'))b.onclick=()=>{slider.value=b.dataset.z;draw()};
+slider.oninput=draw;draw();
+})();
+</script>
