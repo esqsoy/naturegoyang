@@ -4,7 +4,7 @@
 
 ## 읽는 순서
 
-AGENTS.md → [PRINCIPLES](PRINCIPLES.md)(결정과 그 이유) → [HANDOFF](HANDOFF.md)(지금 상태·대기 중인 일) → [WORK_LOG](WORK_LOG.md)(경위) → [DEPLOYMENT](DEPLOYMENT.md)(실제 공개된 것). 시리즈 공통 원칙은 tangogoyang PRINCIPLES 0절과 palagoyang goyang-common/에 있다.
+AGENTS.md → [COLLAB](COLLAB.md)(두 팀이 같이 일하는 법, 26.12.08) → [PRINCIPLES](PRINCIPLES.md)(결정과 그 이유) → [HANDOFF](HANDOFF.md)(지금 상태·대기 중인 일) → [WORK_LOG](WORK_LOG.md)(경위) → [DEPLOYMENT](DEPLOYMENT.md)(실제 공개된 것). 시리즈 공통 원칙은 tangogoyang PRINCIPLES 0절과 palagoyang goyang-common/에 있다.
 
 ## 대화
 
