@@ -142,7 +142,7 @@ button.tile:hover{transform:translateY(-1px); border-color:var(--dc)}
 
 /* today */
 .today-grid{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start}
-.col{display:grid; gap:20px; min-width:0}
+.col{display:grid; grid-template-columns:minmax(0,1fr); gap:20px; min-width:0} /* 열 너비를 칸에 묶는다: 없으면 학습 순서 띠(nowrap)가 열을 600 px로 늘려 390 px 화면의 홈이 넘쳤다(26.12.09) */
 @media (max-width:920px){ .today-grid{grid-template-columns:minmax(0,1fr)} }
 .step-h{display:flex; align-items:center; gap:10px; margin-bottom:16px}
 .step-h h2{font:700 18px/1.2 var(--font-ui); margin:0}
@@ -415,6 +415,7 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math; font-s
 .rd-bar .seg.chk{flex:0 0 14px}
 .rd-bar .seg.chk::before{left:2px; right:2px; top:4px; height:10px; border-radius:2px; transform:rotate(45deg) scale(.75)}
 .rd-bar .seg.chk.ok::before{background:var(--good)}
+@media (max-width:600px){ .rd-bar{flex-wrap:wrap; gap:4px 2px} } /* 좁은 화면에서 쪽이 많으면(1번 88쪽: 간격 261 px + 점검 칸 224 px) 띠가 화면 밖으로 나가 쪽 전체가 559 px로 넘쳤다. 두 줄로 접는다(26.12.09) */
 .graph{margin:18px 0}
 .g-svg .g-readout{display:none}
 @media(max-width:720px){
@@ -1110,8 +1111,10 @@ function applyCardReview(m,id,g){
 const MIS_GAPS=[1,3,7], MIS_MAX=10;
 const misDay=m=>m.d??(dnum(m.t)+MIS_GAPS[0]);
 function dueMistakes(){ const t=dnum(); return S.mistakes.items.filter(m=>NODE[m.n]&&!m.ok&&misDay(m)<=t); }
-function logMistake(nid, q, a, c, why){
-  S.mistakes.items.unshift({id:Math.random().toString(36).slice(2,10), n:nid, q:String(q).slice(0,500), a:String(a??'').slice(0,400), c:String(c??'').slice(0,500), why:String(why??'').slice(0,700), t:Date.now(), d:dnum()+MIS_GAPS[0], k:0});
+/* mc: 객관식이면 {o:보기(그때 섞인 순서), ai:정답 번호, pi:고른 번호}. 오답 다시 보기에서 보기를 다시 보여 준다(26.12.09 협업 팀 플레이 '객관식 복습에 선택지가 없다') */
+function logMistake(nid, q, a, c, why, mc){
+  const opt=mc&&Array.isArray(mc.o)?{o:mc.o.slice(0,6).map(x=>String(x).slice(0,200)), ai:mc.ai, pi:mc.pi}:{};
+  S.mistakes.items.unshift({id:Math.random().toString(36).slice(2,10), n:nid, q:String(q).slice(0,500), a:String(a??'').slice(0,400), c:String(c??'').slice(0,500), why:String(why??'').slice(0,700), t:Date.now(), d:dnum()+MIS_GAPS[0], k:0, ...opt});
   if(S.mistakes.items.length>100) S.mistakes.items.length=100;
   // a document holds at most 256 KiB and Korean takes 3 bytes a letter: drop the oldest past ~200 KB
   while(S.mistakes.items.length>1&&new TextEncoder().encode(JSON.stringify(S.mistakes)).length>200000) S.mistakes.items.pop();
@@ -3421,10 +3424,12 @@ function mreviewView(){
   const head=`<div class="study-top"><button type="button" class="btn ghost sm" data-act="back">← ${backLabel()}</button></div><header class="pagehead"><div><p class="eyebrow">간격 반복 · 오답 노트</p><h1>오답 다시 보기</h1><p class="lede">전에 틀린 문제야. 먼저 답을 떠올리고(써 봐도 돼), 정답을 보고 솔직하게 채점해. 세 번 이어 맞히면 졸업이야.</p></div></header>`;
   if(!mr) return head;
   while(mr.i<mr.queue.length&&!S.mistakes.items.some(x=>x.id===mr.queue[mr.i])) mr.i++;
-  if(mr.i>=mr.queue.length) return head+`<div class="res card"><p class="eyebrow">오답 다시 보기 끝</p><p class="res-score">${mr.ok}<small> / ${mr.total} 맞힘</small></p>
-    <p class="hint">또 틀린 문제는 내일 다시 나와. 맞힌 문제는 3일, 7일 뒤에 한 번씩 더 나오고 그다음 졸업이야.</p>
+  if(mr.i>=mr.queue.length){ const left=mr.queue.map(id=>S.mistakes.items.find(x=>x.id===id)).filter(x=>x&&!x.ok), bad=left.filter(x=>!x.k).length;
+    return head+`<div class="res card"><p class="eyebrow">오답 다시 보기 끝</p><p class="res-score">${mr.ok}<small> / ${mr.total} 맞힘</small></p>
+    ${mr.grad?`<p class="hint">${mr.grad}문제가 세 번 이어 맞혀 졸업했어. 다시 나오지 않고 오답 노트에는 남아.</p>`:''}
+    ${left.length?`<p class="hint">${bad?'또 틀린 문제는 내일 다시 나와. ':''}${left.length>bad?'맞힌 문제는 정해진 날(3일, 7일 뒤)에 한 번씩 더 나오고, 세 번 이어 맞히면 졸업이야.':''}</p>`:''}
     <p class="hint">다음: ${esc(nextLabel())}</p>
-    <div class="row"><button type="button" class="btn primary" data-act="next">이어하기 →</button><button type="button" class="btn" data-act="nav" data-view="today">오늘로</button></div></div>`;
+    <div class="row"><button type="button" class="btn primary" data-act="next">이어하기 →</button><button type="button" class="btn" data-act="nav" data-view="today">오늘로</button></div></div>`; }
   const m=S.mistakes.items.find(x=>x.id===mr.queue[mr.i]), n=NODE[m.n];
   const pct=mr.total?mr.i/mr.total*100:0;
   const body=!mr.revealed
@@ -3432,12 +3437,16 @@ function mreviewView(){
     : `<div class="cb-a">${mr.typed?`<p class="cb-typed">지금 쓴 답: ${esc(mr.typed)}</p>`:''}<div class="mis" style="border-top:0;padding-top:0"><dl><dt>전에 쓴 답</dt><dd class="bad">${inl(m.a)}</dd><dt>정답</dt><dd class="good">${inl(m.c)}</dd></dl></div>${m.why?`<details open><summary>해설</summary><div class="md">${md(m.why)}</div></details>`:''}</div>
       <div class="grades" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" class="btn g1" data-act="mr-grade" data-v="0">또 틀렸어</button><button type="button" class="btn" data-act="mr-grade" data-v="1">맞혔어</button></div>`;
   return head+`<div class="cards-wrap"><div class="cprog"><span>진행</span><span class="dbar"><i class="s" style="width:${pct}%"></i></span><span class="mono">${mr.i} / ${mr.total}</span></div>
-    <div class="cardbox" style="--dc:var(${DOM[n.d].c})"><div class="cb-meta">${chip(n)}<span class="cb-count">${fmtDate(m.t)}에 틀림</span></div><div class="cb-q md">${md(m.q)}</div>${body}</div></div>`;
+    <div class="cardbox" style="--dc:var(${DOM[n.d].c})"><div class="cb-meta">${chip(n)}<span class="cb-count">${fmtDate(m.t)}에 틀림</span></div><div class="cb-q md">${md(m.q)}</div>${misChoices(m,mr.revealed)}${body}</div></div>`;
+}
+function misChoices(m, rev){
+  if(!Array.isArray(m.o)||!m.o.length) return '';
+  return `<div class="choices" style="margin:10px 0 14px">${m.o.map((c,i)=>`<div class="choice${rev&&i===m.ai?' is-right':rev&&i===m.pi?' is-wrong':''}" style="cursor:default"><span class="mk">${MARKS[i]||i+1}</span><span>${inl(c)}</span></div>`).join('')}</div>`;
 }
 function misGrade(ok){
   const mr=UI.mr, m=mr&&S.mistakes.items.find(x=>x.id===mr.queue[mr.i]);
   if(m){
-    if(ok){ m.k=(m.k||0)+1; if(m.k>=MIS_GAPS.length) m.ok=true; else m.d=dnum()+MIS_GAPS[m.k]; mr.ok++; }
+    if(ok){ m.k=(m.k||0)+1; if(m.k>=MIS_GAPS.length){ m.ok=true; mr.grad=(mr.grad||0)+1; } else m.d=dnum()+MIS_GAPS[m.k]; mr.ok++; }
     else { m.k=0; m.d=dnum()+MIS_GAPS[0]; }
     bump('q'); save('mistakes'); save('stats');
   }
@@ -3780,7 +3789,7 @@ function reviewAnswer(correct, sure, val){
   if(!correct){
     const a=it.type==='mcq'?`${MARKS[r.choice]} ${it.choices[r.choice]}`:`${val} ${it.unit}`;
     const c=it.type==='mcq'?`${MARKS[it.answer]} ${it.choices[it.answer]}`:`${fmtNum(it.answer)} ${it.unit}`;
-    logMistake(it.id,it.q,a,c,it.why);
+    logMistake(it.id,it.q,a,c,it.why,it.type==='mcq'?{o:it.choices,ai:it.answer,pi:r.choice}:null);
   }
   save('progress'); save('stats'); render(); if(!correct) focusCopy();
 }
@@ -4342,7 +4351,7 @@ function bkPanel(sv,B,bar,rule){
   else if(P.phase==='judging') stage=busy('판정하는 중',P.t0,'bk-stop','두 풀이를 다시 따져 보는 중이야.');
   else if(P.phase==='checking') stage=busy('책 답과 같은 답인지 보는 중',P.t0,'bk-stop');
   else if(P.phase==='confirm') stage=`<div class="note bk-read"><p class="label">Claude가 읽은 문제</p><div class="md">${md(P.solve.read)}</div>${P.solve.conf<0.5?'<p class="bad">Claude가 문제를 확실히 읽지 못했대. 사진을 다시 찍는 게 좋아.</p>':''}<p>맞게 읽었어? 맞아야 채점해.</p><div class="row"><button type="button" class="btn primary" data-act="bk-read-ok">맞아, 채점해</button><button type="button" class="btn" data-act="bk-read-no">아니야, 다시 올릴게</button></div></div>`;
-  else if(P.phase==='bookans') stage=`<form id="bk-book-form" class="note bk-field"><p class="muted">네 답은 잠갔어: <b>${esc(P.ans)}</b></p><label class="label" for="bk-bookans">책 뒤의 답을 그대로 적어</label><input id="bk-bookans" autocomplete="off" spellcheck="false"><div class="row"><button type="submit" class="btn primary">견주기</button><button type="button" class="btn ghost" data-act="bk-to-claude">책 답이 없어 → Claude에게</button></div></form>`;
+  else if(P.phase==='bookans') stage=`<form id="bk-book-form" class="note bk-field"><p class="muted">네 답은 잠갔어: <b>${esc(P.ans)}</b></p><label class="label" for="bk-bookans">책 뒤의 답을 빠짐없이 그대로 적어(물음이 여럿이면 모두)</label><input id="bk-bookans" autocomplete="off" spellcheck="false"><div class="row"><button type="submit" class="btn primary">견주기</button><button type="button" class="btn ghost" data-act="bk-to-claude">책 답이 없어 → Claude에게</button></div></form>`;
   else if(P.phase==='done'){
     const V=P.verdict, cls=V.v==='correct'?'good':V.v==='wrong'?'bad':'warn';
     const what={solo:'혼자 풂으로 셌어.', self:'맞혔지만 바로 세지 않아. 내일 도움 없이 풀이까지 내서 다시 풀어.', help:'도움을 받았으니 바로 세지 않아. 내일 도움 없이 풀이까지 내서 다시 풀어.', wrong:'고쳐서 다시 낼 수 있어. 고쳐 맞히면 스스로 고침이고 내일 다시 풀어. 넘어가면 내일 다시 나와.', hold:'보류는 숙달을 막아. 내일 다시 나오니 그때 도움 없이 풀이까지 내서 풀어. 지금 사진을 또렷이 다시 찍어 재판정하거나 책 답과 맞춰 봐도 돼.'}[V.s]||'';
@@ -4425,7 +4434,7 @@ document.addEventListener('click',e=>{
     case 'q-pick': { const q=sv.quiz; (q.res[q.i] ||= {}).pick=+el.dataset.i; render(); break; }
     case 'q-submit': { const q=sv.quiz, it=q.items[q.i], r=(q.res[q.i] ||= {}); if(r.pick==null) break;
       r.choice=r.pick; r.score=r.choice===it.answer?1:0; r.done=true;
-      if(!r.score) logMistake(sv.id,it.q,`${MARKS[r.choice]} ${it.choices[r.choice]}`,`${MARKS[it.answer]} ${it.choices[it.answer]}`,it.why);
+      if(!r.score) logMistake(sv.id,it.q,`${MARKS[r.choice]} ${it.choices[r.choice]}`,`${MARKS[it.answer]} ${it.choices[it.answer]}`,it.why,{o:it.choices,ai:it.answer,pi:r.choice});
       render(); if(!r.score) focusCopy(); break; }
     case 'q-void': { const q=sv.quiz, r=q.res[q.i]; if(!r) break; r.void=true;
       // 은행 문제를 빼면 고칠 점으로 남겨 Claude가 은행을 고치게 한다
