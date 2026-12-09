@@ -474,7 +474,9 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math; font-s
 .toc-s{font-size:12px; color:var(--ink-3)}
 .rd-body{flex:1;min-width:0;max-width:100%}
 .rd-body:not(:has(.unit-examples)){overflow-x:auto}
-.rd-body .md .katex{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto}
+/* 인라인 수식은 글줄처럼 둬서 KaTeX가 = 와 + 뒤에서 줄을 바꾸게 한다. 그래도 화면보다 긴 수식만 fitMath()가 k-wide를 달아 제 줄에서 가로로 넘긴다.
+   (모든 수식을 inline-block+overflow로 두면 분수 182개에 세로 스크롤바가 생기고 접히던 수식도 갇혔다, 26.12.09) */
+.rd-body .md .katex.k-wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0;margin:.15em 0}
 .rd-body .md .math-block .katex{display:block}
 .rd-sub{font:700 calc(17.5px * var(--fs))/1.45 var(--font-ui); margin:0 0 14px}
 .rd-check .cb-q{font-size:calc(19px * var(--fs)); margin:10px 0 18px}
@@ -2784,7 +2786,7 @@ function paintLesson(){
   const el=$('#lesson-pane'); if(!(el&&UI.view==='study'&&UI.study?.step==='lesson')) return;
   const focusTyped=document.activeElement?.id==='chk-typed', focusCf=document.activeElement?.classList?.contains('cf-in')?document.activeElement.dataset.k:null;
   el.innerHTML=lessonPane(UI.study,NODE[UI.study.id]);
-  mountExamples();
+  mountExamples(); fitMath();
   if(focusCf){ const t=[...document.querySelectorAll('.cf-in')].find(x=>x.dataset.k===focusCf); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); } }
   if(focusTyped){ const t=$('#chk-typed'); if(t){ t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length); } }
 }
@@ -3516,7 +3518,7 @@ function render(){
   const main=$('#main');
   main.className='view-'+UI.view;
   main.innerHTML=VIEWS[UI.view]();
-  mountExamples();
+  mountExamples(); fitMath();
   renderDrawer();
   if(UI.view==='map') requestAnimationFrame(drawLinks);
 }
@@ -4578,7 +4580,17 @@ document.addEventListener('input',e=>{
   if(e.target.classList?.contains('copy-in')){ const f=e.target.form; if(f) f.classList.toggle('ok',sameKey(e.target.value,f.dataset.key)); }
 });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(ROUTES.includes(h)&&h!==UI.view){ UI.view=h; render(); } });
-let rsT; window.addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if(UI.view==='map') drawLinks(); },120); });
+let rsT; window.addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if(UI.view==='map') drawLinks(); fitMath(); },120); });
+/* 읽기 본문의 인라인 수식 가운데 줄을 바꿔도 칸보다 긴 것만 제 줄에서 가로로 넘긴다 */
+function fitMath(){
+  for(const body of document.querySelectorAll('.rd-body')){
+    const ks=[...body.querySelectorAll('.md .katex')].filter(k=>!k.closest('.katex-display,.math-block'));
+    if(!ks.length) continue;
+    for(const k of ks) k.classList.remove('k-wide');
+    const R=body.getBoundingClientRect().right+1;
+    for(const k of ks) if(k.getBoundingClientRect().right>R) k.classList.add('k-wide');
+  }
+}
 setInterval(()=>{ document.querySelectorAll('[data-t0]').forEach(el=>{ const o=el.querySelector('.el'); if(o) o.textContent=Math.max(0,Math.round((Date.now()-(+el.dataset.t0))/1000))+'초'; }); },1000);
 
 { const h=location.hash.slice(1); if(ROUTES.includes(h)) UI.view=h; }
