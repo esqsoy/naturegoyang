@@ -1021,7 +1021,7 @@ function nextAction(){
   if(l&&l.how==='new'){ const k=ideaDue(); if(k) return {kind:'idea', k}; } // 큰 개념 잇기는 단원을 마치고 새 단원을 열기 직전에만
   return l?{kind:'unit', unit:l.n, how:l.how}:{kind:'done'};
 }
-const phaseName=id=>{ const r=rec(id)||{}; return r.qp&&!bookDone(id)?'교재':r.cd?'확인':(r.rd||r.lv)?'암기':'설명'; };
+const phaseName=id=>{ const r=rec(id)||{}; return r.qp&&!bookDone(id)?'교재':r.cd?'확인':(r.rd||r.lv||r.sk)?'암기':'설명'; };
 function nextLabel(){ const a=nextAction(); return a.kind==='cards'?`카드 복습 ${a.count}장`:a.kind==='review'?`응용 복습 ${a.count}개`:a.kind==='book'?`다시 풀 교재 문제 ${a.count}개`:a.kind==='mix'?`섞어 풀기 ${a.count}문제`:a.kind==='mistakes'?`오답 다시 보기 ${a.count}문제`:a.kind==='idea'?`큰 개념 잇기 · ${IDEAS[a.k].name}`:a.kind==='tiermap'?`${a.t}단계 돌아보기 · 주기율표`:a.kind==='unit'?`${a.unit.no}번 · ${a.unit.t}${a.how==='repair'?' 다시 확인':''}`:'남은 단원 없음'; }
 function runNext(){
   UI.ideaFlow=null; UI.tierFlow=null;
@@ -1033,7 +1033,7 @@ function runNext(){
   else if(a.kind==='idea'){ go('ideas'); UI.ideaFlow=a.k; runIdea(a.k); }
   else if(a.kind==='tiermap'){ (S.stats.tiers ||= []).push(a.t); save('stats'); UI.sel=null; UI.filter='all'; UI.tierFlow=a.t; go('map'); }
   else if(a.kind==='mix') openMix();
-  else if(a.kind==='unit') openStudy(a.unit.id,'learn');
+  else if(a.kind==='unit'){ const r=rec(a.unit.id)||{}; openStudy(a.unit.id, r.sk&&!r.rd&&!r.cd?'test':'learn'); } // 설명을 건너뛰고 암기하던 단원은 새로고침 뒤에도 암기로(26.12.09 협업 팀 플레이)
   else { go('today'); toast(`${TOTAL}개 단원을 모두 숙달했어.`); }
 }
 function bump(k,v=1){ const d=(S.stats.days[dayKey()] ||= {}); d[k]=(d[k]||0)+v; }
@@ -3545,6 +3545,7 @@ async function openStudy(id, mode, want){
   const step=want||(mode==='test'?'cards':r0.s==='shaky'?'quiz':known(id)?'lesson':r0.qp&&!bookDone(id)?'book':r0.cd?'quiz':(r0.rd||r0.lv)?'cards':'lesson');
   const sv=UI.study={id, mode, step, lesson:{md:'',state:'idle'}, cards:null, quiz:null, result:null, chat:[], chatBusy:false};
   if(!known(id)&&rec(id)?.s!=='learning'){ ensure(id).s='learning'; save('progress'); }
+  if(mode==='test'&&!known(id)&&!r0.sk){ ensure(id).sk=1; save('progress'); } // 설명 건너뛰기를 골랐다는 표시(이어하기가 암기로 돌아오게)
   render(); window.scrollTo(0,0);
   await READY; if(UI.study!==sv) return;
   loadFixes(sv);
