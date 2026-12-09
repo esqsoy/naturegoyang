@@ -436,9 +436,10 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math; font-s
 .g-pt.open{fill:var(--surface-2); stroke:var(--gc); stroke-width:2.2}
 .g-lb{fill:var(--gc); font:600 13px var(--font-ui); paint-order:stroke; stroke:var(--surface-2); stroke-width:4px; stroke-linejoin:round}
 .g-ctl{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:10px}
-.g-sl{display:flex; align-items:center; gap:8px; font:600 13.5px var(--font-ui); color:var(--ink-2)}
-.g-sl input[type=range]{width:min(220px,46vw); accent-color:var(--d-p)}
-.g-sl output{font:500 13px var(--font-mono); min-width:3.2em; color:var(--ink)}
+.g-sl{display:flex; max-width:100%; min-width:0; align-items:center; gap:8px; font:600 13.5px var(--font-ui); color:var(--ink-2)}
+.g-sl span{min-width:0; overflow-wrap:anywhere}
+.g-sl input[type=range]{width:min(220px,46vw); min-width:80px; accent-color:var(--d-p)}
+.g-sl output{flex:none; font:500 13px var(--font-mono); min-width:3.2em; color:var(--ink)}
 .graph figcaption{margin-top:8px; font:13.5px/1.55 var(--font-ui); color:var(--ink-2)}
 .g-photo img{display:block; width:100%; height:auto; max-height:480px; object-fit:contain; background:var(--surface-2); border:1px solid var(--line-2); border-radius:8px}
 .g-credit{display:block; margin-top:3px; font:12px/1.45 var(--font-ui); color:var(--ink-3)}

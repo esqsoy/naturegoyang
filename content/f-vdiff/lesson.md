@@ -77,7 +77,7 @@ pt X(pi/2) Y(pi/2) c1 | P
 pt X(pi/2+dt) Y(pi/2+dt) c2 | Q
 text 3.2+0*(X(pi/2+dt)-X(pi/2))/dt 0.65 c2 | Δr/Δt = ({(X(pi/2+dt)-X(pi/2))/dt}, {(Y(pi/2+dt)-Y(pi/2))/dt})
 text 3.2 0.25 c3 | r′(π/2) = (1, 1)
-cap 주황 점선은 변위 $\Delta\vec r=\vec r(\frac\pi2+\Delta t)-\vec r(\frac\pi2)$, 주황 화살표는 그것을 $\Delta t$로 나눈 $\frac{\Delta\vec r}{\Delta t}$, 초록 점선은 $\vec r\,'(\frac\pi2)=(1,\ 1)$이다. $\Delta t$가 양쪽에서 0에 가까워지면 주황 화살표가 초록 화살표에 포개진다. $\Delta t<0$이면 $\Delta\vec r$는 뒤를 향하지만 음수로 나누므로 $\frac{\Delta\vec r}{\Delta t}$는 여전히 운동하는 쪽을 향한다. $\Delta t=0$이면 나눌 수 없어 사라진다.
+cap 주황 점선은 변위 $\Delta\vec r=\vec r(\frac\pi2+\Delta t)-\vec r(\frac\pi2)$, 주황 화살표는 그것을 $\Delta t$로 나눈 $\frac{\Delta\vec r}{\Delta t}$, 초록 점선은 ${\vec r}'(\frac\pi2)=(1,\ 1)$이다. $\Delta t$가 양쪽에서 0에 가까워지면 주황 화살표가 초록 화살표에 포개진다. $\Delta t<0$이면 $\Delta\vec r$는 뒤를 향하지만 음수로 나누므로 $\frac{\Delta\vec r}{\Delta t}$는 여전히 운동하는 쪽을 향한다. $\Delta t=0$이면 나눌 수 없어 사라진다.
 ```
 
 #### 통상
@@ -86,13 +86,13 @@ cap 주황 점선은 변위 $\Delta\vec r=\vec r(\frac\pi2+\Delta t)-\vec r(\fra
 
 $$\lim_{t\to t_0}\vec r(t)=\Bigl(\lim_{t\to t_0}f(t),\ \lim_{t\to t_0}g(t),\ \lim_{t\to t_0}h(t)\Bigr)$$
 
-$\vec r$의 도함수 $\vec r\,'$는 아래 극한이 존재하는 $t$마다 그 극한값을 짝지은 벡터 함수이고, 이 극한이 존재하는 $t$에서 $\vec r$는 미분가능하다. 그것은 성분 함수가 모두 $t$에서 미분가능한 것과 같다.
+$\vec r$의 도함수 ${\vec r}'$는 아래 극한이 존재하는 $t$마다 그 극한값을 짝지은 벡터 함수이고, 이 극한이 존재하는 $t$에서 $\vec r$는 미분가능하다. 그것은 성분 함수가 모두 $t$에서 미분가능한 것과 같다.
 
-$$\vec r\,'(t)=\frac{d\vec r}{dt}=\lim_{\Delta t\to0}\frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t}=(f'(t),\ g'(t),\ h'(t))$$
+$${\vec r}'(t)=\frac{d\vec r}{dt}=\lim_{\Delta t\to0}\frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t}=(f'(t),\ g'(t),\ h'(t))$$
 
-**접선 벡터**(接線vector, tangent vector)는 $\vec r\,'(t_0)\neq\vec 0$일 때의 $\vec r\,'(t_0)$이다. 점 $\vec r(t_0)$을 지나고 접선 벡터에 평행한 직선이 그 점에서 곡선의 접선이다.
+**접선 벡터**(接線vector, tangent vector)는 ${\vec r}'(t_0)\neq\vec 0$일 때의 ${\vec r}'(t_0)$이다. 점 $\vec r(t_0)$을 지나고 접선 벡터에 평행한 직선이 그 점에서 곡선의 접선이다.
 
-$\vec r(t)$가 움직이는 점의 위치일 때, **속도 벡터**(速度vector, velocity vector)는 위치벡터의 시간에 대한 도함수 $\vec v=\vec r\,'$이다. **가속도 벡터**(加速度vector, acceleration vector)는 속도 벡터의 시간에 대한 도함수 $\vec a=\vec v\,'=\vec r\,''$이다. 속력은 속도 벡터의 크기 $|\vec v|$이고, $\vec v\neq\vec 0$이면 운동 방향은 단위벡터 $\frac{\vec v}{|\vec v|}$이다.
+$\vec r(t)$가 움직이는 점의 위치일 때, **속도 벡터**(速度vector, velocity vector)는 위치벡터의 시간에 대한 도함수 $\vec v={\vec r}'$이다. **가속도 벡터**(加速度vector, acceleration vector)는 속도 벡터의 시간에 대한 도함수 $\vec a={\vec v}'={\vec r}''$이다. 속력은 속도 벡터의 크기 $|\vec v|$이고, $\vec v\neq\vec 0$이면 운동 방향은 단위벡터 $\frac{\vec v}{|\vec v|}$이다.
 
 $$\vec v=\frac{d\vec r}{dt},\qquad \vec a=\frac{d\vec v}{dt}=\frac{d^2\vec r}{dt^2},\qquad \vec v=|\vec v|\,\frac{\vec v}{|\vec v|}$$
 
@@ -124,13 +124,13 @@ $$|f(t)-L_1|\le|\vec r(t)-\vec L|\le|f(t)-L_1|+|g(t)-L_2|+|h(t)-L_3|$$
 
 그래서 벡터 함수의 극한은 성분의 극한이 모두 있을 때, 그때에만 있고, 벡터 함수도 미분가능하면 연속이다. 미분 법칙도 성분마다 실수 함수의 법칙을 써서 얻는다. 상수 벡터의 도함수는 $\vec 0$이고, 합·차의 도함수는 도함수의 합·차이다. $\vec u$, $\vec w$가 미분가능한 벡터 함수, $c$가 상수, $\varphi$가 미분가능한 스칼라 함수이면 다음이 성립한다. 벡터곱의 법칙은 [[f-space|#]]의 벡터곱이 있어야 쓴다.
 
-$$(c\vec u)'=c\,\vec u\,',\qquad(\varphi\vec u)'=\varphi'\vec u+\varphi\,\vec u\,',\qquad(\vec u\cdot\vec w)'=\vec u\,'\cdot\vec w+\vec u\cdot\vec w\,'$$
+$$(c\vec u)'=c\,{\vec u}',\qquad(\varphi\vec u)'=\varphi'\vec u+\varphi\,{\vec u}',\qquad(\vec u\cdot\vec w)'={\vec u}'\cdot\vec w+\vec u\cdot{\vec w}'$$
 
-$$\frac{d}{dt}\vec u(\varphi(t))=\varphi'(t)\,\vec u\,'(\varphi(t))$$
+$$\frac{d}{dt}\vec u(\varphi(t))=\varphi'(t)\,{\vec u}'(\varphi(t))$$
 
-크기가 일정한 미분가능한 벡터 함수는 그 도함수와 수직이다. $\vec r\cdot\vec r=c^2$을 미분하면 $2\,\vec r\cdot\vec r\,'=0$이기 때문이다(거꾸로 한 구간에서 늘 $\vec r\cdot\vec r\,'=0$이면 $|\vec r|$는 그 구간에서 일정하다). 그래서 원점이 중심인 원 위의 운동에서는 $\vec v\perp\vec r$이고, 속력이 일정한 운동에서는 $\vec a\perp\vec v$이다.
+크기가 일정한 미분가능한 벡터 함수는 그 도함수와 수직이다. $\vec r\cdot\vec r=c^2$을 미분하면 $2\,\vec r\cdot{\vec r}'=0$이기 때문이다(거꾸로 한 구간에서 늘 $\vec r\cdot{\vec r}'=0$이면 $|\vec r|$는 그 구간에서 일정하다). 그래서 원점이 중심인 원 위의 운동에서는 $\vec v\perp\vec r$이고, 속력이 일정한 운동에서는 $\vec a\perp\vec v$이다.
 
-$\vec r\,'$이 연속이고 $\vec 0$이 되지 않으면 곡선은 매끄럽다(모서리나 뾰족한 점이 없다). $\vec r\,'=\vec 0$인 곳에서는 뾰족한 점이 생길 수 있다. 바퀴 점은 $\vec v=(1-\cos t,\ \sin t)$가 땅에 닿는 $t=0,\ 2\pi$에서 $\vec 0$이고, 그 자리에서 경로가 뾰족하다.
+${\vec r}'$이 연속이고 $\vec 0$이 되지 않으면 곡선은 매끄럽다(모서리나 뾰족한 점이 없다). ${\vec r}'=\vec 0$인 곳에서는 뾰족한 점이 생길 수 있다. 바퀴 점은 $\vec v=(1-\cos t,\ \sin t)$가 땅에 닿는 $t=0,\ 2\pi$에서 $\vec 0$이고, 그 자리에서 경로가 뾰족하다.
 
 #### 점검
 **Q.** $\vec r(t)=(t^2,\ t^3)$일 때 $t=1$에서의 속도 벡터, 속력, 가속도 벡터는?
@@ -144,7 +144,7 @@ $\vec r\,'$이 연속이고 $\vec 0$이 되지 않으면 곡선은 매끄럽다(
 
 #### 통상
 
-구간 $I$의 모든 점에서 $\vec R\,'(t)=\vec r(t)$인 벡터 함수 $\vec R$를 $I$에서 $\vec r$의 역도함수라 한다([[f-optim|#]]의 역도함수를 벡터로 넓힌 것). 부정적분 $\int\vec r(t)\,dt$는 $\vec r$의 역도함수 전체이다. 성분마다 역도함수를 구하고 끝에 상수 벡터(성분이 모두 상수인 벡터) $\vec C$ 하나를 더한다. 정적분은 성분마다 정의하며 결과는 벡터 하나이다. $\vec r$가 $[a,b]$에서 연속이면 미적분의 기본 정리([[f-rate|#]])도 성분마다 성립한다.
+구간 $I$의 모든 점에서 ${\vec R}'(t)=\vec r(t)$인 벡터 함수 $\vec R$를 $I$에서 $\vec r$의 역도함수라 한다([[f-optim|#]]의 역도함수를 벡터로 넓힌 것). 부정적분 $\int\vec r(t)\,dt$는 $\vec r$의 역도함수 전체이다. 성분마다 역도함수를 구하고 끝에 상수 벡터(성분이 모두 상수인 벡터) $\vec C$ 하나를 더한다. 정적분은 성분마다 정의하며 결과는 벡터 하나이다. $\vec r$가 $[a,b]$에서 연속이면 미적분의 기본 정리([[f-rate|#]])도 성분마다 성립한다.
 
 $$\int\vec r(t)\,dt=\vec R(t)+\vec C$$
 
@@ -208,7 +208,7 @@ $\vec r(t)=(3\cos2t,\ 3\sin2t)$ m ($t$는 s)로 움직이는 점.
 ## 흔한 오개념
 
 - **오해:** 속력이 일정하면 가속도는 영벡터이다. → **사실:** 가속도는 속도 벡터의 변화율이라 방향만 바뀌어도 영벡터가 아니다. 반지름 $R$인 원을 $\vec r=(R\cos\omega t,\ R\sin\omega t)$로 돌면 가속도의 크기는 $R\omega^2$이고 중심을 향한다.
-- **오해:** 속력은 위치벡터의 크기 $|\vec r|$를 미분한 것이다. → **사실:** 속력은 $|\vec r\,'|$이다. 원점이 중심인 원 위의 운동에서 $|\vec r|$는 일정해 그 도함수가 0이지만 속력은 $R\omega$이다.
+- **오해:** 속력은 위치벡터의 크기 $|\vec r|$를 미분한 것이다. → **사실:** 속력은 $|{\vec r}'|$이다. 원점이 중심인 원 위의 운동에서 $|\vec r|$는 일정해 그 도함수가 0이지만 속력은 $R\omega$이다.
 - **오해:** 가속도 벡터는 운동 방향을 향한다. → **사실:** 가속도는 속도와 어떤 각도든 이룰 수 있다. 비스듬히 던진 공은 올라가는 동안에도 가속도가 아래를 향하고, 속력이 일정한 원운동에서는 속도에 수직이다.
 
 ## 연결
@@ -218,8 +218,8 @@ $\vec r(t)=(3\cos2t,\ 3\sin2t)$ m ($t$는 s)로 움직이는 점.
 ## 요약
 
 - 벡터 함수 $\vec r(t)=(f(t),\ g(t),\ h(t))$는 성분 함수로 정해진다. 매개변수 $t$를 소거하면 경로의 식을 얻고, 범위를 덧붙인다.
-- 극한·연속·도함수는 성분마다: $\vec r\,'(t)=\lim_{\Delta t\to0}\frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t}=(f',\ g',\ h')$. $\vec r\,'(t_0)\neq\vec 0$이면 접선 벡터이다.
-- $\vec v=\vec r\,'$, 속력 $=|\vec v|$, $\vec a=\vec v\,'=\vec r\,''$, $\vec v=|\vec v|\frac{\vec v}{|\vec v|}$.
+- 극한·연속·도함수는 성분마다: ${\vec r}'(t)=\lim_{\Delta t\to0}\frac{\vec r(t+\Delta t)-\vec r(t)}{\Delta t}=(f',\ g',\ h')$. ${\vec r}'(t_0)\neq\vec 0$이면 접선 벡터이다.
+- $\vec v={\vec r}'$, 속력 $=|\vec v|$, $\vec a={\vec v}'={\vec r}''$, $\vec v=|\vec v|\frac{\vec v}{|\vec v|}$.
 - 크기가 일정한 미분가능한 벡터 함수는 그 도함수와 수직이다. $\vec r=(R\cos\omega t,\ R\sin\omega t)$이면 속력 $R\omega$, $\vec a=-\omega^2\vec r$.
 - 적분도 성분마다 하고 상수 벡터 $\vec C$ 하나를 더한 뒤 처음 값으로 정한다. $\int_a^b\vec v\,dt$는 변위이다.
 - $\vec a$가 일정하면 $\vec v=\vec v_0+\vec a\,t$, $\vec r=\vec r_0+\vec v_0\,t+\frac12\vec a\,t^2$.
