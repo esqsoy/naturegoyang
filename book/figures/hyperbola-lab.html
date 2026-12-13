@@ -1,0 +1,45 @@
+<section class="hy-lab" id="hyperbola-lab" aria-label="역수 한 쌍으로 쌍곡선 그리기">
+<div class="hy-row"><button type="button" data-power="0">처음</button><button type="button" data-power="1">첫째 수 2</button><button type="button" data-swap>맞바꾸기</button></div>
+<label for="hyperbola-t"></label>
+<input id="hyperbola-t" type="range" min="-2" max="2" step="0.05" value="0">
+<svg viewBox="0 0 320 310" role="img"></svg>
+<output aria-live="polite"></output>
+<div class="hy-row"><button type="button" data-both aria-pressed="false">두 갈래 보기</button></div>
+<div class="hy-sub"></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('hyperbola-lab');
+ /* hyper-labs */
+ let both=false;
+ function draw(){
+   const t=control.value*Math.LN2,a=Math.exp(t),b=Math.exp(-t),x=(a+b)/2,y=(a-b)/2;
+   const X=v=>160+54*v,Y=v=>184-54*v,N=v=>26+67*v;
+   let s=line(26,33,294,33,grey,1.5)+line(N(a),33,N(b),33,violet,3);
+   s+=label(N(x),17,'가운데 '+fmt(x))+dot(N(b),33,violet,7)+dot(N(a),33,rust,5);
+   s+=line(N(x),24,N(x),42,dark,2)+label(26,56,0)+label(294,56,4);
+   for(let k=-2;k<=2;k++){
+     s+=line(X(k),Y(-2),X(k),Y(2),grid)+line(X(-2),Y(k),X(2),Y(k),grid);
+     if(k)s+=label(X(k)-(Math.abs(k)===1?k*14:0),Y(0)+(y<0?-8:19),k,dark)+label(149,Y(k)+5,k,dark,'end');
+   }
+   s+=line(31,184,288,184,dark)+line(160,68,160,298,dark)+label(302,190,'x')+label(174,73,'y');
+   const branch=(sign,c)=>path(Array.from({length:161},(_,i)=>{
+     const v=(i-80)/40;
+     return [X(sign*Math.hypot(1,v)),Y(v)];
+   }),c,3.5);
+   s+=branch(1,teal);
+   if(both)s+=branch(-1,violet);
+   s+=line(X(0),Y(y),X(x),Y(y),rust,1.8,'4 3')+line(X(x),Y(0),X(x),Y(y),rust,1.8,'4 3')+dot(X(x),Y(y),rust,7);
+   const pair='첫째 '+fmt(a)+' · 둘째 '+fmt(b);
+   $('label').textContent=pair;
+   $('.hy-sub').textContent='t ≈ '+fmt(t)+(both?' · x² − y² = 1':'');
+   const sign=Number.isInteger(Number(control.value))?' = ':' ≈ ';
+   show(s,'x'+sign+fmt(x)+' · y'+sign+fmt(y),pair);
+   $('[data-both]').setAttribute('aria-pressed',both);
+ }
+ for(const b of root.querySelectorAll('[data-power]'))b.onclick=()=>{control.value=b.dataset.power;draw()};
+ $('[data-swap]').onclick=()=>{control.value=-control.value;draw()};
+ $('[data-both]').onclick=()=>{both=!both;draw()};
+ control.oninput=draw;draw();
+})();
+</script>

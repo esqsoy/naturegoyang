@@ -1,0 +1,44 @@
+<section class="hy-lab" id="angle-lab" aria-label="높이에서 각 찾기">
+<div class="hy-row"><button type="button" data-arc="both">전체 원</button><button type="button" data-arc="right">오른쪽 반원</button></div>
+<svg viewBox="0 0 320 260" role="img" style="touch-action:none;cursor:ns-resize"></svg>
+<label for="angle-y">불빛의 높이 <span></span></label>
+<input type="range" min="-100" max="100" step="1" value="50" id="angle-y">
+<div class="hy-row"><button type="button" data-y="-50">−0.5</button><button type="button" data-y="50">0.5</button><button type="button" data-y="99">0.99</button><button type="button" data-y="100">1</button></div>
+<output aria-live="polite"></output>
+<div class="hy-sub"></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('angle-lab');
+ /* hyper-labs */
+ let mode='both';
+ function draw(){
+   const h=control.value/100,theta=Math.asin(h)*180/Math.PI,both=mode==='both';
+   const x=Math.sqrt(1-h*h)*100,y=130-100*h;
+   const rim=(sign,c)=>path(Array.from({length:121},(_,i)=>{
+     const a=i*Math.PI/120;
+     return [160+sign*100*Math.sin(a),130-100*Math.cos(a)];
+   }),c,4);
+   let s=line(36,130,282,130)+line(160,30,160,230)+rim(1,teal);
+   if(both)s+=rim(-1,violet);
+   s+=label(160,18,'1')+label(160,253,'−1')+label(273,153,'시작',dark,'start');
+   s+=line(22,y,266,y,rust,2,'6 3');
+   if(both&&x>0)s+=line(160,130,160-x,y,violet,2)+dot(160-x,y,violet,7);
+   s+=line(160,130,160+x,y,teal,2)+dot(160+x,y,teal,7)+dot(160,130,dark,3);
+   const deg=a=>fmt(a,2)+'°';
+   const result=both?(x?'두 점 · '+deg(h<0?180-theta:theta)+'와 '+deg(h<0?360+theta:180-theta):'한 점 · '+deg(h<0?270:90)):'주값 '+deg(theta);
+   $('label span').textContent=fmt(h);
+   $('.hy-sub').textContent=both?'0°에서 출발해 360° 직전까지 읽었어.':'−90°부터 90°까지 읽었어.';
+   show(s,result,'높이 '+fmt(h));press('data-arc',mode);press('data-y',control.value);
+ }
+ const move=e=>{
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   control.value=Math.round(130-p.y);draw();
+ };
+ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};
+ svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+ for(const b of root.querySelectorAll('[data-arc]'))b.onclick=()=>{mode=b.dataset.arc;draw()};
+ for(const b of root.querySelectorAll('[data-y]'))b.onclick=()=>{control.value=b.dataset.y;draw()};
+ control.oninput=draw;draw();
+})();
+</script>

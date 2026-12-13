@@ -1,0 +1,42 @@
+<section class="hy-lab" id="zoom-lab" aria-label="지수곡선과 접선 확대">
+<div class="hy-row"><button type="button" data-part="all">전체</button><button type="button" data-part="gap">접선과의 틈</button></div>
+<svg viewBox="0 0 320 268" role="img"></svg>
+<div class="hy-sub">오른쪽으로 간 거리 h</div>
+<div class="hy-row"><button type="button" data-h="1">1</button><button type="button" data-h="0.5">0.5</button><button type="button" data-h="0.1">0.1</button><button type="button" data-h="0.01">0.01</button><button type="button" data-h="0">0 대입</button></div>
+<output aria-live="polite"></output>
+<div class="hy-sub">가로와 세로를 같은 배율로 확대했어.</div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('zoom-lab');
+ /* hyper-labs */
+ let h=1,part='all';
+ function draw(){
+   const d=h||1,x=t=>69+116*t/d,y=v=>229-116*v/d;
+   const rise=Math.expm1(h),base=part==='all'?0:h;
+   let s=label(12,21,'높이',dark,'start')+label(305,21,h?fmt(1/h)+'배 확대':'출발점',dark,'end');
+   for(let i=0;i<=3;i++){
+     const v=i*d/2;
+     s+=line(x(0),y(v),x(1.6*d),y(v),grid)+label(62,y(v)+5,fmt(1+v),dark,'end');
+     s+=line(x(v),y(0),x(v),y(1.7*d),grid);
+   }
+   s+=line(69,229,294,229)+line(69,229,69,30)+label(69,253,0);
+   const range=Math.log1p((d===1?1.78:1.65)*d);
+   s+=line(69,229,x(1.57*d),y(1.57*d),violet,2.7,'6 4')+label(267,65,'접선',violet,'start');
+   s+=path(Array.from({length:101},(_,i)=>[x(i*range/100),y(Math.expm1(i*range/100))]),teal);
+   s+=label(140,20,'곡선',teal);
+   if(h){
+     s+=line(x(h),y(0),x(h),y(h),grey,1,'3 3')+line(x(h),y(base),x(h),y(rise),rust,5);
+     s+=dot(x(h),y(base),rust,3.5)+dot(x(h),y(rise),rust,3.5)+label(x(h),253,'h = '+fmt(h));
+     s+=label(200,Math.max(129,y((rise+base)/2)+6),'≈ '+fmt(rise-base,6),rust,'start');
+   }
+   s+=dot(69,229,teal);
+   const name=part==='all'?'전체':'틈';
+   show(s,h?name+' ÷ h ≈ '+fmt((rise-base)/h,5):'0 ÷ 0은 정의되지 않아.',name+' · h = '+h);
+   press('data-h',h);press('data-part',part);
+ }
+ for(const b of root.querySelectorAll('[data-h]'))b.onclick=()=>{h=Number(b.dataset.h);draw()};
+ for(const b of root.querySelectorAll('[data-part]'))b.onclick=()=>{part=b.dataset.part;draw()};
+ draw();
+})();
+</script>

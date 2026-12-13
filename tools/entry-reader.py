@@ -22,6 +22,9 @@ LESSONS = [
     (BOOK / 'sections.md', 'slices', '12 단면'),
     (BOOK / 'growth.md', 'growth', '13 변화율'),
     (BOOK / 'cooling.md', 'cooling', '14 냉각'),
+    (BOOK / 'zoom.md', 'zoom', '15 확대'),
+    (BOOK / 'angle.md', 'angle', '16 각'),
+    (BOOK / 'hyperbola.md', 'hyperbola', '17 쌍곡선'),
 ]
 
 STYLE = """
@@ -32,7 +35,7 @@ header{font-weight:700;letter-spacing:.04em}
 header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
 header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
@@ -40,6 +43,9 @@ main:not(:has(article:target)) nav a:first-child,
 main:has(#averages:target) nav a[href="#averages"],
 main:has(#count:target) nav a[href="#count"],
 main:has(#space:target) nav a[href="#space"],
+main:has(#zoom:target) nav a[href="#zoom"],
+main:has(#angle:target) nav a[href="#angle"],
+main:has(#hyperbola:target) nav a[href="#hyperbola"],
 main:has(#growth:target) nav a[href="#growth"],
 main:has(#cooling:target) nav a[href="#cooling"],
 main:has(#slices:target) nav a[href="#slices"],
@@ -93,9 +99,15 @@ def lesson(path, *, for_app=False):
     src = path.read_text(encoding='utf-8').split('### 집필 기록')[0]
     for block in re.split(r'\n\s*\n', src.strip()):
         image = re.fullmatch(r'!\[(.*?)\]\(([^)]+\.(?:svg|jpg))\)', block)
-        marker = re.fullmatch(r'<!-- (growth|cooling|space|slices|paper|averages|cone|count|cube|layers|time|sugar|frames)-lab -->', block)
+        marker = re.fullmatch(r'<!-- (zoom|angle|hyperbola|growth|cooling|space|slices|paper|averages|cone|count|cube|layers|time|sugar|frames)-lab -->', block)
         if marker:
-            yield (BOOK / f'figures/{marker[1]}-lab.html').read_text(encoding='utf-8')
+            widget = (BOOK / f'figures/{marker[1]}-lab.html').read_text(encoding='utf-8')
+            if '/* hyper-labs */' in widget:
+                common = BOOK / 'figures'
+                style = (common / 'hyper-labs.css').read_text(encoding='utf-8')
+                helpers = (common / 'hyper-labs.js').read_text(encoding='utf-8')
+                widget = '<style>' + style + '</style>' + widget.replace('/* hyper-labs */', helpers)
+            yield widget
         elif image:
             asset = (path.parent / image[2]).resolve(strict=True)
             if for_app and asset.parent == ROOT / 'app' / 'img':
@@ -148,7 +160,7 @@ def build():
 
 if __name__ == '__main__':
     html = '\n'.join(build()) + '\n'
-    if (html.count('<img ') != 8 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames','count','averages','cone','space','slices','growth','cooling')) or html.count('id="rulelab"') != 1
+    if (html.count('<img ') != 8 or any(html.count(f'id="{k}-lab"')!=1 for k in ('units','motion','cube','sugar','time','frames','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola')) or html.count('id="rulelab"') != 1
             or html.count('id="paper"') != 1 or '](' in html or html.count('<details>') != html.count('</details>')):
         raise ValueError('입문부 그림·링크·접기 확인 필요')
     (BOOK / 'reader.html').write_text(html, encoding='utf-8')

@@ -31,13 +31,14 @@ function inspect({id,md}){
       out.sliders++;
       if(k.getBoundingClientRect().right>k.parentElement.getBoundingClientRect().right+1||k.scrollWidth>k.clientWidth+1)out.err.push([i+1,'slider']);
     }
-    if(c.key==='slices'||c.key==='cooling'){
+    const goal={slices:3,cooling:3,angle:2,hyperbola:3}[c.key];
+    if(goal){
       out[c.key]=i+1;
-      if(objOfChunk(chunks)(chunks[i+1])!==3)out.err.push([i+1,c.key]);
+      if(objOfChunk(chunks)(chunks[i+1])!==goal)out.err.push([i+1,c.key]);
     }
   }
-  const expected={'f-space':'slices','f-expo':'cooling'}[id];
-  if(expected&&!out[expected])out.err.push(['missing',expected]);
+  const expected={'f-space':['slices'],'f-expo':['cooling'],'f-hyper':['angle','hyperbola']}[id]||[];
+  for(const key of expected)if(!out[key])out.err.push(['missing',key]);
   return out;
 }
 
@@ -54,6 +55,22 @@ function inspect({id,md}){
       await page.route(/^https?:/,r=>r.request().url().endsWith('/katex.min.js')?r.fulfill({path:math}):r.abort());
       await page.goto(pathToFileURL(file).href);
       await page.evaluate(async()=>{await READY;if(!window.katex)throw Error('수식 도구를 열지 못했어.')});
+      if(seed['cards/f-hyper']){
+        // Check endpoints with deliberately wrong answers as well as the correct key.
+        await page.evaluate(cards=>{
+          if(!sameKey("L'Hopital's rule","L’Hôpital’s rule"))throw Error('로피탈 법칙 키보드 입력');
+          for(const id of ['c03','c04','c05','c06']){
+            const c=cards.find(item=>item.id===id);
+            if(!c||!cardKeyOk(c.t,c))throw Error(id+' 올바른 범위');
+            if(c.t.match(/<=?/g)?.length!==2)throw Error(id+' 두 경계의 부등호가 필요해');
+            for(const mask of [1,2,3]){
+              let i=0;
+              const wrong=c.t.replace(/<=?/g,op=>(mask&(1<<i++))?(op==='<'?'<=':'<'):op);
+              if(cardKeyOk(wrong,c))throw Error(id+' 경계 오답을 받아들였어');
+            }
+          }
+        },seed['cards/f-hyper'].items);
+      }
       for(const key of lessons){
         const info=await page.evaluate(inspect,{id:key.slice(8,-4),md:seed[key].md});
         console.log(width,JSON.stringify(info));

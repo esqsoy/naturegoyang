@@ -8,7 +8,7 @@ header{font-weight:700;letter-spacing:.04em}
 header a{margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0}
 header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 header span{font-size:.8em;font-weight:500;color:#546b69;margin-left:12px}
-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:16px 0 30px;border-block:1px solid #cedbd5}
 a{color:#14685f;text-underline-offset:4px}
 nav a{flex:1;text-align:center;padding:12px 0;font-size:15px;text-decoration:none}
 nav a:hover,summary:hover{background:#e6f0eb}
@@ -16,6 +16,9 @@ main:not(:has(article:target)) nav a:first-child,
 main:has(#averages:target) nav a[href="#averages"],
 main:has(#count:target) nav a[href="#count"],
 main:has(#space:target) nav a[href="#space"],
+main:has(#zoom:target) nav a[href="#zoom"],
+main:has(#angle:target) nav a[href="#angle"],
+main:has(#hyperbola:target) nav a[href="#hyperbola"],
 main:has(#growth:target) nav a[href="#growth"],
 main:has(#cooling:target) nav a[href="#cooling"],
 main:has(#slices:target) nav a[href="#slices"],
@@ -61,6 +64,9 @@ footer{margin-top:40px;border-top:1px solid #cedbd5;padding-top:16px;display:fle
 <a href="#slices">12 단면</a>
 <a href="#growth">13 변화율</a>
 <a href="#cooling">14 냉각</a>
+<a href="#zoom">15 확대</a>
+<a href="#angle">16 각</a>
+<a href="#hyperbola">17 쌍곡선</a>
 </nav>
 <article id="length">
 <h1>눈금 0이 지워진 자로도 길이를 잴 수 있을까?</h1>
@@ -1661,5 +1667,263 @@ slider.oninput=draw;draw();
 </details>
 <p>이번에는 시간을 거꾸로 찾아보자. 실온을 20 °C로 돌리고 10분과 20분 사이에서 차가 40 °C보다 조금 뜨거운 때와 조금 차가운 때를 하나씩 찾아봐. <strong>0.1분씩</strong> 움직이면 그 사이를 얼마나 좁힐 수 있을까? 그 틈에서 차가 정확히 40 °C가 되는 때를 찾는 데 로그가 쓰여.</p>
 <footer><a href="#cooling">맨 위로</a>
+<a href="#zoom">15 확대 →</a></footer></article>
+<article id="zoom">
+<h1>똑같이 0으로 가는데, 나누면?</h1>
+<p>하루에 e배로 자라던 곡선 y = eˣ를 다시 보자. 가로 눈금 0에서 곡선의 높이는 1이었지. 그 점에 자를 대고 접선을 그으면, 오른쪽으로 1만큼 갈 때마다 직선은 1만큼 올라가.</p>
+<p>오른쪽으로 <strong>h</strong>만큼 가 보자. 곡선은 자를 따라가다가 조금씩 위로 벌어져. 우리가 잴 수 있는 게 두 가지야. 출발점부터 <strong>곡선이 올라간 높이</strong>, 그리고 그중 <strong>접선보다 더 올라간 높이</strong>야.</p>
+<p>먼저 <strong>전체</strong>를 고르고 h를 1에서 0.01까지 줄여 봐. 주황색 선이 가로로 간 거리의 몇 배인지 보자. 이번에는 <strong>접선과의 틈</strong>을 고르고 똑같이 해 봐.</p>
+<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}
+.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}
+.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}
+.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}
+.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}
+.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}
+.hy-lab .hy-sub{font-size:14px;color:#395754}
+.hy-lab label{display:block;font-weight:600}
+.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}
+@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}
+</style><section class="hy-lab" id="zoom-lab" aria-label="지수곡선과 접선 확대">
+<div class="hy-row"><button type="button" data-part="all">전체</button><button type="button" data-part="gap">접선과의 틈</button></div>
+<svg viewBox="0 0 320 268" role="img"></svg>
+<div class="hy-sub">오른쪽으로 간 거리 h</div>
+<div class="hy-row"><button type="button" data-h="1">1</button><button type="button" data-h="0.5">0.5</button><button type="button" data-h="0.1">0.1</button><button type="button" data-h="0.01">0.01</button><button type="button" data-h="0">0 대입</button></div>
+<output aria-live="polite"></output>
+<div class="hy-sub">가로와 세로를 같은 배율로 확대했어.</div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('zoom-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let h=1,part='all';
+ function draw(){
+   const d=h||1,x=t=>69+116*t/d,y=v=>229-116*v/d;
+   const rise=Math.expm1(h),base=part==='all'?0:h;
+   let s=label(12,21,'높이',dark,'start')+label(305,21,h?fmt(1/h)+'배 확대':'출발점',dark,'end');
+   for(let i=0;i<=3;i++){
+     const v=i*d/2;
+     s+=line(x(0),y(v),x(1.6*d),y(v),grid)+label(62,y(v)+5,fmt(1+v),dark,'end');
+     s+=line(x(v),y(0),x(v),y(1.7*d),grid);
+   }
+   s+=line(69,229,294,229)+line(69,229,69,30)+label(69,253,0);
+   const range=Math.log1p((d===1?1.78:1.65)*d);
+   s+=line(69,229,x(1.57*d),y(1.57*d),violet,2.7,'6 4')+label(267,65,'접선',violet,'start');
+   s+=path(Array.from({length:101},(_,i)=>[x(i*range/100),y(Math.expm1(i*range/100))]),teal);
+   s+=label(140,20,'곡선',teal);
+   if(h){
+     s+=line(x(h),y(0),x(h),y(h),grey,1,'3 3')+line(x(h),y(base),x(h),y(rise),rust,5);
+     s+=dot(x(h),y(base),rust,3.5)+dot(x(h),y(rise),rust,3.5)+label(x(h),253,'h = '+fmt(h));
+     s+=label(200,Math.max(129,y((rise+base)/2)+6),'≈ '+fmt(rise-base,6),rust,'start');
+   }
+   s+=dot(69,229,teal);
+   const name=part==='all'?'전체':'틈';
+   show(s,h?name+' ÷ h ≈ '+fmt((rise-base)/h,5):'0 ÷ 0은 정의되지 않아.',name+' · h = '+h);
+   press('data-h',h);press('data-part',part);
+ }
+ for(const b of root.querySelectorAll('[data-h]'))b.onclick=()=>{h=Number(b.dataset.h);draw()};
+ for(const b of root.querySelectorAll('[data-part]'))b.onclick=()=>{part=b.dataset.part;draw()};
+ draw();
+})();
+</script>
+
+<details><summary>가로로 간 거리는 같은데 왜 비가 다를까?</summary>
+<p>곡선이 올라간 높이 중에서 접선만큼 올라간 몫이 벌써 h야. 그래서 전체를 h로 나눈 값은 틈을 h로 나눈 값보다 언제나 1만큼 커.</p>
+<p>화면을 계속 확대해도 곡선은 출발점 가까이에서 접선에 착 붙어 보여. 틈이 h에 비해서도 작아지기 때문이야. 그래서 틈을 h로 나눈 값은 0에, 전체를 h로 나눈 값은 1에 가까워져.</p>
+</details>
+<p><strong>0 대입</strong>을 눌러 봐. 두 경우 모두 0을 0으로 나누게 돼. 이 한 장면만 봐서는 방금 서로 달랐던 두 결과를 구별할 길이 없어.</p>
+<footer><a href="#zoom">맨 위로</a>
+<a href="#angle">16 각 →</a></footer></article>
+<article id="angle">
+<h1>높이만 듣고 바퀴를 얼마나 돌렸는지 알 수 있을까?</h1>
+<p>반지름이 1인 바퀴 가장자리에 불빛을 하나 달았어. 맨 오른쪽에서 시작해 시계 반대 방향으로 30° 돌리면 불빛이 중심보다 0.5만큼 높아져.</p>
+<p>이제 더 돌린다고 생각해 봐. <strong>한 바퀴를 다 돌기 전에 같은 높이에 다시 올까?</strong> 아래 그림에서 수평선을 위아래로 끌어 보자. 원과 수평선이 만나는 자리가 불빛이 있을 수 있는 곳이야.</p>
+<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}
+.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}
+.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}
+.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}
+.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}
+.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}
+.hy-lab .hy-sub{font-size:14px;color:#395754}
+.hy-lab label{display:block;font-weight:600}
+.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}
+@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}
+</style><section class="hy-lab" id="angle-lab" aria-label="높이에서 각 찾기">
+<div class="hy-row"><button type="button" data-arc="both">전체 원</button><button type="button" data-arc="right">오른쪽 반원</button></div>
+<svg viewBox="0 0 320 260" role="img" style="touch-action:none;cursor:ns-resize"></svg>
+<label for="angle-y">불빛의 높이 <span></span></label>
+<input type="range" min="-100" max="100" step="1" value="50" id="angle-y">
+<div class="hy-row"><button type="button" data-y="-50">−0.5</button><button type="button" data-y="50">0.5</button><button type="button" data-y="99">0.99</button><button type="button" data-y="100">1</button></div>
+<output aria-live="polite"></output>
+<div class="hy-sub"></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('angle-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let mode='both';
+ function draw(){
+   const h=control.value/100,theta=Math.asin(h)*180/Math.PI,both=mode==='both';
+   const x=Math.sqrt(1-h*h)*100,y=130-100*h;
+   const rim=(sign,c)=>path(Array.from({length:121},(_,i)=>{
+     const a=i*Math.PI/120;
+     return [160+sign*100*Math.sin(a),130-100*Math.cos(a)];
+   }),c,4);
+   let s=line(36,130,282,130)+line(160,30,160,230)+rim(1,teal);
+   if(both)s+=rim(-1,violet);
+   s+=label(160,18,'1')+label(160,253,'−1')+label(273,153,'시작',dark,'start');
+   s+=line(22,y,266,y,rust,2,'6 3');
+   if(both&&x>0)s+=line(160,130,160-x,y,violet,2)+dot(160-x,y,violet,7);
+   s+=line(160,130,160+x,y,teal,2)+dot(160+x,y,teal,7)+dot(160,130,dark,3);
+   const deg=a=>fmt(a,2)+'°';
+   const result=both?(x?'두 점 · '+deg(h<0?180-theta:theta)+'와 '+deg(h<0?360+theta:180-theta):'한 점 · '+deg(h<0?270:90)):'주값 '+deg(theta);
+   $('label span').textContent=fmt(h);
+   $('.hy-sub').textContent=both?'0°에서 출발해 360° 직전까지 읽었어.':'−90°부터 90°까지 읽었어.';
+   show(s,result,'높이 '+fmt(h));press('data-arc',mode);press('data-y',control.value);
+ }
+ const move=e=>{
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   control.value=Math.round(130-p.y);draw();
+ };
+ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};
+ svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+ for(const b of root.querySelectorAll('[data-arc]'))b.onclick=()=>{mode=b.dataset.arc;draw()};
+ for(const b of root.querySelectorAll('[data-y]'))b.onclick=()=>{control.value=b.dataset.y;draw()};
+ control.oninput=draw;draw();
+})();
+</script>
+
+<p><strong>오른쪽 반원</strong>을 고르고 높이를 다시 바꿔 봐. 높이가 음수면 출발점에서 시계 방향으로 돌린 각을 음수로 읽어. 이제 높이 하나마다 각이 몇 개씩 남지?</p>
+<details><summary>150°를 돌렸는데 계산기에는 왜 30°가 나올까?</summary>
+<p>30°와 150°는 사인값이 같아. 계산기를 도 단위로 맞추고 0.5의 역사인을 구하면 오른쪽 반원에서 답을 하나 골라 줘. −90°와 90°도 포함해. 그 답을 <strong>주값</strong>이라고 해.</p>
+<p>150°는 왼쪽 위, 30°는 오른쪽 위야. 높이로 바꿀 때 왼쪽인지 오른쪽인지에 대한 정보가 사라졌어. 그래서 높이만으로는 원래 어느 쪽이었는지 알아낼 수 없어.</p>
+</details>
+<p>높이를 1에 가까이 옮겨 봐. 맨 위에서 두 점이 하나로 만날 무렵에는 높이가 조금만 달라져도 각이 크게 달라져. 역사인의 기울기에는 무슨 일이 생길까?</p>
+<footer><a href="#angle">맨 위로</a>
+<a href="#hyperbola">17 쌍곡선 →</a></footer></article>
+<article id="hyperbola">
+<h1>서로 거꾸로 변하는 두 수로 점을 찍으면?</h1>
+<p>두 수가 모두 1에서 출발해. 둘 다 계속 양수야. 한쪽이 두 배가 되면 다른 쪽은 절반이 돼. 한쪽이 네 배가 되면 다른 쪽은 4분의 1이 돼. 두 수를 곱하면 언제나 1이야.</p>
+<p>두 수의 <strong>한가운데</strong>를 가로 좌표 x로 잡아 보자. 세로 좌표 y는 <strong>첫째 수에서 x를 뺀 값</strong>으로 하자. 첫째 수가 더 작으면 점은 가로축 아래에 찍혀.</p>
+<p>첫째 수를 2로 바꿔서 점을 찍어 봐. 그다음 두 수를 맞바꾸면 점은 어디로 옮겨 갈까?</p>
+<p>아래에서 첫째 수는 eᵗ, 둘째 수는 e⁻ᵗ야. 조절 막대를 움직이면 지수 t가 바뀌어. 위쪽 눈금에는 두 수와 한가운데를, 아래쪽에는 점 (x, y)를 표시했어.</p>
+<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}
+.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}
+.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}
+.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}
+.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}
+.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}
+.hy-lab .hy-sub{font-size:14px;color:#395754}
+.hy-lab label{display:block;font-weight:600}
+.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}
+@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}
+</style><section class="hy-lab" id="hyperbola-lab" aria-label="역수 한 쌍으로 쌍곡선 그리기">
+<div class="hy-row"><button type="button" data-power="0">처음</button><button type="button" data-power="1">첫째 수 2</button><button type="button" data-swap>맞바꾸기</button></div>
+<label for="hyperbola-t"></label>
+<input id="hyperbola-t" type="range" min="-2" max="2" step="0.05" value="0">
+<svg viewBox="0 0 320 310" role="img"></svg>
+<output aria-live="polite"></output>
+<div class="hy-row"><button type="button" data-both aria-pressed="false">두 갈래 보기</button></div>
+<div class="hy-sub"></div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('hyperbola-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let both=false;
+ function draw(){
+   const t=control.value*Math.LN2,a=Math.exp(t),b=Math.exp(-t),x=(a+b)/2,y=(a-b)/2;
+   const X=v=>160+54*v,Y=v=>184-54*v,N=v=>26+67*v;
+   let s=line(26,33,294,33,grey,1.5)+line(N(a),33,N(b),33,violet,3);
+   s+=label(N(x),17,'가운데 '+fmt(x))+dot(N(b),33,violet,7)+dot(N(a),33,rust,5);
+   s+=line(N(x),24,N(x),42,dark,2)+label(26,56,0)+label(294,56,4);
+   for(let k=-2;k<=2;k++){
+     s+=line(X(k),Y(-2),X(k),Y(2),grid)+line(X(-2),Y(k),X(2),Y(k),grid);
+     if(k)s+=label(X(k)-(Math.abs(k)===1?k*14:0),Y(0)+(y<0?-8:19),k,dark)+label(149,Y(k)+5,k,dark,'end');
+   }
+   s+=line(31,184,288,184,dark)+line(160,68,160,298,dark)+label(302,190,'x')+label(174,73,'y');
+   const branch=(sign,c)=>path(Array.from({length:161},(_,i)=>{
+     const v=(i-80)/40;
+     return [X(sign*Math.hypot(1,v)),Y(v)];
+   }),c,3.5);
+   s+=branch(1,teal);
+   if(both)s+=branch(-1,violet);
+   s+=line(X(0),Y(y),X(x),Y(y),rust,1.8,'4 3')+line(X(x),Y(0),X(x),Y(y),rust,1.8,'4 3')+dot(X(x),Y(y),rust,7);
+   const pair='첫째 '+fmt(a)+' · 둘째 '+fmt(b);
+   $('label').textContent=pair;
+   $('.hy-sub').textContent='t ≈ '+fmt(t)+(both?' · x² − y² = 1':'');
+   const sign=Number.isInteger(Number(control.value))?' = ':' ≈ ';
+   show(s,'x'+sign+fmt(x)+' · y'+sign+fmt(y),pair);
+   $('[data-both]').setAttribute('aria-pressed',both);
+ }
+ for(const b of root.querySelectorAll('[data-power]'))b.onclick=()=>{control.value=b.dataset.power;draw()};
+ $('[data-swap]').onclick=()=>{control.value=-control.value;draw()};
+ $('[data-both]').onclick=()=>{both=!both;draw()};
+ control.oninput=draw;draw();
+})();
+</script>
+
+<details><summary>두 수를 맞바꿔도 가로 좌표가 그대로인 까닭은?</summary>
+<p>2와 0.5의 한가운데는 1.25야. 어느 쪽을 먼저 말해도 마찬가지지. 다만 2는 한가운데보다 0.75 크고 0.5는 0.75 작아. 그래서 y만 부호가 바뀌어.</p>
+</details>
+<h2>곱이 1이라는 약속은 어디에 남아 있을까?</h2>
+<p>한가운데 x로부터 y만큼 가면 첫째 수, 반대쪽으로 같은 만큼 가면 둘째 수야. 두 수를 다시 쓰면 <strong>x + y</strong>와 <strong>x − y</strong>가 돼. 곱해 보자.</p>
+<blockquote>(x + y)(x − y) = x² − y² = 1</blockquote>
+<p>바퀴에 달린 불빛은 중심에서 늘 1만큼 떨어져 있었지. 피타고라스 정리로 쓰면 x² + y² = 1이야. 이번에는 둘을 빼면 1이 돼. 이 식을 만족하는 점들이 그리는 두 갈래 곡선을 <strong>쌍곡선</strong>이라고 해.</p>
+<p><strong>두 갈래 보기</strong>를 켜 봐. 두 수 모두 양수라서 한가운데 x도 양수야. 그래서 아무리 움직여도 우리 점은 오른쪽 가지에만 있어.</p>
+<footer><a href="#hyperbola">맨 위로</a>
 <a href="#length">01 길이 →</a></footer></article>
 </main></html>

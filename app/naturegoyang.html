@@ -906,7 +906,7 @@ const cleanKey=s=>{ const k=deTex(String(s||'')); return k.length<=150?k:''; };
 // symbols that are hard to type count the same as their keyboard spelling
 const SYM_ASCII=[[/[→⟶⇒]/g,'->'],[/[⇌↔⇔]/g,'<->'],[/≤/g,'<='],[/≥/g,'>='],[/≈/g,'~='],[/≠/g,'!='],[/±/g,'+-'],[/√/g,'sqrt'],[/∞/g,'inf'],[/ħ/g,'hbar'],[/∫/g,'int']];
 function typeKey(s){
-  let x=String(s||'').normalize('NFKC').replace(/⁄/g,'/');
+  let x=String(s||'').normalize('NFKC').replace(/⁄/g,'/').replace(/Hôpital/g,'Hopital');
   for(const [re,to] of SYM_ASCII) x=x.replace(re,to);
   return x.replace(/[Ͱ-Ͽ]/g,c=>GREEK_NAME[c]||c)
     .replace(/[−–—]/g,'-').replace(/[×*]/g,'x')
@@ -2021,7 +2021,10 @@ const exampleHTML = {
  "space": "<h3 class=\"rd-sub\">저 막대가 정말 곧게 서 있을까?<\/h3>\n<figure><img alt=\"탁자 위 한 점에서 펼친 청록색과 주황색 막대 사이에 남색 막대가 서 있는 모형\" src=\"img/space-hinge.jpg\"><\/figure>\n<p>남색 막대와 바닥의 두 막대가 만나는 각을 봐. 하나는 직각보다 커 보이고 하나는 작아 보여. 이 그림만 보고 남색 막대가 기울었다고 말할 수 있을까?<\/p>\n<p>아래 모형을 좌우로 돌려 봐. 눈길만 옮겼는데 막대 사이가 더 벌어져 보이기도 해. 이번엔 <strong>위에서 보기<\/strong>를 눌러 봐. 남색 막대가 어디 갔지?<\/p>\n<section id=\"space-lab\" aria-label=\"두 단위벡터의 벡터곱\">\n<style>\n#space-lab{background:#f4f7f3;color:#203d3c;padding:12px;border-radius:16px;margin:18px 0;font:normal 15px/1.6 system-ui,sans-serif}\n#space-lab svg{display:block;width:100%;max-width:420px;height:auto;margin:auto}\n#space-lab .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}\n#space-lab button{background:white;border:1px solid #a1b8ad;color:#194d46;min-height:44px;padding:6px 10px;font:inherit;border-radius:12px;cursor:pointer}\n#space-lab button[aria-pressed=true]{background:#195e54;color:white}\n#space-lab input{display:block;box-sizing:border-box;width:100%;margin:0;height:42px;accent-color:#13685e}\n#space-lab output,#space-lab label{display:block;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}\n#space-lab output{margin:12px 0 4px}\n#space-lab svg{touch-action:pan-y pinch-zoom;cursor:grab}\n<\/style>\n<div class=\"row\"><button type=\"button\" data-top>위에서 보기<\/button><button type=\"button\" data-side>비스듬히 보기<\/button><\/div>\n<svg viewBox=\"0 0 340 252\" role=\"img\" aria-label=\"좌우로 돌리는 벡터 모형\"><\/svg>\n<label for=\"space-angle\">두 벡터 사이의 각 <span><\/span><\/label>\n<input type=\"range\" min=\"0\" max=\"180\" step=\"5\" value=\"90\" id=\"space-angle\">\n<div class=\"row\"><button type=\"button\" data-swap>순서 바꾸기<\/button><button type=\"button\" data-reset>처음으로<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<\/section>\n\n\n<details><summary>점 하나만 남은 까닭은?<\/summary>\n<p>남색 막대의 끝이 시작점을 가렸어. 남색 막대가 탁자에 수직이라서 바로 위에서는 두 점이 겹쳐 보여. ⊙는 화살촉이 나를 향할 때, ⊗는 내게서 멀어질 때의 표시야.<\/p>\n<\/details>\n<h2>막대 두 개로 넓이를 재 보자<\/h2>\n<p>위에서 보면서 주황색 화살표를 90°에서 30°까지 접어 봐. 두 변은 여전히 한 칸씩인데 색칠한 평행사변형은 얼마나 줄었을까?<\/p>\n<p>청록색 화살표를 밑변으로 삼으면 주황색 화살표 끝에서 밑변이 놓인 직선까지 수직으로 잰 거리가 높이야. 30°에서는 높이가 반 칸이니 넓이도 절반이야. <strong>비스듬히 보기<\/strong>를 누르면 남색 화살표도 반 칸만큼만 솟아 있어.<\/p>\n<p>이렇게 <strong>두 변에 수직인 방향<\/strong>과 <strong>두 변이 펼친 넓이<\/strong>를 한 화살표에 담은 게 벡터곱이야. 어느 쪽으로 솟을지는 두 변을 짚는 순서로 정해. 두 화살표는 그대로 두고 <strong>순서 바꾸기<\/strong>를 눌러 봐.<\/p>\n<details><summary>150°로 벌리면 30°일 때보다 넓어질까?<\/summary>\n<p>150°에서는 밑변을 뒤로 연장해야 수선을 내릴 수 있어. 주황색 화살표 끝이 반대편으로 넘어가도 높이는 여전히 반 칸이야. 넓이도 같아. 180°까지 벌리면 두 변이 한 직선에 놓여서 넓이가 0이 돼. 이때 벡터곱은 방향이 없는 영벡터야.<\/p>\n<\/details>",
  "slices": "<h3 class=\"rd-sub\">두 그릇의 뚜껑을 바꿔도 될까?<\/h3>\n<figure><img alt=\"입구가 비슷한 두 그릇. 왼쪽은 옆면이 곧고 오른쪽은 허리가 잘록하다.\" src=\"img/space-vessels.jpg\"><\/figure>\n<p>두 그릇에 꼭 맞는 둥근 뚜껑이 하나 있어. 뚜껑을 수평으로 유지한 채 안으로 밀어 넣으면 어디까지 내려갈까?<\/p>\n<p>그림 속 그릇을 본떠서 벽 두께가 없는 모형 두 개를 만들었어. 맨 위(z = 3)에서 두 입구의 반지름은 똑같이 2야. <strong>가운데<\/strong>를 누르기 전에 어느 쪽에 뚜껑이 걸릴지 짚어 봐.<\/p>\n<section id=\"slices-lab\" aria-label=\"두 곡면의 수평 단면\">\n<style>\n#slices-lab{background:#f4f7f3;color:#203d3c;padding:12px;border-radius:16px;margin:18px 0;font:normal 15px/1.6 system-ui,sans-serif}\n#slices-lab svg{display:block;width:100%;max-width:420px;height:auto;margin:auto}\n#slices-lab .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}\n#slices-lab button{background:white;border:1px solid #a1b8ad;color:#194d46;min-height:44px;padding:6px 10px;font:inherit;border-radius:12px;cursor:pointer}\n#slices-lab button[aria-pressed=true]{background:#195e54;color:white}\n#slices-lab input{display:block;box-sizing:border-box;width:100%;margin:0;height:42px;accent-color:#13685e}\n#slices-lab output,#slices-lab label{display:block;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}\n#slices-lab output{margin:12px 0 4px}\n<\/style>\n<svg viewBox=\"0 0 340 314\" role=\"img\" aria-label=\"자른 높이와 위에서 본 두 원\"><\/svg>\n<label for=\"slices-level\">자르는 높이 z = <span><\/span><\/label>\n<input type=\"range\" id=\"slices-level\" min=\"-3\" max=\"3\" step=\".5\" value=\"3\">\n<div class=\"row\"><button type=\"button\" data-z=\"-3\">맨 아래<\/button><button type=\"button\" data-z=\"0\">가운데<\/button><button type=\"button\" data-z=\"3\">맨 위<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<\/section>\n\n\n<h2>높이를 하나 정하면 원이 남아<\/h2>\n<p>원뿔 컵에 물을 채울 때는 수면의 <strong>넓이<\/strong>를 구했지. 이번엔 수면이 그릇 벽에 닿아 생기는 가느다란 <strong>테두리<\/strong>만 따라가 보자.<\/p>\n<p>왼쪽은 어느 높이에서 잘라도 x² + y² = 4야. 반지름이 2인 원을 위아래로 옮기면 원기둥의 옆면이 돼.<\/p>\n<p>오른쪽은 x² + y² = 1 + z²/3이야. 가운데 높이 z = 0을 넣으면 x² + y² = 1이 남아. 반지름이 1이니 입구에 꼭 맞던 뚜껑은 여기까지 못 와. 입구 바로 아래부터 좁아져서 뚜껑은 입구에 걸려.<\/p>\n<details><summary>아래쪽에서도 입구만큼 넓은 곳을 찾을 수 있을까?<\/summary>\n<p>높이를 −3까지 내려 봐. 3과 −3을 제곱하면 둘 다 9니까 반지름은 다시 2야. 가운데를 지나도 원이 한 점으로 오므라들지 않고 위아래가 이어져 있지. 이 모형은 <strong>한 잎 쌍곡면<\/strong>(일엽쌍곡면)의 일부야.<\/p>\n<\/details>\n<p>맨 위와 맨 아래의 원만 그려 주면 어느 모형인지 알 수 있을까? 한 번 더 자를 수 있다면 어디를 고를지 생각해 봐.<\/p>",
  "growth": "<h3 class=\"rd-sub\">하루에 두 배면 지금은 얼마나 빨리 늘까?<\/h3>\n<p>얇은 막에 색이 번져. 물든 넓이가 지금 1 cm²이고 하루 뒤에는 2 cm²가 돼. 그다음 날은 4 cm², 그다음 날은 8 cm²야. 반나절이든 한 시간이든, 길이가 같은 시간 동안에는 언제 재도 같은 배수로 늘어난다고 하자. 지금부터 t일 뒤의 넓이를 2의 t제곱으로 나타내는 모형이야.<\/p>\n<p>첫날 하루 동안 1 cm²가 늘었어. <strong>지금 이 순간에도 하루에 1 cm²의 속도로 늘고 있을까?<\/strong><\/p>\n<p>아래 그래프에서 청록색 점은 지금, 주황색 점은 나중이야. 두 점을 이은 주황색 직선의 기울기가 그동안의 평균 변화율이야. <strong>시간 간격<\/strong>을 줄여서 두 점을 가까이 데려와 봐.<\/p>\n<section id=\"growth-lab\" aria-label=\"하루 동안 늘어나는 배수와 순간 변화율\">\n<style>\n#growth-lab{background:#f4f7f3;padding:14px 10px;border-radius:14px;color:#1d3938;margin:1em 0;font:normal 15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}\n#growth-lab svg{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}\n#growth-lab label,#growth-lab output{display:block;font-weight:600;text-align:center}\n#growth-lab .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}\n#growth-lab button{font:inherit;min-height:44px;border-radius:10px;padding:5px 10px;color:#174946;background:white;border:1px solid #92aca4;cursor:pointer}\n#growth-lab button[aria-pressed=true]{color:white;background:#146359}\n#growth-lab input{display:block;width:100%;margin:0;min-height:40px;accent-color:#12675d}\n#growth-lab output{padding:9px 6px;background:white;border-radius:9px;margin-top:10px}\n#growth-lab .sub{font-size:14px;text-align:center;color:#455858}\n<\/style>\n<div class=\"choices\" role=\"group\" aria-label=\"하루가 지나면 몇 배가 될까\">\n<button type=\"button\" data-base=\"2\">2배<\/button>\n<button type=\"button\" data-base=\"3\">3배<\/button>\n<button type=\"button\" data-base=\"e\">e배<\/button>\n<\/div>\n<svg viewBox=\"0 0 338 244\" role=\"img\"><\/svg>\n<label for=\"growth-t\">시작 시각 <span><\/span>일<\/label>\n<input type=\"range\" id=\"growth-t\" min=\"0\" max=\"1\" step=\"0.05\" value=\"0\">\n<div class=\"sub\">시간 간격<\/div>\n<div class=\"choices\" role=\"group\" aria-label=\"시간 간격\">\n<button type=\"button\" data-gap=\"1\">1일<\/button>\n<button type=\"button\" data-gap=\"0.1\">0.1일<\/button>\n<button type=\"button\" data-gap=\"0.01\">0.01일<\/button>\n<button type=\"button\" data-gap=\"0\">접선<\/button>\n<\/div>\n<output aria-live=\"polite\"><\/output>\n<div class=\"sub\">기울기 ÷ 높이 <strong><\/strong><\/div>\n<\/section>\n\n\n<details><summary>하루를 통째로 봤을 때보다 왜 느릴까?<\/summary>\n<p>색이 번질수록 같은 시간에 새로 물드는 넓이도 커져. 하루치 평균에는 나중에 더 빨리 늘어난 몫까지 들어 있어. 첫 순간의 속도를 보려면 두 번째 점을 첫 번째 점 쪽으로 바짝 당겨야 해. 두 점을 잇던 직선이 다가가는 자리에 접선이 남아.<\/p>\n<\/details>\n<h2>점을 옮겨도 그대로인 수<\/h2>\n<p><strong>접선<\/strong>을 고르고 <strong>시작 시각<\/strong>을 하루 뒤로 옮겨 봐. 그래프의 높이는 1에서 2로, 접선의 기울기는 약 0.693에서 1.386으로 바뀌어. 둘 다 두 배가 됐지. 그러면 기울기를 높이로 나눈 값은 어떻게 될까?<\/p>\n<p>하루에 세 배씩 늘어나는 경우에도 같은 일이 생길지 예상해 봐. <strong>3배<\/strong>를 누르고 시작 시각을 바꾸면서 확인해 봐.<\/p>\n<details><summary>기울기와 높이의 숫자가 딱 맞는 밑도 있을까?<\/summary>\n<p>시간을 일 단위로 읽으면 두 배일 때 기울기는 높이의 약 0.693배, 세 배일 때는 약 1.099배야. 그 사이에 비가 1이 되는 밑이 있어. <strong>e배<\/strong>를 눌러 봐. 어디서 재도 하루당 순간 변화율의 수치가 그때의 넓이와 같아.<\/p>\n<p>기울기를 높이로 나누면 단위는 ‘하루당’이 돼. 하루 대신 한 시간을 기준으로 재면 하루당 1은 시간당 1/24이야.<\/p>\n<\/details>\n<p>그런데 물든 넓이만 아는 사람이 “언제 이만큼 됐지?”라고 물으면 어떻게 할까? 그래프의 세로축에서 출발해 시간을 거꾸로 찾아가 보자.<\/p>",
- "cooling": "<h3 class=\"rd-sub\">80 °C인 차가 10분 뒤에 50 °C가 됐다<\/h3>\n<figure><img alt=\"햇빛이 드는 탁자 위에서 김이 올라오는 청록색 찻잔\" src=\"img/cooling-tea.jpg\"><\/figure>\n<p>방 안은 20 °C야. 방금 따른 차가 처음 10분 동안 30 °C 식었어. <strong>10분 더 기다리면 차는 몇 도가 될까?<\/strong> 먼저 답을 하나 정해 봐.<\/p>\n<p>아래 그림에서 가로 점선은 실온이야. <strong>10분 뒤<\/strong>를 눌러 차와 방 안 공기의 온도 차가 어떻게 바뀌는지 따라가 봐.<\/p>\n<section id=\"cooling-lab\" aria-label=\"실온과 차의 온도 차이\">\n<style>\n#cooling-lab{background:#f4f7f3;padding:14px 10px;border-radius:14px;color:#1d3938;margin:1em 0;font:normal 15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}\n#cooling-lab svg{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}\n#cooling-lab label,#cooling-lab output{display:block;font-weight:600;text-align:center}\n#cooling-lab .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}\n#cooling-lab button{font:inherit;min-height:44px;border-radius:10px;padding:5px 10px;color:#174946;background:white;border:1px solid #92aca4;cursor:pointer}\n#cooling-lab button[aria-pressed=true]{color:white;background:#146359}\n#cooling-lab button:disabled{opacity:.48;cursor:default}\n#cooling-lab .fine{display:flex;align-items:center;gap:6px}\n#cooling-lab .fine button{min-width:44px;padding:5px;font-size:14px;white-space:nowrap}\n#cooling-lab input{display:block;flex:1;width:100%;min-width:0;margin:0;min-height:44px;accent-color:#12675d}\n#cooling-lab output{padding:9px 6px;background:white;border-radius:9px;margin-top:10px}\n#cooling-lab .sub{font-size:14px;text-align:center;color:#455858}\n<\/style>\n<div class=\"choices\" role=\"group\" aria-label=\"방 안의 온도\">\n<button type=\"button\" data-room=\"20\">실온 20 °C<\/button>\n<button type=\"button\" data-room=\"30\">실온 30 °C<\/button>\n<\/div>\n<svg viewBox=\"0 0 342 242\" role=\"img\"><\/svg>\n<label for=\"cooling-t\">차를 따른 지 <span><\/span>분<\/label>\n<div class=\"fine\">\n<button type=\"button\" data-back aria-label=\"0.1분 전\">−0.1분<\/button>\n<input type=\"range\" id=\"cooling-t\" min=\"0\" max=\"40\" step=\"0.1\" value=\"0\">\n<button type=\"button\" data-ahead aria-label=\"0.1분 뒤\">+0.1분<\/button>\n<\/div>\n<div class=\"choices\"><button type=\"button\" data-start>처음으로<\/button><button type=\"button\" data-later>10분 뒤<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<div class=\"sub\">온도 변화율 <strong><\/strong><\/div>\n<\/section>\n\n\n<h2>차가 식을수록 속도도 줄어든다<\/h2>\n<p>처음엔 차가 방 안 공기보다 60 °C 뜨거웠어. 10분 뒤에는 30 °C, 20분 뒤에는 15 °C 더 뜨거워. 차의 온도를 구하려면 그 차이에 실온 20 °C를 다시 더해야 해. 그래서 20분 뒤에는 35 °C가 돼.<\/p>\n<p>이 그림에선 <strong>차와 공기의 온도 차가 클수록 그에 비례해 빨리 식는다<\/strong>고 가정했어. 차 한 잔을 두 번 재서 얻은 값만으로는 그 가정이 맞는지 알 수 없어. 20분 뒤에 다시 재 보면 방금 한 예측을 시험할 수 있지.<\/p>\n<details><summary>같은 차를 30 °C인 방에 놓으면?<\/summary>\n<p>처음 차 온도는 80 °C로 두고 실온만 30 °C로 바꿔 봐. 처음 온도 차가 50 °C니까 10분 뒤에는 25 °C 차이가 나. 차는 55 °C야. 잔과 공기의 흐름 같은 다른 조건이 같아서 온도 차가 절반이 되는 시간도 같다고 가정했어.<\/p>\n<\/details>\n<p>이번에는 시간을 거꾸로 찾아보자. 실온을 20 °C로 돌리고 10분과 20분 사이에서 차가 40 °C보다 조금 뜨거운 때와 조금 차가운 때를 하나씩 찾아봐. <strong>0.1분씩<\/strong> 움직이면 그 사이를 얼마나 좁힐 수 있을까? 그 틈에서 차가 정확히 40 °C가 되는 때를 찾는 데 로그가 쓰여.<\/p>"
+ "cooling": "<h3 class=\"rd-sub\">80 °C인 차가 10분 뒤에 50 °C가 됐다<\/h3>\n<figure><img alt=\"햇빛이 드는 탁자 위에서 김이 올라오는 청록색 찻잔\" src=\"img/cooling-tea.jpg\"><\/figure>\n<p>방 안은 20 °C야. 방금 따른 차가 처음 10분 동안 30 °C 식었어. <strong>10분 더 기다리면 차는 몇 도가 될까?<\/strong> 먼저 답을 하나 정해 봐.<\/p>\n<p>아래 그림에서 가로 점선은 실온이야. <strong>10분 뒤<\/strong>를 눌러 차와 방 안 공기의 온도 차가 어떻게 바뀌는지 따라가 봐.<\/p>\n<section id=\"cooling-lab\" aria-label=\"실온과 차의 온도 차이\">\n<style>\n#cooling-lab{background:#f4f7f3;padding:14px 10px;border-radius:14px;color:#1d3938;margin:1em 0;font:normal 15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}\n#cooling-lab svg{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}\n#cooling-lab label,#cooling-lab output{display:block;font-weight:600;text-align:center}\n#cooling-lab .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}\n#cooling-lab button{font:inherit;min-height:44px;border-radius:10px;padding:5px 10px;color:#174946;background:white;border:1px solid #92aca4;cursor:pointer}\n#cooling-lab button[aria-pressed=true]{color:white;background:#146359}\n#cooling-lab button:disabled{opacity:.48;cursor:default}\n#cooling-lab .fine{display:flex;align-items:center;gap:6px}\n#cooling-lab .fine button{min-width:44px;padding:5px;font-size:14px;white-space:nowrap}\n#cooling-lab input{display:block;flex:1;width:100%;min-width:0;margin:0;min-height:44px;accent-color:#12675d}\n#cooling-lab output{padding:9px 6px;background:white;border-radius:9px;margin-top:10px}\n#cooling-lab .sub{font-size:14px;text-align:center;color:#455858}\n<\/style>\n<div class=\"choices\" role=\"group\" aria-label=\"방 안의 온도\">\n<button type=\"button\" data-room=\"20\">실온 20 °C<\/button>\n<button type=\"button\" data-room=\"30\">실온 30 °C<\/button>\n<\/div>\n<svg viewBox=\"0 0 342 242\" role=\"img\"><\/svg>\n<label for=\"cooling-t\">차를 따른 지 <span><\/span>분<\/label>\n<div class=\"fine\">\n<button type=\"button\" data-back aria-label=\"0.1분 전\">−0.1분<\/button>\n<input type=\"range\" id=\"cooling-t\" min=\"0\" max=\"40\" step=\"0.1\" value=\"0\">\n<button type=\"button\" data-ahead aria-label=\"0.1분 뒤\">+0.1분<\/button>\n<\/div>\n<div class=\"choices\"><button type=\"button\" data-start>처음으로<\/button><button type=\"button\" data-later>10분 뒤<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<div class=\"sub\">온도 변화율 <strong><\/strong><\/div>\n<\/section>\n\n\n<h2>차가 식을수록 속도도 줄어든다<\/h2>\n<p>처음엔 차가 방 안 공기보다 60 °C 뜨거웠어. 10분 뒤에는 30 °C, 20분 뒤에는 15 °C 더 뜨거워. 차의 온도를 구하려면 그 차이에 실온 20 °C를 다시 더해야 해. 그래서 20분 뒤에는 35 °C가 돼.<\/p>\n<p>이 그림에선 <strong>차와 공기의 온도 차가 클수록 그에 비례해 빨리 식는다<\/strong>고 가정했어. 차 한 잔을 두 번 재서 얻은 값만으로는 그 가정이 맞는지 알 수 없어. 20분 뒤에 다시 재 보면 방금 한 예측을 시험할 수 있지.<\/p>\n<details><summary>같은 차를 30 °C인 방에 놓으면?<\/summary>\n<p>처음 차 온도는 80 °C로 두고 실온만 30 °C로 바꿔 봐. 처음 온도 차가 50 °C니까 10분 뒤에는 25 °C 차이가 나. 차는 55 °C야. 잔과 공기의 흐름 같은 다른 조건이 같아서 온도 차가 절반이 되는 시간도 같다고 가정했어.<\/p>\n<\/details>\n<p>이번에는 시간을 거꾸로 찾아보자. 실온을 20 °C로 돌리고 10분과 20분 사이에서 차가 40 °C보다 조금 뜨거운 때와 조금 차가운 때를 하나씩 찾아봐. <strong>0.1분씩<\/strong> 움직이면 그 사이를 얼마나 좁힐 수 있을까? 그 틈에서 차가 정확히 40 °C가 되는 때를 찾는 데 로그가 쓰여.<\/p>",
+ "zoom": "<h3 class=\"rd-sub\">똑같이 0으로 가는데, 나누면?<\/h3>\n<p>하루에 e배로 자라던 곡선 y = eˣ를 다시 보자. 가로 눈금 0에서 곡선의 높이는 1이었지. 그 점에 자를 대고 접선을 그으면, 오른쪽으로 1만큼 갈 때마다 직선은 1만큼 올라가.<\/p>\n<p>오른쪽으로 <strong>h<\/strong>만큼 가 보자. 곡선은 자를 따라가다가 조금씩 위로 벌어져. 우리가 잴 수 있는 게 두 가지야. 출발점부터 <strong>곡선이 올라간 높이<\/strong>, 그리고 그중 <strong>접선보다 더 올라간 높이<\/strong>야.<\/p>\n<p>먼저 <strong>전체<\/strong>를 고르고 h를 1에서 0.01까지 줄여 봐. 주황색 선이 가로로 간 거리의 몇 배인지 보자. 이번에는 <strong>접선과의 틈<\/strong>을 고르고 똑같이 해 봐.<\/p>\n<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}\n.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}\n.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}\n.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}\n.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}\n.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}\n.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}\n.hy-lab .hy-sub{font-size:14px;color:#395754}\n.hy-lab label{display:block;font-weight:600}\n.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}\n@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}\n<\/style><section class=\"hy-lab\" id=\"zoom-lab\" aria-label=\"지수곡선과 접선 확대\">\n<div class=\"hy-row\"><button type=\"button\" data-part=\"all\">전체<\/button><button type=\"button\" data-part=\"gap\">접선과의 틈<\/button><\/div>\n<svg viewBox=\"0 0 320 268\" role=\"img\"><\/svg>\n<div class=\"hy-sub\">오른쪽으로 간 거리 h<\/div>\n<div class=\"hy-row\"><button type=\"button\" data-h=\"1\">1<\/button><button type=\"button\" data-h=\"0.5\">0.5<\/button><button type=\"button\" data-h=\"0.1\">0.1<\/button><button type=\"button\" data-h=\"0.01\">0.01<\/button><button type=\"button\" data-h=\"0\">0 대입<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<div class=\"hy-sub\">가로와 세로를 같은 배율로 확대했어.<\/div>\n<\/section>\n\n\n<details><summary>가로로 간 거리는 같은데 왜 비가 다를까?<\/summary>\n<p>곡선이 올라간 높이 중에서 접선만큼 올라간 몫이 벌써 h야. 그래서 전체를 h로 나눈 값은 틈을 h로 나눈 값보다 언제나 1만큼 커.<\/p>\n<p>화면을 계속 확대해도 곡선은 출발점 가까이에서 접선에 착 붙어 보여. 틈이 h에 비해서도 작아지기 때문이야. 그래서 틈을 h로 나눈 값은 0에, 전체를 h로 나눈 값은 1에 가까워져.<\/p>\n<\/details>\n<p><strong>0 대입<\/strong>을 눌러 봐. 두 경우 모두 0을 0으로 나누게 돼. 이 한 장면만 봐서는 방금 서로 달랐던 두 결과를 구별할 길이 없어.<\/p>",
+ "angle": "<h3 class=\"rd-sub\">높이만 듣고 바퀴를 얼마나 돌렸는지 알 수 있을까?<\/h3>\n<p>반지름이 1인 바퀴 가장자리에 불빛을 하나 달았어. 맨 오른쪽에서 시작해 시계 반대 방향으로 30° 돌리면 불빛이 중심보다 0.5만큼 높아져.<\/p>\n<p>이제 더 돌린다고 생각해 봐. <strong>한 바퀴를 다 돌기 전에 같은 높이에 다시 올까?<\/strong> 아래 그림에서 수평선을 위아래로 끌어 보자. 원과 수평선이 만나는 자리가 불빛이 있을 수 있는 곳이야.<\/p>\n<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}\n.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}\n.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}\n.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}\n.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}\n.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}\n.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}\n.hy-lab .hy-sub{font-size:14px;color:#395754}\n.hy-lab label{display:block;font-weight:600}\n.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}\n@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}\n<\/style><section class=\"hy-lab\" id=\"angle-lab\" aria-label=\"높이에서 각 찾기\">\n<div class=\"hy-row\"><button type=\"button\" data-arc=\"both\">전체 원<\/button><button type=\"button\" data-arc=\"right\">오른쪽 반원<\/button><\/div>\n<svg viewBox=\"0 0 320 260\" role=\"img\" style=\"touch-action:none;cursor:ns-resize\"><\/svg>\n<label for=\"angle-y\">불빛의 높이 <span><\/span><\/label>\n<input type=\"range\" min=\"-100\" max=\"100\" step=\"1\" value=\"50\" id=\"angle-y\">\n<div class=\"hy-row\"><button type=\"button\" data-y=\"-50\">−0.5<\/button><button type=\"button\" data-y=\"50\">0.5<\/button><button type=\"button\" data-y=\"99\">0.99<\/button><button type=\"button\" data-y=\"100\">1<\/button><\/div>\n<output aria-live=\"polite\"><\/output>\n<div class=\"hy-sub\"><\/div>\n<\/section>\n\n\n<p><strong>오른쪽 반원<\/strong>을 고르고 높이를 다시 바꿔 봐. 높이가 음수면 출발점에서 시계 방향으로 돌린 각을 음수로 읽어. 이제 높이 하나마다 각이 몇 개씩 남지?<\/p>\n<details><summary>150°를 돌렸는데 계산기에는 왜 30°가 나올까?<\/summary>\n<p>30°와 150°는 사인값이 같아. 계산기를 도 단위로 맞추고 0.5의 역사인을 구하면 오른쪽 반원에서 답을 하나 골라 줘. −90°와 90°도 포함해. 그 답을 <strong>주값<\/strong>이라고 해.<\/p>\n<p>150°는 왼쪽 위, 30°는 오른쪽 위야. 높이로 바꿀 때 왼쪽인지 오른쪽인지에 대한 정보가 사라졌어. 그래서 높이만으로는 원래 어느 쪽이었는지 알아낼 수 없어.<\/p>\n<\/details>\n<p>높이를 1에 가까이 옮겨 봐. 맨 위에서 두 점이 하나로 만날 무렵에는 높이가 조금만 달라져도 각이 크게 달라져. 역사인의 기울기에는 무슨 일이 생길까?<\/p>",
+ "hyperbola": "<h3 class=\"rd-sub\">서로 거꾸로 변하는 두 수로 점을 찍으면?<\/h3>\n<p>두 수가 모두 1에서 출발해. 둘 다 계속 양수야. 한쪽이 두 배가 되면 다른 쪽은 절반이 돼. 한쪽이 네 배가 되면 다른 쪽은 4분의 1이 돼. 두 수를 곱하면 언제나 1이야.<\/p>\n<p>두 수의 <strong>한가운데<\/strong>를 가로 좌표 x로 잡아 보자. 세로 좌표 y는 <strong>첫째 수에서 x를 뺀 값<\/strong>으로 하자. 첫째 수가 더 작으면 점은 가로축 아래에 찍혀.<\/p>\n<p>첫째 수를 2로 바꿔서 점을 찍어 봐. 그다음 두 수를 맞바꾸면 점은 어디로 옮겨 갈까?<\/p>\n<p>아래에서 첫째 수는 eᵗ, 둘째 수는 e⁻ᵗ야. 조절 막대를 움직이면 지수 t가 바뀌어. 위쪽 눈금에는 두 수와 한가운데를, 아래쪽에는 점 (x, y)를 표시했어.<\/p>\n<style>.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}\n.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}\n.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}\n.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}\n.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}\n.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}\n.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}\n.hy-lab .hy-sub{font-size:14px;color:#395754}\n.hy-lab label{display:block;font-weight:600}\n.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}\n@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}\n<\/style><section class=\"hy-lab\" id=\"hyperbola-lab\" aria-label=\"역수 한 쌍으로 쌍곡선 그리기\">\n<div class=\"hy-row\"><button type=\"button\" data-power=\"0\">처음<\/button><button type=\"button\" data-power=\"1\">첫째 수 2<\/button><button type=\"button\" data-swap>맞바꾸기<\/button><\/div>\n<label for=\"hyperbola-t\"><\/label>\n<input id=\"hyperbola-t\" type=\"range\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"0\">\n<svg viewBox=\"0 0 320 310\" role=\"img\"><\/svg>\n<output aria-live=\"polite\"><\/output>\n<div class=\"hy-row\"><button type=\"button\" data-both aria-pressed=\"false\">두 갈래 보기<\/button><\/div>\n<div class=\"hy-sub\"><\/div>\n<\/section>\n\n\n<details><summary>두 수를 맞바꿔도 가로 좌표가 그대로인 까닭은?<\/summary>\n<p>2와 0.5의 한가운데는 1.25야. 어느 쪽을 먼저 말해도 마찬가지지. 다만 2는 한가운데보다 0.75 크고 0.5는 0.75 작아. 그래서 y만 부호가 바뀌어.<\/p>\n<\/details>\n<h2>곱이 1이라는 약속은 어디에 남아 있을까?<\/h2>\n<p>한가운데 x로부터 y만큼 가면 첫째 수, 반대쪽으로 같은 만큼 가면 둘째 수야. 두 수를 다시 쓰면 <strong>x + y<\/strong>와 <strong>x − y<\/strong>가 돼. 곱해 보자.<\/p>\n<blockquote>(x + y)(x − y) = x² − y² = 1<\/blockquote>\n<p>바퀴에 달린 불빛은 중심에서 늘 1만큼 떨어져 있었지. 피타고라스 정리로 쓰면 x² + y² = 1이야. 이번에는 둘을 빼면 1이 돼. 이 식을 만족하는 점들이 그리는 두 갈래 곡선을 <strong>쌍곡선<\/strong>이라고 해.<\/p>\n<p><strong>두 갈래 보기<\/strong>를 켜 봐. 두 수 모두 양수라서 한가운데 x도 양수야. 그래서 아무리 움직여도 우리 점은 오른쪽 가지에만 있어.<\/p>"
 };
 function startExample(key){
 if(key=="length"){
@@ -2818,11 +2821,173 @@ if(key=="cooling"){
 })();
 
 }
+if(key=="zoom"){
+
+(()=>{
+ const root=document.getElementById('zoom-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let h=1,part='all';
+ function draw(){
+   const d=h||1,x=t=>69+116*t/d,y=v=>229-116*v/d;
+   const rise=Math.expm1(h),base=part==='all'?0:h;
+   let s=label(12,21,'높이',dark,'start')+label(305,21,h?fmt(1/h)+'배 확대':'출발점',dark,'end');
+   for(let i=0;i<=3;i++){
+     const v=i*d/2;
+     s+=line(x(0),y(v),x(1.6*d),y(v),grid)+label(62,y(v)+5,fmt(1+v),dark,'end');
+     s+=line(x(v),y(0),x(v),y(1.7*d),grid);
+   }
+   s+=line(69,229,294,229)+line(69,229,69,30)+label(69,253,0);
+   const range=Math.log1p((d===1?1.78:1.65)*d);
+   s+=line(69,229,x(1.57*d),y(1.57*d),violet,2.7,'6 4')+label(267,65,'접선',violet,'start');
+   s+=path(Array.from({length:101},(_,i)=>[x(i*range/100),y(Math.expm1(i*range/100))]),teal);
+   s+=label(140,20,'곡선',teal);
+   if(h){
+     s+=line(x(h),y(0),x(h),y(h),grey,1,'3 3')+line(x(h),y(base),x(h),y(rise),rust,5);
+     s+=dot(x(h),y(base),rust,3.5)+dot(x(h),y(rise),rust,3.5)+label(x(h),253,'h = '+fmt(h));
+     s+=label(200,Math.max(129,y((rise+base)/2)+6),'≈ '+fmt(rise-base,6),rust,'start');
+   }
+   s+=dot(69,229,teal);
+   const name=part==='all'?'전체':'틈';
+   show(s,h?name+' ÷ h ≈ '+fmt((rise-base)/h,5):'0 ÷ 0은 정의되지 않아.',name+' · h = '+h);
+   press('data-h',h);press('data-part',part);
+ }
+ for(const b of root.querySelectorAll('[data-h]'))b.onclick=()=>{h=Number(b.dataset.h);draw()};
+ for(const b of root.querySelectorAll('[data-part]'))b.onclick=()=>{part=b.dataset.part;draw()};
+ draw();
+})();
+
+}
+if(key=="angle"){
+
+(()=>{
+ const root=document.getElementById('angle-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let mode='both';
+ function draw(){
+   const h=control.value/100,theta=Math.asin(h)*180/Math.PI,both=mode==='both';
+   const x=Math.sqrt(1-h*h)*100,y=130-100*h;
+   const rim=(sign,c)=>path(Array.from({length:121},(_,i)=>{
+     const a=i*Math.PI/120;
+     return [160+sign*100*Math.sin(a),130-100*Math.cos(a)];
+   }),c,4);
+   let s=line(36,130,282,130)+line(160,30,160,230)+rim(1,teal);
+   if(both)s+=rim(-1,violet);
+   s+=label(160,18,'1')+label(160,253,'−1')+label(273,153,'시작',dark,'start');
+   s+=line(22,y,266,y,rust,2,'6 3');
+   if(both&&x>0)s+=line(160,130,160-x,y,violet,2)+dot(160-x,y,violet,7);
+   s+=line(160,130,160+x,y,teal,2)+dot(160+x,y,teal,7)+dot(160,130,dark,3);
+   const deg=a=>fmt(a,2)+'°';
+   const result=both?(x?'두 점 · '+deg(h<0?180-theta:theta)+'와 '+deg(h<0?360+theta:180-theta):'한 점 · '+deg(h<0?270:90)):'주값 '+deg(theta);
+   $('label span').textContent=fmt(h);
+   $('.hy-sub').textContent=both?'0°에서 출발해 360° 직전까지 읽었어.':'−90°부터 90°까지 읽었어.';
+   show(s,result,'높이 '+fmt(h));press('data-arc',mode);press('data-y',control.value);
+ }
+ const move=e=>{
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   control.value=Math.round(130-p.y);draw();
+ };
+ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};
+ svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)};
+ for(const b of root.querySelectorAll('[data-arc]'))b.onclick=()=>{mode=b.dataset.arc;draw()};
+ for(const b of root.querySelectorAll('[data-y]'))b.onclick=()=>{control.value=b.dataset.y;draw()};
+ control.oninput=draw;draw();
+})();
+
+}
+if(key=="hyperbola"){
+
+(()=>{
+ const root=document.getElementById('hyperbola-lab');
+ const $=s=>root.querySelector(s), svg=$('svg'), control=$('input');
+const dark='#193e45',teal='#00756b',rust='#b9430d',grey='#849c9e',grid='#d3e1df',violet='#675298';
+const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
+const line=(x,y,X,Y,c=grey,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>';
+const label=(x,y,v,c=dark,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'" font-size="16">'+v+'</text>';
+const path=(points,c,w=3)=>'<polyline points="'+points.join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+function show(drawing,result,description){
+  svg.innerHTML=drawing;
+  $('output').textContent=result;
+  root.dataset.observation=description+' · '+result;
+  svg.setAttribute('aria-label',root.dataset.observation);
+  if(control)control.setAttribute('aria-valuetext',description);
+}
+function press(attr,key){
+  for(const b of root.querySelectorAll('['+attr+']'))b.setAttribute('aria-pressed',b.getAttribute(attr)===String(key));
+}
+
+ let both=false;
+ function draw(){
+   const t=control.value*Math.LN2,a=Math.exp(t),b=Math.exp(-t),x=(a+b)/2,y=(a-b)/2;
+   const X=v=>160+54*v,Y=v=>184-54*v,N=v=>26+67*v;
+   let s=line(26,33,294,33,grey,1.5)+line(N(a),33,N(b),33,violet,3);
+   s+=label(N(x),17,'가운데 '+fmt(x))+dot(N(b),33,violet,7)+dot(N(a),33,rust,5);
+   s+=line(N(x),24,N(x),42,dark,2)+label(26,56,0)+label(294,56,4);
+   for(let k=-2;k<=2;k++){
+     s+=line(X(k),Y(-2),X(k),Y(2),grid)+line(X(-2),Y(k),X(2),Y(k),grid);
+     if(k)s+=label(X(k)-(Math.abs(k)===1?k*14:0),Y(0)+(y<0?-8:19),k,dark)+label(149,Y(k)+5,k,dark,'end');
+   }
+   s+=line(31,184,288,184,dark)+line(160,68,160,298,dark)+label(302,190,'x')+label(174,73,'y');
+   const branch=(sign,c)=>path(Array.from({length:161},(_,i)=>{
+     const v=(i-80)/40;
+     return [X(sign*Math.hypot(1,v)),Y(v)];
+   }),c,3.5);
+   s+=branch(1,teal);
+   if(both)s+=branch(-1,violet);
+   s+=line(X(0),Y(y),X(x),Y(y),rust,1.8,'4 3')+line(X(x),Y(0),X(x),Y(y),rust,1.8,'4 3')+dot(X(x),Y(y),rust,7);
+   const pair='첫째 '+fmt(a)+' · 둘째 '+fmt(b);
+   $('label').textContent=pair;
+   $('.hy-sub').textContent='t ≈ '+fmt(t)+(both?' · x² − y² = 1':'');
+   const sign=Number.isInteger(Number(control.value))?' = ':' ≈ ';
+   show(s,'x'+sign+fmt(x)+' · y'+sign+fmt(y),pair);
+   $('[data-both]').setAttribute('aria-pressed',both);
+ }
+ for(const b of root.querySelectorAll('[data-power]'))b.onclick=()=>{control.value=b.dataset.power;draw()};
+ $('[data-swap]').onclick=()=>{control.value=-control.value;draw()};
+ $('[data-both]').onclick=()=>{both=!both;draw()};
+ control.oninput=draw;draw();
+})();
+
+}
 }
 /* STUDY EXAMPLES END */
-const examplesByUnit={'f-measure':['length','units','cube'],'f-method':['research','sugar'],'f-count':['count'],'f-infer':['averages'],'f-intapp':['cone'],'p-motion':['motion','time'],'f-space':['space'],'f-expo':['growth']};
-const inlineScenes={'f-space':{3:'slices'},'f-expo':{3:'cooling'}};
-const exampleNames={length:'길이',units:'단위 환산',cube:'겉넓이와 부피',research:'구슬 사진',sugar:'각설탕 실험',motion:'이동 거리와 변위',count:'신호와 통신선',averages:'평균의 분포',cone:'원뿔 컵',time:'시간과 위치',space:'두 막대와 벡터곱',slices:'그릇의 단면',growth:'지수함수의 변화율',cooling:'찻잔이 식는 동안'};
+const examplesByUnit={'f-measure':['length','units','cube'],'f-method':['research','sugar'],'f-count':['count'],'f-infer':['averages'],'f-intapp':['cone'],'p-motion':['motion','time'],'f-space':['space'],'f-expo':['growth'],'f-hyper':['zoom']};
+const inlineScenes={'f-space':{3:'slices'},'f-expo':{3:'cooling'},'f-hyper':{2:'angle',3:'hyperbola'}};
+const exampleNames={length:'길이',units:'단위 환산',cube:'겉넓이와 부피',research:'구슬 사진',sugar:'각설탕 실험',motion:'이동 거리와 변위',count:'신호와 통신선',averages:'평균의 분포',cone:'원뿔 컵',time:'시간과 위치',space:'두 막대와 벡터곱',slices:'그릇의 단면',growth:'지수함수의 변화율',cooling:'찻잔이 식는 동안',zoom:'곡선과 접선 사이',angle:'높이에서 각 찾기',hyperbola:'쌍곡선 그리기'};
 function openingKey(sv){
   const R=sv.reader;
   if(!R||R.whole||R.toc)return '';
@@ -2861,6 +3026,9 @@ function mountExamples(){
     cone:'물은 가로로 잘라 쌓아 봤어. 컵에 쓸 종이의 넓이를 구할 때도 띠의 폭을 수직으로 재면 될까?',
     count:'관측소가 백 곳이라면 어떻게 셀까? 먼저 보내는 곳을 하나 정해 보자.',
     space:'탁자 대신 기울어진 판에 막대를 꽂는다면 어떨까? 두 화살표의 좌표로 판에 수직인 방향을 찾아보자.',
+    zoom:'두 비의 극한을 그림 없이도 구할 수 있을까?',
+    angle:'이제 한 바퀴를 2π로 재 보자. 30°와 150°는 각각 몇 라디안일까?',
+    hyperbola:'이제 두 좌표를 대문자 X와 Y로 적고, 각각을 지수함수로 써 보자.',
     growth:'넓이에서 시간을 거꾸로 찾을 때, 한 넓이에 두 시각이 대응하면 어떤 일이 생길까?',
     cooling:'방 안 공기와의 온도 차를 한 글자로 놓아 보자. 그 차이가 줄어드는 속도를 어떻게 식으로 쓸까?',
     slices:'이번에는 칼을 세워서 그릇의 중심을 지나도록 잘라 보자. 잘록한 옆면에는 어떤 곡선이 남을까?',

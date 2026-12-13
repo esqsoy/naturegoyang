@@ -1,0 +1,11 @@
+.hy-lab{margin:1.2em 0;padding:12px 8px;background:#f3f7f6;border:1px solid #d7e5e1;color:#183f40;border-radius:16px;font:normal 16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;word-break:keep-all}
+.hy-lab svg{display:block;width:100%;height:auto;max-width:400px;margin:4px auto}
+.hy-lab .hy-row{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.hy-lab button{background:white;border:1px solid #91aca9;border-radius:10px;color:#144d49;font:inherit;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}
+.hy-lab button[aria-pressed=true]{background:#0b635e;color:white;border-color:#0b635e}
+.hy-lab input{display:block;min-height:44px;width:94%;margin:0 auto;accent-color:#0b635e}
+.hy-lab output{display:block;font-size:16px;font-weight:650;background:white;border-radius:10px;padding:10px 5px;margin-top:8px}
+.hy-lab .hy-sub{font-size:14px;color:#395754}
+.hy-lab label{display:block;font-weight:600}
+.hy-lab :focus-visible{outline:3px solid #b55013;outline-offset:2px}
+@media(max-width:385px){.hy-lab button{font-size:14px;padding:5px 7px}.hy-lab .hy-row{gap:4px}}
