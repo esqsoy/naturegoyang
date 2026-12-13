@@ -31,11 +31,13 @@ function inspect({id,md}){
       out.sliders++;
       if(k.getBoundingClientRect().right>k.parentElement.getBoundingClientRect().right+1||k.scrollWidth>k.clientWidth+1)out.err.push([i+1,'slider']);
     }
-    if(c.key==='slices'){
-      out.slices=i+1;
-      if(objOfChunk(chunks)(chunks[i+1])!==3)out.err.push([i+1,'slices']);
+    if(c.key==='slices'||c.key==='cooling'){
+      out[c.key]=i+1;
+      if(objOfChunk(chunks)(chunks[i+1])!==3)out.err.push([i+1,c.key]);
     }
   }
+  const expected={'f-space':'slices','f-expo':'cooling'}[id];
+  if(expected&&!out[expected])out.err.push(['missing',expected]);
   return out;
 }
 

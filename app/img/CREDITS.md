@@ -26,3 +26,7 @@
 | `img/f-method-gold-nano.jpg` | f-method | Au nanoparticles | Nikonianman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [출처](https://commons.wikimedia.org/wiki/File:Au_nanoparticles.jpg) | 없음 |
 | `img/f-method-hiv.jpg` | f-method | HIV-budding-Color cropped (CDC PHIL #10000) | CDC/C. Goldsmith (content providers CDC/C. Goldsmith, P. Feorino, E. L. Palmer, W. R. McManus) | [public domain](https://commons.wikimedia.org/wiki/Template:PD-USGov-HHS-CDC) | [출처](https://commons.wikimedia.org/wiki/File:HIV-budding-Color_cropped.jpg) | 세로 1400px로 줄임 |
 | `img/f-sci-seismogram.jpg` | f-sci | 2014 American Canyon earthquake seismometer | DarTar | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [출처](https://commons.wikimedia.org/wiki/File:2014_American_Canyon_earthquake_seismometer.jpg) | 가로 1200px로 줄임 |
+
+### 조작 장면의 삽화
+
+협업 팀 아르키가 38번 막대와 그릇(space-hinge.jpg, space-vessels.jpg), 41번 찻잔(cooling-tea.jpg)의 장면을 정해 이미지 생성 도구로 제작하고 가로 960화소 JPEG로 저장했다. 수치와 곡선은 실습에서 직접 계산한다.

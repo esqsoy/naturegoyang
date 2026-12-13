@@ -10,7 +10,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
   p.setDefaultTimeout(5000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   const l=s=>p.locator(s),click=s=>l(s).click(),scene=()=>l('[data-scene]').getAttribute('data-scene');
-  for(const key of ['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices']){
+  for(const key of ['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices','growth','cooling']){
    await p.goto(base+'study.html#'+key);assert.equal(await scene(),key);
    assert.equal(await l('.shelf').count(),1);
    let id='#'+({length:'rulelab',research:'frames-lab'}[key]||key+'-lab');
@@ -63,7 +63,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    if(key==='motion'){
     await l(id+' button').nth(1).click();assert.match(await l(id).getAttribute('data-observation'),/현재 3/);
    }
-   if(key==='space'||key==='slices'){
+   if(['space','slices','cooling'].includes(key)){
     await l('[data-scene] img').evaluate(img=>img.decode());
     assert.equal(await l('[data-scene] img').evaluate(img=>img.naturalWidth),960);
    }
@@ -81,6 +81,28 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    if(key==='slices'){
     await click(id+' [data-z="-3"]');assert.match(await l(id+' output').innerText(),/오른쪽 2/);
     await click(id+' [data-z="0"]');assert.match(await l(id+' output').innerText(),/왼쪽 2, 오른쪽 1/);
+   }
+   if(key==='growth'){
+    const ratio=()=>l(id+' strong').innerText();
+    assert.equal(await ratio(),'1/일');
+    await click(id+' [data-gap="0.1"]');assert.equal(await ratio(),'0.718/일');
+    await click(id+' [data-gap="0"]');assert.equal(await ratio(),'0.693/일');
+    await l('#growth-t').press('End');assert.match(await l(id+' output').innerText(),/1.386/);
+    await click(id+' [data-base="3"]');assert.equal(await ratio(),'1.099/일');
+    await click(id+' [data-base="e"]');assert.equal(await ratio(),'1/일');
+   }
+   if(key==='cooling'){
+    const result=()=>l(id+' output').innerText();
+    for(const temp of [50,35,27.5,23.8]){
+     await click(id+' [data-later]');assert((await result()).includes(temp+' °C'));
+    }
+    assert(await l(id+' [data-later]').isDisabled());
+    await l('#cooling-t').evaluate(e=>{e.value=15.8;e.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.match(await result(),/40\.1 °C/);
+    await click(id+' [data-ahead]');assert.match(await result(),/39\.9 °C/);
+    await click(id+' [data-back]');assert.match(await result(),/40\.1 °C/);
+    await click(id+' [data-room="30"]');await click(id+' [data-start]');
+    await click(id+' [data-later]');assert.match(await result(),/55 °C/);
    }
    if(key==='time'){
     await l(id+' button').last().click();assert.match(await l(id+' output').innerText(),/A 4 cm · B 7 cm/);
@@ -130,7 +152,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await click('.rd-next');
    }
    assert(await l('.rd-next').isDisabled());
-   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices']);
+   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices','growth','cooling']);
    console.log('pages',seen.length);
    await p.reload();assert(await l('.rd-next').isDisabled());
   }

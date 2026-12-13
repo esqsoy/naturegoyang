@@ -11,7 +11,7 @@ src = app.read_text(encoding='utf8')
 parts = {}
 init = []
 for path, key, _ in reader['LESSONS']:
-    html = '\n'.join(reader['lesson'](path))
+    html = '\n'.join(reader['lesson'](path, for_app=True))
     # Only the maintained local widgets have executable source.
     codes = re.findall(r'<script>(.*?)</script>', html, re.S)
     assert len(codes) == (2 if key in ('length','cube') else 1), key

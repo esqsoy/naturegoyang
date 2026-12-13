@@ -1,0 +1,86 @@
+<section id="growth-lab" aria-label="하루 동안 늘어나는 배수와 순간 변화율">
+<style>
+#growth-lab{background:#f4f7f3;padding:14px 10px;border-radius:14px;color:#1d3938;margin:1em 0;font:normal 15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#growth-lab svg{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+#growth-lab label,#growth-lab output{display:block;font-weight:600;text-align:center}
+#growth-lab .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+#growth-lab button{font:inherit;min-height:44px;border-radius:10px;padding:5px 10px;color:#174946;background:white;border:1px solid #92aca4;cursor:pointer}
+#growth-lab button[aria-pressed=true]{color:white;background:#146359}
+#growth-lab input{display:block;width:100%;margin:0;min-height:40px;accent-color:#12675d}
+#growth-lab output{padding:9px 6px;background:white;border-radius:9px;margin-top:10px}
+#growth-lab .sub{font-size:14px;text-align:center;color:#455858}
+</style>
+<div class="choices" role="group" aria-label="하루가 지나면 몇 배가 될까">
+<button type="button" data-base="2">2배</button>
+<button type="button" data-base="3">3배</button>
+<button type="button" data-base="e">e배</button>
+</div>
+<svg viewBox="0 0 338 244" role="img"></svg>
+<label for="growth-t">시작 시각 <span></span>일</label>
+<input type="range" id="growth-t" min="0" max="1" step="0.05" value="0">
+<div class="sub">시간 간격</div>
+<div class="choices" role="group" aria-label="시간 간격">
+<button type="button" data-gap="1">1일</button>
+<button type="button" data-gap="0.1">0.1일</button>
+<button type="button" data-gap="0.01">0.01일</button>
+<button type="button" data-gap="0">접선</button>
+</div>
+<output aria-live="polite"></output>
+<div class="sub">기울기 ÷ 높이 <strong></strong></div>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('growth-lab');
+  const find=selector=>root.querySelector(selector);
+  const svg=find('svg');
+  const format=n=>String(Number(n.toFixed(3)));
+  let base='2', gap=1;
+  function draw(){
+    const b=base==='e'?Math.E:Number(base);
+    const t=Number(find('input').value);
+    const height=b**t;
+    const rate=gap===0?Math.log(b):Math.expm1(gap*Math.log(b))/gap;
+    const slope=height*rate;
+    const top=9;
+    const x=v=>36+140*v;
+    const y=v=>209-176*v/top;
+    const point=(u,v)=>x(u)+','+y(v);
+    const grid='#c5d5cf',ink='#3b5350',green='#006f62',orange='#bb4a0b';
+    let graph='<defs><clipPath id="growth-field"><rect x="36" y="23" width="280" height="186"/></clipPath></defs>';
+    function line(a,c,d,e,color,width=1,dash=''){
+      return '<line x1="'+x(a)+'" y1="'+y(c)+'" x2="'+x(d)+'" y2="'+y(e)+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+    }
+    function label(px,py,txt,anchor='middle'){
+      return '<text font-size="14" x="'+px+'" y="'+py+'" fill="'+ink+'" text-anchor="'+anchor+'">'+txt+'</text>';
+    }
+    graph+=label(6,16,'넓이 (cm²)','start');
+    for(let v=0;v<=top;v+=3){
+      graph+=line(0,v,2,v,grid)+label(28,y(v)+5,v,'end');
+    }
+    for(const day of [0,1,2])graph+=line(day,0,day,top,grid)+label(x(day),231,day+'일');
+    const path=Array.from({length:121},(_,i)=>point(i/60,b**(i/60))).join(' ');
+    graph+='<polyline points="'+path+'" stroke="'+green+'" stroke-width="3" fill="none"/>';
+    graph+=line(t,0,t,height,green,2,'4 3');
+    graph+='<g clip-path="url(#growth-field)">'+line(0,height-slope*t,2,height+slope*(2-t),orange,2.5)+'</g>';
+    function dot(u,v,color){
+      return '<circle cx="'+x(u)+'" cy="'+y(v)+'" r="5.5" fill="'+color+'" stroke="white" stroke-width="1.6"/>';
+    }
+    if(gap>0)graph+=dot(t+gap,b**(t+gap),orange);
+    graph+=dot(t,height,green);
+    svg.innerHTML=graph;
+    find('label span').textContent=t;
+    const kind=gap===0?'순간':'평균';
+    const summary='넓이 '+format(height)+' cm² · '+kind+' 변화율 '+format(slope)+' cm²/일';
+    find('output').textContent=summary;
+    find('strong').textContent=format(rate)+'/일';
+    root.dataset.observation='하루에 '+base+'배, '+t+'일, '+(gap===0?'접선':gap+'일 간격')+' · '+summary+' · 기울기 ÷ 높이 '+format(rate)+'/일';
+    svg.setAttribute('aria-label',root.dataset.observation);
+    for(const btn of root.querySelectorAll('[data-base]'))btn.setAttribute('aria-pressed',btn.dataset.base===base);
+    for(const btn of root.querySelectorAll('[data-gap]'))btn.setAttribute('aria-pressed',Number(btn.dataset.gap)===gap);
+  }
+  for(const btn of root.querySelectorAll('[data-base]'))btn.onclick=()=>{base=btn.dataset.base;draw()};
+  for(const btn of root.querySelectorAll('[data-gap]'))btn.onclick=()=>{gap=Number(btn.dataset.gap);draw()};
+  find('input').oninput=draw;
+  draw();
+})();
+</script>

@@ -1,0 +1,87 @@
+<section id="cooling-lab" aria-label="실온과 차의 온도 차이">
+<style>
+#cooling-lab{background:#f4f7f3;padding:14px 10px;border-radius:14px;color:#1d3938;margin:1em 0;font:normal 15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#cooling-lab svg{display:block;width:100%;max-width:460px;height:auto;margin:6px auto}
+#cooling-lab label,#cooling-lab output{display:block;font-weight:600;text-align:center}
+#cooling-lab .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+#cooling-lab button{font:inherit;min-height:44px;border-radius:10px;padding:5px 10px;color:#174946;background:white;border:1px solid #92aca4;cursor:pointer}
+#cooling-lab button[aria-pressed=true]{color:white;background:#146359}
+#cooling-lab button:disabled{opacity:.48;cursor:default}
+#cooling-lab .fine{display:flex;align-items:center;gap:6px}
+#cooling-lab .fine button{min-width:44px;padding:5px;font-size:14px;white-space:nowrap}
+#cooling-lab input{display:block;flex:1;width:100%;min-width:0;margin:0;min-height:44px;accent-color:#12675d}
+#cooling-lab output{padding:9px 6px;background:white;border-radius:9px;margin-top:10px}
+#cooling-lab .sub{font-size:14px;text-align:center;color:#455858}
+</style>
+<div class="choices" role="group" aria-label="방 안의 온도">
+<button type="button" data-room="20">실온 20 °C</button>
+<button type="button" data-room="30">실온 30 °C</button>
+</div>
+<svg viewBox="0 0 342 242" role="img"></svg>
+<label for="cooling-t">차를 따른 지 <span></span>분</label>
+<div class="fine">
+<button type="button" data-back aria-label="0.1분 전">−0.1분</button>
+<input type="range" id="cooling-t" min="0" max="40" step="0.1" value="0">
+<button type="button" data-ahead aria-label="0.1분 뒤">+0.1분</button>
+</div>
+<div class="choices"><button type="button" data-start>처음으로</button><button type="button" data-later>10분 뒤</button></div>
+<output aria-live="polite"></output>
+<div class="sub">온도 변화율 <strong></strong></div>
+</section>
+<script>
+(()=>{
+  const root=document.getElementById('cooling-lab');
+  const find=selector=>root.querySelector(selector);
+  const slider=find('input'),svg=find('svg');
+  let room=20;
+  function draw(){
+    const t=Number(slider.value);
+    const difference=minutes=>(80-room)*2**(-minutes/10);
+    const delta=difference(t);
+    const temp=room+delta;
+    const x=m=>33+7*m,y=c=>207-2.15*c;
+    const fmt=n=>String(Number(n.toFixed(1)));
+    const green='#056e64',orange='#b4440d',ink='#304c49';
+    function label(px,py,value,align='middle'){
+      return '<text x="'+px+'" y="'+py+'" font-size="14" text-anchor="'+align+'" fill="'+ink+'">'+value+'</text>';
+    }
+    function line(x1,y1,x2,y2,color,width=1,dash=''){
+      return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+    }
+    let graph=label(6,16,'온도 (°C)','start');
+    for(let c=0;c<=80;c+=20){
+      graph+=line(x(0),y(c),x(40),y(c),'#c9d8d2')+label(26,y(c)+5,c,'end');
+    }
+    for(let m=0;m<=40;m+=10){
+      graph+=line(x(m),y(0),x(m),y(80),'#c9d8d2')+label(x(m),230,m+'분');
+    }
+    const path=Array.from({length:161},(_,i)=>x(i/4)+','+y(room+difference(i/4))).join(' ');
+    graph+=line(x(0),y(room),x(40),y(room),green,2,'5 4');
+    graph+=label(304,y(room)+18,'실온 '+room+' °C','end');
+    graph+='<polyline fill="none" points="'+path+'" stroke="'+orange+'" stroke-width="3"/>';
+    graph+=line(x(t),y(room),x(t),y(temp),green,4);
+    for(const [value,color] of [[room,green],[temp,orange]]){
+      graph+='<circle cx="'+x(t)+'" cy="'+y(value)+'" r="5" stroke="white" stroke-width="1.5" fill="'+color+'"/>';
+    }
+    svg.innerHTML=graph;
+    find('label span').textContent=fmt(t);
+    const result='차 온도 '+fmt(temp)+' °C · 실온과의 차이 '+fmt(delta)+' °C';
+    const rate='−'+(Math.LN2*delta/10).toFixed(2)+' °C/분';
+    find('output').textContent=result;
+    find('strong').textContent=rate;
+    find('[data-back]').disabled=t<=0;
+    find('[data-ahead]').disabled=t>=40;
+    find('[data-later]').disabled=t>30;
+    root.dataset.observation='실온 '+room+' °C · '+fmt(t)+'분 · '+result+' · 온도 변화율 '+rate;
+    svg.setAttribute('aria-label',root.dataset.observation);
+    for(const btn of root.querySelectorAll('[data-room]'))btn.setAttribute('aria-pressed',Number(btn.dataset.room)===room);
+  }
+  for(const btn of root.querySelectorAll('[data-room]'))btn.onclick=()=>{room=Number(btn.dataset.room);draw()};
+  find('[data-later]').onclick=()=>{slider.value=Number(slider.value)+10;draw()};
+  find('[data-start]').onclick=()=>{slider.value=0;draw()};
+  find('[data-back]').onclick=()=>{slider.stepDown();draw()};
+  find('[data-ahead]').onclick=()=>{slider.stepUp();draw()};
+  slider.oninput=draw;
+  draw();
+})();
+</script>
