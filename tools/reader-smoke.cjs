@@ -189,6 +189,29 @@ function sweep(el,key){
    if(width===390&&process.env.SHOTS)await l(id).screenshot({path:key+'.png'});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
+  // Check every referenced photo in the reader, including old-style lessons without scenes.
+  const photos=await p.evaluate(()=>Object.entries(studyPages).flatMap(([id,md])=>
+    Array.from(md.matchAll(/^src img\/([\w-]+)\.jpg$/gm),m=>[id,m[1]])));
+  assert.equal(photos.length,19);
+  for(const [unit,key] of photos){
+   await p.goto(base+'study.html#'+key);
+   assert.equal(await p.evaluate(()=>UI.study.id),unit);
+   const button=l('.rd-body .photo-open:has(img[src="img/'+key+'.jpg"])');
+   await button.locator('img').evaluate(img=>img.decode());
+   await button.click();
+   const pop=l('.photo-view[open]');
+   await pop.waitFor();
+   assert.equal(await pop.locator('img').getAttribute('src'),'img/'+key+'.jpg');
+   assert(await pop.locator('.g-credit a').isVisible());
+   await pop.getByText('확대',{exact:true}).click();
+   assert(await pop.locator('.photo-pan').evaluate(el=>el.scrollWidth>el.clientWidth));
+   await pop.getByText('전체 보기',{exact:true}).click();
+   await pop.getByText('닫기',{exact:true}).click();
+   await pop.waitFor({state:'detached'});
+   assert(await button.evaluate(el=>document.activeElement===el));
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  console.log('photos',photos.length);
   // Verify the numerical readouts at the extremes, then at the optimum.
   for(const [key,checks] of [['averages',[[0,2,.5,1.5,1,2]]],['cone',[[0,0,1.5,2,3,4],[0,3,2,1.5,4,0]]],['angle',[[0,.1,.9,.45,-1,.45],[1,2.76,2,1.09]]]]){
    await p.goto(base+'study.html#'+key);
@@ -214,7 +237,7 @@ function sweep(el,key){
   if(width<980){
    await p.goto(base+'study.html#length');
    const seen=[],scenes=[];
-   for(let i=0;i<400;i++){
+   for(let i=0;i<600;i++){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
       document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
       document.querySelector('.rd-next').disabled]);
@@ -224,7 +247,7 @@ function sweep(el,key){
     await click('.rd-next');
    }
    assert(await l('.rd-next').isDisabled());
-   assert.deepEqual(scenes,['length','units','cube','research','sugar','count','averages','cone','motion','time','space','slices','growth','cooling','zoom','angle','hyperbola']);
+   assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);
    console.log('pages',seen.length);
    await p.reload();assert(await l('.rd-next').isDisabled());
   }

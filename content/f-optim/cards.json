@@ -165,7 +165,7 @@
   "q": "연쇄 법칙을 거꾸로 읽은 부정적분 공식 둘은? ($F'=f$)",
   "a": "$\\int f(ax+b)\\,dx=\\dfrac1aF(ax+b)+C$ ($a\\neq0$), $\\int[g(x)]^ng'(x)\\,dx=\\dfrac{[g(x)]^{n+1}}{n+1}+C$ ($n\\neq-1$).",
   "h": "추측해 미분해 보고 상수를 고친다. 체계로 만든 것이 치환 적분이다.",
-  "t": "∫f(ax+b)dx=F(ax+b)/a+C, ∫g^n g' dx=g^(n+1)/(n+1)+C"
+  "t": "a!=0이면 int f(ax+b)dx=F(ax+b)/a+C, n!=-1이면 int g^n g' dx=g^(n+1)/(n+1)+C"
  },
  {
   "id": "c22",

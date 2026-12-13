@@ -90,6 +90,10 @@ def credits():
         src = r['source'].replace('(', '%28').replace(')', '%29')
         got = '' if os.path.exists(os.path.join(REPO, 'app', k)) else ' (받기 전)'
         lines.append(f'| `{k}`{got} | {r.get("unit", "")} | {r.get("title", "")} | {r.get("author", "")} | {lic} | [출처]({src}) | {r.get("changes", "")} |')
+    lines.extend(['', '### 조작 장면의 삽화', '',
+                  '협업 팀 아르키가 장면을 정해 이미지 생성 도구로 제작하고 가로 960화소 JPEG로 저장했다. 수치와 곡선은 실습에서 직접 계산한다.', ''])
+    for k, page in sorted(load()['illustrations'].items()):
+        lines.append(f'- [{k}](../../{page})')
     open(os.path.join(IMG, 'CREDITS.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
     print(f'CREDITS.md {len(reg)}개')
 
@@ -119,11 +123,18 @@ def check():
     for k in used:
         if k not in reg:
             errs.append(f'{k}: 장부에 없다({", ".join(used[k])})')
+    illustrations = load()['illustrations']
+    for k, page in illustrations.items():
+        if not os.path.isfile(os.path.join(REPO, 'app', k)):
+            errs.append(f'{k}: 장면 삽화가 없다')
+        with open(os.path.join(REPO, page), encoding='utf-8') as src:
+            if f'](../app/{k})' not in src.read():
+                errs.append(f'{k}: {page}에서 쓰지 않는다')
     if os.path.isdir(IMG):
         for f in os.listdir(IMG):
-            if f != 'CREDITS.md' and f'img/{f}' not in reg:
+            if f != 'CREDITS.md' and f'img/{f}' not in reg and f'img/{f}' not in illustrations:
                 errs.append(f'app/img/{f}: 장부에 없는 파일')
-    print('\n'.join(errs) or f'맞음: 그림 {len(reg)}개, 설명에서 {sum(len(v) for v in used.values())}곳')
+    print('\n'.join(errs) or f'맞음: 그림 {len(reg)}개와 삽화 {len(illustrations)}개, 설명에서 {sum(len(v) for v in used.values())}곳')
     return 1 if errs else 0
 
 

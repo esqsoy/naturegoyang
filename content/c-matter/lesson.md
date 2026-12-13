@@ -358,7 +358,7 @@ cap 가로축은 −20 °C 얼음 10.0 g에 가한 에너지(kJ), 세로축은 �
 
 **거름**(filtration)은 거름종이처럼 작은 구멍이 있는 막에 혼합물을 부어, 구멍을 지나는 액체와 지나지 못하는 고체를 나누는 방법이다. **증류**(蒸溜, distillation)는 액체를 끓여 생긴 기체를 식혀 다시 액체로 모으는 방법이다. **분별 증류**(分別蒸溜, fractional distillation)는 끓는점이 다른 여러 액체를 끓는점 차례로 나누어 모으는 증류이다. **재결정**(再結晶, recrystallization)은 온도에 따라 용해도가 크게 변하는 고체를 뜨거운 용매에 녹였다가 식혀 순수한 결정으로 얻는 방법이다. **크로마토그래피**(chromatography)는 혼합물을 종이 같은 물질에 묻히고 용매를 흘려, 성분마다 용매를 따라 이동하는 빠르기가 다른 것으로 나누는 방법이다.
 
-분별 깔때기와 크로마토그래피는 실제로 이렇게 보인다.
+아래 두 사진에서 섞여 있던 물질이 갈라진 자리를 찾아보자. 첫 사진에서는 위아래를, 두 번째 사진에서는 종이 한가운데부터 가장자리까지를 살펴본다.
 
 ```img
 src img/c-matter-separatory-funnel.jpg
@@ -382,8 +382,8 @@ url https://commons.wikimedia.org/wiki/File:Chromatographieren-eines-Filzstiftes
 
 ```img
 src img/c-matter-distillation.jpg
-alt 왼쪽 파란 가열기에 꽂힌 유리 플라스크에서 긴 유리관이 오른쪽 아래로 비스듬히 뻗어, 얼음이 든 비커 속 작은 병 위에서 끝난다
-cap 실험실의 증류 장치. 왼쪽 가열기 속 플라스크에서 액체를 끓이면, 생긴 기체가 위로 올라가 비스듬한 관(냉각기)을 지나며 식어 액화하고, 오른쪽 비커 속 작은 병에 모인다.
+alt 왼쪽 파란 가열기 위 유리 플라스크에서 긴 유리관이 오른쪽 아래로 비스듬히 이어져 용기 안으로 들어간다
+cap 실험실의 증류 장치. 왼쪽 가열기 속 플라스크에서 액체를 끓이면, 생긴 기체가 위로 올라가 비스듬한 관(냉각기)을 지나며 식어 액화하고, 오른쪽 용기에 모인다.
 credit Arlen(원본)·Mario Link(고친 판) · CC BY 2.0 · 위키미디어 공용(원본 Flickr)
 url https://commons.wikimedia.org/wiki/File:Distillation_2-3.jpg
 ```
