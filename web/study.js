@@ -14,14 +14,42 @@ const placeKey='ng.study.reader.1';
 let places={};
 try{places=JSON.parse(localStorage.getItem(placeKey))||{}}catch{}
 const nextUnit=id=>unitIds[unitIds.indexOf(id)+1];
-// 도입은 질문을 먼저 읽고 필요할 때 목표와 용어를 펼친다.
-previewHTML=function(n,src){
-  const terms=lessonTerms(src);
-  const goals=n.obj.map(o=>'<li>'+esc(o)+'</li>').join('');
-  const chips=terms.map(t=>'<span class="tchip">'+inl(t)+'</span>').join('');
-  return '<div class="preview"><details><summary>이 단원에서 배울 것</summary><ol>'+goals+'</ol></details>'+
-    (terms.length?'<details><summary>미리 보는 용어 '+terms.length+'개</summary><div class="term-chips">'+chips+'</div></details>':'')+'</div>';
-};
+// 목표는 각 절에서 읽고, 목록과 용어의 첫 정의는 목차에서 찾는다.
+previewHTML=()=>'';
+function unitIndex(sv,chunks){
+  const toc=document.querySelector('.rd-body .toc');
+  if(!toc||toc.querySelector('.unit-index'))return;
+  const idx=document.createElement('div');
+  idx.className='unit-index';
+  const terms=new Map(),of=objOfChunk(chunks);
+  chunks.forEach((c,j)=>{
+    if(c.type==='text')for(const name of lessonTerms(c.body))if(!terms.has(name))terms.set(name,j);
+  });
+  function group(label,entries,cls){
+    if(!entries.length)return;
+    const d=document.createElement('details'),head=document.createElement('summary');
+    head.textContent=label+' '+entries.length+'개';d.className=cls;d.append(head);
+    const list=document.createElement('div');
+    for(const [name,j] of entries){
+      const jump=document.createElement('button');
+      jump.type='button';jump.dataset.act='rd-go';jump.dataset.i=j;
+      jump.innerHTML='<span>'+inl(name)+'</span><small>'+(j+1)+'쪽</small>';
+      if(cls==='idx-terms')jump.onclick=()=>{
+        const target=jump.firstElementChild.textContent;
+        requestAnimationFrame(()=>{
+          if(UI.study!==sv||sv.reader.i!==j)return;
+          const word=[...document.querySelectorAll('.rd-body .md strong')].find(e=>e.textContent.trim()===target);
+          if(word){word.classList.add('term-found');word.scrollIntoView({block:'center',behavior:'instant'})}
+        });
+      };
+      list.append(jump);
+    }
+    d.append(list);idx.append(d);
+  }
+  group('학습 목표',NODE[sv.id].obj.map((name,i)=>[name,chunks.findIndex(c=>of(c)===i+1&&c.type==='text')]).filter(([,j])=>j>=0),'idx-goals');
+  group('용어 찾기',[...terms].sort(([a],[b])=>a.localeCompare(b,'ko')),'idx-terms');
+  toc.prepend(idx);
+}
 function revisit(sv,chunks){
   const recap=document.querySelector('.rd-body .md.sum');
   if(!recap||recap.querySelector('.return-question'))return;
@@ -36,7 +64,10 @@ let savePosition=true;
 function rememberPage(){
   const sv=UI.study,R=sv.reader;
   const chunks=readChunks(sv),n=chunks.length;
-  if(!R.toc)revisit(sv,chunks);
+  if(!R.toc){
+    revisit(sv,chunks);
+    ngVisual.mount(sv.id,chunks[R.i]);
+  }else unitIndex(sv,chunks);
   const last=R.i===n-1;
   const next=document.querySelector('.rd-next');
   const previous=document.querySelector('.rd-prev');
@@ -137,7 +168,10 @@ function showUnit(id,first=false,last=false){
       row.append(del);el.append(row);
     }
   }
-  function where(){const ex=activeExample(sv);return [NODE[id].t,ex?.title||('본문 '+(sv.reader.i+1)+'쪽'),ex?.state].filter(Boolean).join(' · ')}
+  function where(){
+    const ex=activeExample(sv),scene=m.querySelector('.rd-body .see');
+    return [NODE[id].t,ex?.title||('본문 '+(sv.reader.i+1)+'쪽'),ex?.state||scene?.dataset.caption].filter(Boolean).join(' · ');
+  }
   note.onclick=()=>{
     const text=input.value.trim();if(!text)return input.focus();
     try{const a=read();a.unshift({text,where:where(),page:sv.reader.i,ts:Date.now()});localStorage.setItem(storeKey,JSON.stringify(a));sv.draft=input.value='';notes();toast('이 브라우저에 저장했어.')}catch{toast('저장하지 못했어. 입력한 글을 복사해 줘.')}

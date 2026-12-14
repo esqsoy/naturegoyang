@@ -63,13 +63,26 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
       sv.reader.i=cs.findIndex(c=>c.sec===sec);
       paintLesson();
       const body=document.querySelector('.rd-body');
-      const control=body.querySelector(sec==='요약'?'.return-question summary':'.preview summary');
-      if(!control)throw Error(id+' '+sec);
-      control.click();
-      if(!control.parentNode.open||body.querySelector('.katex-error'))throw Error(id+' 펼치기');
       const plain=e=>e.textContent.replace(/\s+/g,'');
-      if(sec==='핵심 질문')question=plain(body.querySelector('.md'));
-      else if(!plain(control.parentNode).includes(question))throw Error(id+' 처음 질문 대조');
+      if(sec==='핵심 질문'){
+       const copy=body.querySelector('.md');
+       if(!copy?.offsetHeight||body.querySelector('.preview, .see-original'))throw Error(id+' 본문 가림');
+       question=plain(copy);
+       sv.reader.toc=true;paintLesson();
+       const index=document.querySelector('.unit-index');
+       const links=index?.querySelectorAll('.idx-terms button');
+       if(!links?.length||index.querySelectorAll('.idx-goals button').length!==NODE[id].obj.length)throw Error(id+' 찾아보기');
+       for(const link of links){
+        const c=cs[+link.dataset.i];
+        if(!c||!lessonTerms(c.body).length)throw Error(id+' 용어 위치');
+       }
+       sv.reader.toc=false;
+      }else{
+       const control=body.querySelector('.return-question summary');
+       control.click();
+       if(!control.parentNode.open||!plain(control.parentNode).includes(question))throw Error(id+' 처음 질문 대조');
+      }
+      if(body.querySelector('.katex-error'))throw Error(id+' 수식');
       opened++;
      }
      const gap=NODE[unitIds[i+1]]?.no>NODE[id].no+1;
