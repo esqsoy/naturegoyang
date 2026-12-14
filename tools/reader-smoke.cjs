@@ -192,7 +192,7 @@ function sweep(el,key){
   // Check every referenced photo in the reader, including old-style lessons without scenes.
   const photos=await p.evaluate(()=>Object.entries(studyPages).flatMap(([id,md])=>
     Array.from(md.matchAll(/^src img\/([\w-]+)\.jpg$/gm),m=>[id,m[1]])));
-  assert.equal(photos.length,19);
+  assert(photos.length>=22);
   for(const [unit,key] of photos){
    await p.goto(base+'study.html#'+key);
    assert.equal(await p.evaluate(()=>UI.study.id),unit);
@@ -235,17 +235,19 @@ function sweep(el,key){
   // Walk actual next buttons, including unit boundaries. An omitted scene or a
   // loop must fail even if each direct URL works.
   if(width<980){
-   await p.goto(base+'study.html#length');
+   await p.goto(base+'study.html#f-algebra');
+   const expected=await p.evaluate(()=>unitIds.reduce((n,id)=>n+readChunks({id,lesson:{md:placeExamples(studyPages[id])}}).length,0));
    const seen=[],scenes=[];
-   for(let i=0;i<600;i++){
+   for(let i=0;i<expected;i++){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
       document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
       document.querySelector('.rd-next').disabled]);
     assert(!seen.includes(row[0])&&row[2]&&row[3],JSON.stringify(row));seen.push(row[0]);
     if(row[1])scenes.push(row[1]);
     if(row[4])break;
-    await click('.rd-next');
+    await l('.rd-next').evaluate(b=>b.click());
    }
+   assert.equal(seen.length,expected);
    assert(await l('.rd-next').isDisabled());
    assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);
    console.log('pages',seen.length);

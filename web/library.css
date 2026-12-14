@@ -1,0 +1,28 @@
+button.shelf,#library button,#library input{font:inherit;font-size:16px;min-height:44px;border:1px solid #bfd3ce;background:white;color:#145d55;border-radius:10px;padding:8px 12px;cursor:pointer}
+button.shelf{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:#e8f1ec;border:none;margin:0 0 20px;font-size:15px}
+.shelf small{font-size:14px;font-weight:600;white-space:nowrap}
+html:has(#library[open]){overflow:hidden}
+#library{color:#1c3032;border:0;border-radius:16px;padding:0;width:min(100%,950px);height:min(95dvh,1150px);max-width:100%;max-height:100%;background:#f6f8f6;font-size:16px;line-height:1.45}
+#library::backdrop{background:#0a2428aa}
+#library[open]{display:flex;flex-direction:column}
+#library [hidden]{display:none!important}
+#library .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:white;flex-wrap:wrap}
+#library h2{font-size:17px;margin:0}
+#library [data-action=close],#library [data-action=select]{background:#145d55;color:white}
+#library .choices{padding:16px 14px;overflow:auto}
+#library .ref{display:block;text-align:left;width:100%;margin:8px 0;padding:12px}
+#library small{display:block;font-size:14px;color:#496661}
+#library .ref b{display:block;margin-top:3px}
+#library .note{font-size:15px;margin:12px 0;color:#415752}
+#library .sheet{overflow:auto;flex:1;background:#d9e1df;overscroll-behavior:contain}
+#library canvas{display:block;margin:0 auto;background:white;max-width:none}
+#library .actions{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 6px max(8px,env(safe-area-inset-bottom));flex-wrap:wrap}
+#library .actions button{font-size:14px;padding:6px 9px}
+#library button:disabled{opacity:.45;cursor:default}
+#library input{width:4.6em;cursor:text;padding:6px}
+#library .status{padding:6px 12px;font-size:14px}
+#library .status:empty{display:none}
+#library .error{color:#9b3219}
+#library details{margin:14px 0}
+#library summary{font-size:15px}
+@media(max-width:640px){#library{border-radius:0;height:100dvh;margin:0;padding-top:env(safe-area-inset-top)}#library .bar{padding:9px}#library .bar h2{font-size:16px}#library button{font-size:15px}}
