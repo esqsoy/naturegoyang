@@ -102,3 +102,8 @@
 - 결합의 극성 분류를 한국 교과서(서로 다른 원자 = 극성)로 했다. 맥머리 번역본이 nonpolar covalent를 무엇으로 옮기는지, C–H를 무극성으로 보는지 영신 확인 대기.
 - 맥머리 번역본의 용어: electron-dot structure, bonding pair, lone pair, expanded octet, electron deficient, lattice energy, bond dissociation energy, percent ionic character를 무엇으로 옮겼는지 영신 확인 대기.
 - 금속 결합은 맥머리 12.6·브라운 12.2에 있다(대응표 밖). `sources/unit-map.json`에 넣을지는 Claude가 정한다(이 초안에서는 건드리지 않음).
+
+## 협업 팀 베타 · 서술 직검수 (2026-12-14)
+
+- 기준판 `feee33f`의 질문·본문·요약을 대조했다. 전도성 점검에 구리의 자유 전자를 연결했다. 루이스 구조를 그릴 때 수소까지 전자 여덟 개로 채우는 모순을 고쳤다.
+- 이번 검토는 설명 원고에 한정했다. 교재 원문 재대조, 카드·확인 문제 독립 풀이와 앱 화면 확인은 보류했다. 새 그림은 없다.

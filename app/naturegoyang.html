@@ -3237,7 +3237,10 @@ const EX_HEAD=/^\*\*예제\s*\d+/, EX_TAG=/\s*\{목표\s*([1-9])\}\s*$/;
 function placeExamples(src){
   const lines=String(src||'').replace(/\r/g,'').split('\n');
   const exAt=lines.findIndex(l=>/^##\s+예제\s*$/.test(l.trim()));
-  if(exAt<0||!lines.some(l=>EX_HEAD.test(l.trim())&&EX_TAG.test(l))) return src;
+  if(exAt<0) return src;
+  // 예제 번호와 이름을 목차에 싣고, 이동하면서 붙인 임시 제목도 함께 바꾼다.
+  const titled=s=>s.replace(/^(?:#### 예제\n(?:[ \t]*\n)*)?\*\*(예제[ \t]*\d*\.[^\n]+?)\*\*[ \t]*$/gm,'#### $1');
+  if(!lines.some(l=>EX_HEAD.test(l.trim())&&EX_TAG.test(l))) return titled(lines.join('\n'));
   let exEnd=lines.findIndex((l,i)=>i>exAt&&/^##\s/.test(l)); if(exEnd<0) exEnd=lines.length;
   // 예제 절을 예제 덩어리로 나눈다
   const keep=[], moved={}; let blk=null, k=0;
@@ -3262,7 +3265,7 @@ function placeExamples(src){
     out.push(lines[i]);
   }
   if(ins[lines.length]) out.push(...ins[lines.length]);
-  return out.join('\n');
+  return titled(out.join('\n'));
 }
 function objBookHTML(sv, c, isNew){
   const u=sv.id, n=NODE[u], s=bookStats(u,c.o), L=gateList(u).filter(p=>p.o===c.o), mixN=mixList(u).filter(p=>p.o===c.o).length, tried=s.total-s.fresh;
@@ -3532,7 +3535,7 @@ function tocHTML(chunks,R){
     let label=c.type==='check'?'점검 질문':c.type==='book'?`교재 문제 · 목표 ${c.o}`:hm?hm[1].trim():c.sub?'본문':(c.sec||'설명');
     const key=(c.sub||'')+label; if(key===prev) label+=' (이어서)'; prev=key;
     const reach=R.free||j<=R.max, bs=c.type==='book'?bookStats(UI.study.id,c.o):null;
-    h+=`<button type="button" class="toc-row${j===R.i?' on':''}${c.sub?' in':''}" data-act="rd-go" data-i="${j}"${reach?'':' disabled'}><span class="toc-n mono">${j+1}</span><span>${esc(label)}${c.type==='check'&&R.passed[j]?' · 통과':''}${bs?` · ${bs.total-bs.fresh}/${bs.total}`:''}</span><span class="toc-s">${j===R.i?'지금':reach?'':'아직'}</span></button>`;
+    h+=`<button type="button" class="toc-row${j===R.i?' on':''}${c.sub?' in':''}" data-act="rd-go" data-i="${j}"${reach?'':' disabled'}><span class="toc-n mono">${j+1}</span><span>${inl(label)}${c.type==='check'&&R.passed[j]?' · 통과':''}${bs?` · ${bs.total-bs.fresh}/${bs.total}`:''}</span><span class="toc-s">${j===R.i?'지금':reach?'':'아직'}</span></button>`;
   });
   return h+'</div>';
 }

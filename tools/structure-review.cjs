@@ -1,0 +1,87 @@
+// 브라우저에서 각 단원의 실제 장 묶음과 목차, 점검, 예제, 요약을 함께 본다.
+// NODE_PATH=… node tools/structure-review.cjs [로컬 주소] [--baseline]
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const url=process.argv.slice(2).find(s=>s.startsWith('http'))||'http://127.0.0.1:55956/';
+assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('/'));
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url+'study.html#f-algebra');
+  await page.waitForFunction(()=>document.querySelector('.rd-body'));
+  const stats=await page.evaluate(()=>{
+   const sum={units:0,pages:0,checks:0,legacy:0,examples:0,groups:0,answers:0,gaps:[],issues:[]};
+   for(const [i,id] of unitIds.entries()){
+    const src=studyPages[id],cs=readChunks({id,lesson:{md:placeExamples(src)}});
+    const issue=msg=>sum.issues.push(id+' '+msg);
+    const next=NODE[unitIds[i+1]],n=NODE[id];
+    if(next&&next.no>n.no+1)sum.gaps.push([n.no,next.no]);
+    sum.units++;sum.pages+=cs.length;
+    const toc=document.createElement('div');
+    toc.innerHTML=tocHTML(cs,{free:true,i:0,passed:{}});
+    const rows=toc.querySelectorAll('.toc-row');
+    if(rows.length!==cs.length)issue('목차 수');
+    if(toc.querySelector('.katex-error'))issue('목차 수식');
+    const intro=cs.find(c=>c.type==='text'),end=cs.at(-1);
+    if(intro?.sec!=='핵심 질문'||end.sec!=='요약')issue('시작과 끝');
+    const recap=cs.find(c=>c.sec==='요약');
+    if(intro?.body.includes('?')&&/^(?!- )\S.+\n\s*\n- /s.test(recap?.body.trim()))sum.answers++;
+    else issue('도입 질문과 요약 첫 문장 확인');
+    const checks=cs.filter(c=>c.type==='check');
+    sum.checks+=checks.length;
+    if(checks.length!==(src.match(/^\*\*Q\.\*\*/gm)||[]).length||checks.some(c=>!c.q||!c.a))issue('점검 누락');
+    const expected=src.split(/^## 예제\s*$/m)[1]?.split(/^## /m)[0].match(/^\*\*예제.*\*\*/gm)||[];
+    sum.examples+=expected.length;
+    const seen=[];
+    for(const [j,c] of cs.entries()){
+     if(c.type!=='text')continue;
+     const title=c.body.trim().match(/^#### (.+)/)?.[1];
+     if(title&&/^(직관|통상|엄밀)(·(직관|통상|엄밀))*$/.test(title))sum.legacy++;
+     if(expected.length&&title?.startsWith('예제')&&title!==seen.at(-1))seen.push(title);
+     if(title&&!(c.body.trim().split('\n').slice(1).join('').trim()))issue('제목만 있는 장 '+j);
+     if(title&&rows[j].textContent.includes('$'))issue('목차에 수식 원문 '+j);
+     if(/^\*\*예제.*\*\*/m.test(c.body)&&expected.length)sum.groups++;
+    }
+    if(expected.length){
+     const names=expected.map(s=>s.slice(2,-2).trim());
+     if(JSON.stringify(seen.sort())!==JSON.stringify(names.sort()))issue('예제 제목 또는 분리 누락');
+    }
+   }
+   return sum;
+  });
+  if(!process.argv.includes('--baseline')){
+   // 임시 브라우저에서 실제로 펼쳐 보고, 요약이 가리키는 질문이 그 단원의 도입인지 본다.
+   stats.opened=await page.evaluate(()=>{
+    let opened=0;
+    for(const [i,id] of unitIds.entries()){
+     showUnit(id,true);
+     const sv=UI.study,cs=readChunks(sv);
+     let question='';
+     for(const sec of ['핵심 질문','요약']){
+      sv.reader.i=cs.findIndex(c=>c.sec===sec);
+      paintLesson();
+      const body=document.querySelector('.rd-body');
+      const control=body.querySelector(sec==='요약'?'.return-question summary':'.preview summary');
+      if(!control)throw Error(id+' '+sec);
+      control.click();
+      if(!control.parentNode.open||body.querySelector('.katex-error'))throw Error(id+' 펼치기');
+      const plain=e=>e.textContent.replace(/\s+/g,'');
+      if(sec==='핵심 질문')question=plain(body.querySelector('.md'));
+      else if(!plain(control.parentNode).includes(question))throw Error(id+' 처음 질문 대조');
+      opened++;
+     }
+     const gap=NODE[unitIds[i+1]]?.no>NODE[id].no+1;
+     if(gap!==!!document.querySelector('.course-gap'))throw Error(id+' 다음 단원 안내');
+    }
+    return opened;
+   });
+  }
+  console.log(JSON.stringify(stats));
+  assert.deepEqual(errors,[]);
+  if(!process.argv.includes('--baseline')){
+   assert.equal(stats.legacy,0);assert.equal(stats.groups,0);assert.deepEqual(stats.issues,[]);
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

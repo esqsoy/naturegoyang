@@ -9,6 +9,16 @@ body{margin:0}
 @media(max-width:600px){.study-head .eyebrow{display:none}.ex-content .rd-sub{font-size:18px;text-wrap:pretty}.study-head h1{font-size:21px}.study-head .study-q{font-size:16px}.ex-content .shelf{margin-bottom:10px;min-height:38px}.ex-content #rulelab{margin-block:12px}.topbar-in{padding-block:6px}}
 .rd-top [data-act=rd-whole],.rd-body [data-act=bk-obj],.pv-bk{display:none}
 .rd-body{min-width:0;overflow-wrap:anywhere}
+.reader .preview{padding:2px 14px}
+.reader .preview details+details{border-top:1px solid var(--line)}
+.reader .preview summary,.reader .return-question summary{cursor:pointer;padding:12px 0;font:600 15px/1.5 var(--font-ui);color:var(--ink-2)}
+.reader .preview .term-chips{padding:0 0 14px}
+.reader .return-question{margin:0 0 14px;padding:0 14px;border-radius:10px;background:var(--surface-2)}
+.reader .return-question[open]{padding-bottom:1px}
+.reader .md.sum>.return-question+p{font-weight:500;line-height:1.85;margin:1.1em 0}
+.end-practice>b{display:block;margin-bottom:8px}
+.toc-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.toc-row .katex{max-width:100%;overflow:auto;display:inline-block;vertical-align:middle}
 .rd-body img,.rd-body svg{max-width:100%}
 .rd-bar{max-width:100%;overflow:hidden}
 .rd-body .md{font-size:16px}

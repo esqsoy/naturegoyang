@@ -402,16 +402,20 @@ def check_lesson(md, n, rel, num, errs, warns, info):
     h3 = [i for i, l in enumerate(body) if l.startswith('### ')]
     if len(h3) != len(n['obj']):
         errs.append(f'원리의 ### 수 {len(h3)} ≠ 학습 목표 수 {len(n["obj"])}')
+    # 예전 설명도 쪽 제목으로 검색한다. 층 이름만 쓴 과거 판과 섞이면 잡는다.
+    classic = not new and any(l[5:].strip() in LAYERS for l in body if l.startswith('#### '))
     for k, s in enumerate(h3):
         e = h3[k + 1] if k + 1 < len(h3) else len(body)
         blk = body[s:e]
         title = blk[0][4:].strip()
         h4 = [(j, l[5:].strip()) for j, l in enumerate(blk) if l.startswith('#### ')]
         lay = [t for _, t in h4 if not t.startswith('점검')]
+        if not classic:
+            if any(not t or t in LAYERS or t.startswith('#') for t in lay):
+                errs.append(f'"{title}": #### 뒤에 화제 이름이 필요하다')
+            if len(set(lay)) != len(lay):
+                errs.append(f'"{title}": 한 목표 안에서 화제 이름이 겹친다')
         if new:
-            bad = [t for t in lay if t in LAYERS]
-            if bad:
-                errs.append(f'"{title}": 새 꼴의 #### 는 화제 이름이다(층 이름 {bad})')
             if not any(l.lstrip().startswith('>') for l in blk):
                 warns.append(f'"{title}": 외울 > 줄이 없다')
             for j, (pos, t) in enumerate(h4):
@@ -424,7 +428,7 @@ def check_lesson(md, n, rel, num, errs, warns, info):
             if not h4 or not h4[-1][1].startswith('점검'):
                 errs.append(f'"{title}": 목표의 마지막이 점검이 아니다')
             continue
-        bad = [t for t in lay if t not in LAYERS]
+        bad = [t for t in lay if classic and t not in LAYERS]
         if bad:
             errs.append(f'"{title}": 층 제목이 규칙 밖이다 {bad}')
         if not lay:
@@ -435,10 +439,6 @@ def check_lesson(md, n, rel, num, errs, warns, info):
             chk = '\n'.join(blk[h4[-1][0] + 1:])
             if not re.search(r'^\*\*Q\.\*\*\s*\S', chk, re.M) or not re.search(r'^\*\*A\.\*\*\s*\S', chk, re.M):
                 errs.append(f'"{title}": 점검에 **Q.**/**A.** 줄이 없다')
-        for j, (pos, t) in enumerate(h4):
-            if t.startswith('점검'):
-                continue
-            end = h4[j + 1][0] if j + 1 < len(h4) else len(blk)
     # [[id]], [[id|#]], [[id|이름]]: '연결'에서는 related()만, 본문에서는 있는 단원이면 된다(26.11.14, 순서 통제 없음)
     c0 = next((i for i, t in h2 if t == '연결'), len(lines))
     c1 = next((i for i, t in h2 if t == '요약'), len(lines))

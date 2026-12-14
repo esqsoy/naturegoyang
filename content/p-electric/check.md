@@ -82,3 +82,7 @@
 - **PhET 하전과 전기장**(charges-and-fields, https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_ko.html) — 2절 엄밀 끝(등전위면·전자볼트 문단 뒤). 전하를 놓아 점마다 전기장 화살표, 센서로 한 점의 전기장, 전위 도구로 등전위면(평면에서 본 선)이 전기장과 수직인 것을 본다.
 - **PhET 풍선과 정전기**(balloons-and-static-electricity, https://phet.colorado.edu/sims/html/balloons-and-static-electricity/latest/balloons-and-static-electricity_ko.html) — 3절 통상 끝(정전기 유도·유전 분극·접지·검전기 문단 뒤). 1절 직관의 '문지르면 전자가 옮겨 간다'와 3절의 '중성 절연체가 대전체에 끌린다(유전 분극)'를 함께 본다.
 - 확인: 두 `_ko.html`을 받아 HTTP 200, 제목 '하전과 전기장'·'풍선과 정전기', 문자열 표의 한국어(전기장, 방향만, 전압, 등전위, 센서, +1 nC / 모든 하전 보기, 벽 더하기·제거)를 보고 why를 그 글자대로 썼다. 두 한국어판 모두 전하를 '하전'(荷電)으로 적어 note에 밝혔다. 쿨롱의 법칙(coulombs-law) 시뮬레이션도 한국어판이 있으나 1절은 식과 점검으로 충분해 단원당 둘로 줄이며 뺐다. 무료, 로그인·광고 없음.
+
+## 2026-12-14 협업 팀 아폴로니오스 · 원고 직검수 (기준 feee33f)
+
+벽의 분극을 거리와 힘의 관계로 설명했다. 전기력과 외력이 한 일을 구별하고 전자의 운동 에너지 점검에 초기 조건을 넣었다. 첫 질문과 요약을 본문에 대조했다. 교재 원문 재대조와 카드·문제 전수 검토, 화면 확인은 보류했다.

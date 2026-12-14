@@ -14,10 +14,29 @@ const placeKey='ng.study.reader.1';
 let places={};
 try{places=JSON.parse(localStorage.getItem(placeKey))||{}}catch{}
 const nextUnit=id=>unitIds[unitIds.indexOf(id)+1];
+// 도입은 질문을 먼저 읽고 필요할 때 목표와 용어를 펼친다.
+previewHTML=function(n,src){
+  const terms=lessonTerms(src);
+  const goals=n.obj.map(o=>'<li>'+esc(o)+'</li>').join('');
+  const chips=terms.map(t=>'<span class="tchip">'+inl(t)+'</span>').join('');
+  return '<div class="preview"><details><summary>이 단원에서 배울 것</summary><ol>'+goals+'</ol></details>'+
+    (terms.length?'<details><summary>미리 보는 용어 '+terms.length+'개</summary><div class="term-chips">'+chips+'</div></details>':'')+'</div>';
+};
+function revisit(sv,chunks){
+  const recap=document.querySelector('.rd-body .md.sum');
+  if(!recap||recap.querySelector('.return-question'))return;
+  const start=chunks.find(c=>c.sec==='핵심 질문'&&c.type==='text');
+  if(!start||chunks.findIndex(c=>c.sec==='요약')!==sv.reader.i)return;
+  const question=document.createElement('details');
+  question.className='return-question';
+  question.innerHTML='<summary>처음 질문 다시 보기</summary>'+md(start.body);
+  recap.prepend(question);
+}
 let savePosition=true;
 function rememberPage(){
   const sv=UI.study,R=sv.reader;
-  const n=readChunks(sv).length;
+  const chunks=readChunks(sv),n=chunks.length;
+  if(!R.toc)revisit(sv,chunks);
   const last=R.i===n-1;
   const next=document.querySelector('.rd-next');
   const previous=document.querySelector('.rd-prev');
@@ -34,9 +53,15 @@ function rememberPage(){
   }
   if(last&&!R.toc&&!document.querySelector('.end-practice')){
     const end=document.createElement('section');end.className='end-practice';
-    const t=document.createElement('b');t.textContent='잠깐, 무엇이 떠올라?';
-    const ask=document.createElement('p');ask.textContent=NODE[sv.id].q;
-    end.append(t,ask);
+    const t=document.createElement('b');t.textContent='기억을 확인해 볼까?';
+    end.append(t);
+    const a=NODE[sv.id].no,b=NODE[nextUnit(sv.id)]?.no;
+    if(b>a+1){
+      const gap=document.createElement('p');gap.className='course-gap';
+      const range=b===a+2?String(a+1):((a+1)+'~'+(b-1));
+      gap.textContent=range+'번은 아직 원고가 없어. 다음 단원을 누르면 '+b+'번으로 이어져.';
+      end.append(gap);
+    }
     for(const [act,text] of [['cards','카드로 복습하기'],['quiz','문제 풀기']]){
       const b=document.createElement('button');b.className='btn';b.textContent=text;
       b.onclick=()=>info.querySelector('[data-use='+act+']').click();end.append(b);

@@ -106,3 +106,8 @@
 - 2절 직관의 '빠르기' 설명이 60·61번을 너무 앞당기는지 영신이 읽고 판단해 주면 좋겠다. 빼면 '곱이 일정'은 통상의 사실로만 남는다.
 - 강산·약산·강염기·약염기를 한국 화학Ⅰ 범위 밖인데도 굵게 정의했다(지시문). 한국 화학Ⅱ의 '이온화도'와 맞추는 일은 77번에서 한다.
 - 맥머리 번역본의 용어 확인 대기: conjugate acid–base pair, dissociation of water, ion-product constant for water, amphoteric/amphiprotic, net ionic equation, spectator ion, equivalence point, end point, titration curve, buret를 무엇으로 옮겼는지.
+
+## 협업 팀 베타 · 서술 직검수 (2026-12-14)
+
+- 기준판 `feee33f`의 질문·본문·요약을 대조했다. 60 °C에서 두 이온의 농도가 각각 약 3.1×10⁻⁷ M임을 확인했다. 강산 농도 근사와 물의 자동 이온화 예외를 잇고 중화점을 용액에 남은 이온의 농도와 구별했다.
+- 이번 검토는 설명 원고에 한정했다. 교재 원문 재대조, 카드·확인 문제 독립 풀이와 앱 화면 확인은 보류했다. 새 그림은 없다.
