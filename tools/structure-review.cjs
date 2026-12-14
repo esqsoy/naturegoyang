@@ -25,7 +25,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
     if(rows.length!==cs.length)issue('목차 수');
     if(toc.querySelector('.katex-error'))issue('목차 수식');
     const intro=cs.find(c=>c.type==='text'),end=cs.at(-1);
-    if(intro?.sec!=='핵심 질문'||end.sec!=='요약')issue('시작과 끝');
+    if(intro?.sec!=='핵심 질문'||(end.road?cs.at(-2):end).sec!=='요약')issue('시작과 끝');
+    if(typeof trail!=='undefined'&&(!end.road||trail[id].next!==(unitIds[i+1]||null)))issue('끝 질문 또는 순서');
     const recap=cs.find(c=>c.sec==='요약');
     if(intro?.body.includes('?')&&/^(?!- )\S.+\n\s*\n- /s.test(recap?.body.trim()))sum.answers++;
     else issue('도입 질문과 요약 첫 문장 확인');
@@ -85,6 +86,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
       if(body.querySelector('.katex-error'))throw Error(id+' 수식');
       opened++;
      }
+     sv.reader.i=cs.length-1;paintLesson();
      const gap=NODE[unitIds[i+1]]?.no>NODE[id].no+1;
      if(gap!==!!document.querySelector('.course-gap'))throw Error(id+' 다음 단원 안내');
     }

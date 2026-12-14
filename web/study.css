@@ -16,7 +16,6 @@ body{margin:0}
 .reader .return-question{margin:0 0 14px;padding:0 14px;border-radius:10px;background:var(--surface-2)}
 .reader .return-question[open]{padding-bottom:1px}
 .reader .md.sum>.return-question+p{font-weight:500;line-height:1.85;margin:1.1em 0}
-.end-practice>b{display:block;margin-bottom:8px}
 .toc-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .toc-row .katex{max-width:100%;overflow:auto;display:inline-block;vertical-align:middle}
 .rd-body img,.rd-body svg{max-width:100%}
@@ -46,9 +45,6 @@ html:has(#tools-pane[open]){overflow:hidden}
 #tools-pane .btn{margin:4px 6px 4px 0}
 #tools-pane .grades .btn{margin:0}
 #tools-pane :is(input,textarea){font-size:16px}
-.end-practice{margin-top:20px;padding:16px;background:var(--surface-2);border-radius:12px}
-.end-practice p{font-size:16px;margin:6px 0 12px}
-.end-practice .btn{margin:4px}
 .pane-body{padding:18px 22px 46px;overflow-y:auto;overscroll-behavior:contain}
 .pane-lead,.written{color:var(--ink-2);margin:0 0 14px}
 .review-row,.catalog button{display:block;width:100%;font:inherit;text-align:left;padding:14px 6px;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere}
@@ -71,9 +67,6 @@ html:has(#tools-pane[open]){overflow:hidden}
  #banner{padding:0 9px}
  .study-modes button,.topbar-in .course-open,.topbar-in .record-open{font-size:14px;padding:0 5px}
  .topbar-in{padding-inline:10px}
- .end-practice{margin-top:20px;padding:16px;background:var(--surface-2);border-radius:12px}
-.end-practice p{font-size:16px;margin:6px 0 12px}
-.end-practice .btn{margin:4px}
 .pane-body{padding:14px 14px 50px}
  #tools-pane header{padding:7px 14px}
  #tools-pane{height:94dvh}

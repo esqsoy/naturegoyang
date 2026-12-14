@@ -63,42 +63,12 @@ function revisit(sv,chunks){
 let savePosition=true;
 function rememberPage(){
   const sv=UI.study,R=sv.reader;
-  const chunks=readChunks(sv),n=chunks.length;
+  const chunks=readChunks(sv);
   if(!R.toc){
     revisit(sv,chunks);
     ngVisual.mount(sv.id,chunks[R.i]);
   }else unitIndex(sv,chunks);
-  const last=R.i===n-1;
-  const next=document.querySelector('.rd-next');
-  const previous=document.querySelector('.rd-prev');
-  if(previous)previous.textContent='이전 장';
-  if(next&&!last){
-    next.textContent='다음 장';
-    next.setAttribute('aria-label','다음 장');
-  }
-  if(next&&last){
-    const id=nextUnit(sv.id);
-    next.textContent=id?'다음 단원 · '+NODE[id].s:'마지막 장';
-    next.disabled=!id;
-    next.setAttribute('aria-label',next.textContent);
-  }
-  if(last&&!R.toc&&!document.querySelector('.end-practice')){
-    const end=document.createElement('section');end.className='end-practice';
-    const t=document.createElement('b');t.textContent='기억을 확인해 볼까?';
-    end.append(t);
-    const a=NODE[sv.id].no,b=NODE[nextUnit(sv.id)]?.no;
-    if(b>a+1){
-      const gap=document.createElement('p');gap.className='course-gap';
-      const range=b===a+2?String(a+1):((a+1)+'~'+(b-1));
-      gap.textContent=range+'번은 아직 원고가 없어. 다음 단원을 누르면 '+b+'번으로 이어져.';
-      end.append(gap);
-    }
-    for(const [act,text] of [['cards','카드로 복습하기'],['quiz','문제 풀기']]){
-      const b=document.createElement('button');b.className='btn';b.textContent=text;
-      b.onclick=()=>info.querySelector('[data-use='+act+']').click();end.append(b);
-    }
-    document.querySelector('.rd-body')?.append(end);
-  }
+  journey.draw(sv,chunks);
   if(savePosition&&(places.last!==sv.id||places[sv.id]?.i!==R.i))studyRecords.set('p/'+sv.id,R.i);
   places.last=sv.id;
   places[sv.id]={i:R.i};
@@ -107,8 +77,16 @@ function rememberPage(){
 const originalPaint=paintLesson;
 paintLesson=function(){originalPaint();if(UI.study?.reader){rememberPage();enableBack()}};
 finishReading=function(sv){const id=nextUnit(sv.id);if(id)showUnit(id,true)};
+const originalNext=rdNext;
+rdNext=function(){
+  const advance=document.querySelector('.rd-next')?.advance;
+  if(advance){advance();return}
+  originalNext();
+};
 const originalPrev=rdPrev;
 rdPrev=function(){
+  const retreat=document.querySelector('.rd-prev')?.retreat;
+  if(retreat){retreat();return}
   const sv=UI.study,R=sv.reader,prev=unitIds[unitIds.indexOf(sv.id)-1];
   if(prev&&R.i===0){showUnit(prev,false,true);return}
   originalPrev();
@@ -133,6 +111,7 @@ function showUnit(id,first=false,last=false){
   sv.step='lesson';
   if(!first&&!last&&Number.isInteger(places[id]?.i)&&places[id].i<readChunks(sv).length&&sv.reader.i!==places[id].i)
     Object.assign(sv.reader,{i:places[id].i,whole:false,toc:false,revealed:false,typed:''});
+  if(first)journey.reset(id);
   if(first||last)Object.assign(sv.reader,{i:last?readChunks(sv).length-1:0,whole:false,toc:false,revealed:false,typed:''});
   const m=document.getElementById('main');m.className='view-study';
   m.innerHTML=studyView();
@@ -197,6 +176,7 @@ function jumpToScene(){
   const i=id===key?0:chunks.findIndex(c=>c.type==='scene'?c.key===key:c.body?.includes(photo));
   if(i<0)return false;
   if(previews.has(id))Object.assign(previews.get(id).reader,{i,toc:false,whole:false,typed:'',revealed:false});
+  journey.reset(id);
   studyRecords.set('p/'+id,i);places[id]={i};showUnit(id);
   history.replaceState(null,'',location.pathname+location.search);
   if(studyPages[id].includes(photo))requestAnimationFrame(()=>{

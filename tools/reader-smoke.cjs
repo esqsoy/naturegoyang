@@ -236,18 +236,27 @@ function sweep(el,key){
   // loop must fail even if each direct URL works.
   if(width<980){
    await p.goto(base+'study.html#f-algebra');
-   const expected=await p.evaluate(()=>unitIds.reduce((n,id)=>n+readChunks({id,lesson:{md:placeExamples(studyPages[id])}}).length,0));
-   const seen=[],scenes=[];
-   for(let i=0;i<expected;i++){
+   const expected=await p.evaluate(()=>unitIds.flatMap(id=>readChunks({id,lesson:{md:placeExamples(studyPages[id])}}).map((_,i)=>id+':'+i)));
+   const seen=[],scenes=[],states=new Set(),moves={};
+   for(let i=0;i<expected.length*3;i++){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
       document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
-      document.querySelector('.rd-next').disabled]);
-    assert(!seen.includes(row[0])&&row[2]&&row[3],JSON.stringify(row));seen.push(row[0]);
-    if(row[1])scenes.push(row[1]);
+      document.querySelector('.rd-next').disabled,document.querySelector('.rd-next').dataset.move,
+      document.querySelector('.see-step[aria-pressed=true]')?.getAttribute('aria-label')||'']);
+    const key=[row[0],row[5],row[6]].join('/');
+    assert(!states.has(key)&&row[2]&&row[3],JSON.stringify(row));states.add(key);
+    moves[row[5]]=(moves[row[5]]||0)+1;
+    if(seen.at(-1)!==row[0]){
+     assert.equal(row[0],expected[seen.length]);seen.push(row[0]);
+     if(row[1])scenes.push(row[1]);
+    }
     if(row[4])break;
     await l('.rd-next').evaluate(b=>b.click());
    }
-   assert.equal(seen.length,expected);
+   console.log('path',states.size,JSON.stringify(moves));
+   assert.deepEqual(seen,expected);
+   for(const [kind,count] of Object.entries({figure:70,read:35,prose:35,check:345,checked:345,question:102,arrived:102,review:99,recalled:99}))
+    assert.equal(moves[kind],count,kind);
    assert(await l('.rd-next').isDisabled());
    assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);
    console.log('pages',seen.length);

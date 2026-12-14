@@ -43,7 +43,7 @@ const studyTools=(()=>{
    showUnit(u);
  }
  function catalog(term=''){
-   open('전체 과정','<div class="pane-lead">전체 '+TOTAL+'단원 중 '+unitIds.length+'단원을 읽을 수 있어. 다음 장을 누르면 원고가 있는 단원 순서로 이어져.</div>'+
+   open('전체 과정','<div class="pane-lead">전체 '+TOTAL+'단원 중 '+unitIds.length+'단원을 읽을 수 있어. 아래쪽 버튼으로 그림, 풀이, 다음 단원을 차례로 볼 수 있어.</div>'+
      '<input type="search" class="find-unit" aria-label="단원 찾기" placeholder="번호, 단원 이름, 질문으로 찾기">'+
      '<div class="catalog"></div>','catalog');
    const input=body.querySelector('input'),list=body.querySelector('.catalog');
@@ -70,6 +70,19 @@ const studyTools=(()=>{
    const link=e.target.closest('[data-act="sel"]');if(!link)return;
    e.stopImmediatePropagation();e.preventDefault();
    const id=link.dataset.id;
+   // 참고한 단원은 지금의 쪽과 메모, 복습 위치를 바꾸지 않고 읽는다.
+   if(link.closest('.rd-body')&&!dlg.open){
+     const n=NODE[id],src=studyPages[id];
+     const passage=src?src.split(/^## 요약[ ]*$/m).at(-1).trim():primers[id];
+     if(n&&passage){
+       const intro=src?'단원 요약':'집필 중 · 필요한 개념';
+       open(n.t,'<div class="journey-ref"><p class="journey-label">'+intro+'</p><div class="md">'+
+         md(passage)+'</div>'+btn('읽던 곳으로','resume','btn primary')+'</div>','reference');
+       body.querySelectorAll('[data-act="sel"]').forEach(b=>b.replaceWith(b.textContent));
+       on('resume',()=>dlg.close());fitMath();return;
+     }
+   }
+   if(view==='reference'&&dlg.open)return;
    if(!Object.hasOwn(studyPages,id)){catalog(String(NODE[id]?.no||''));return}
    go(id);
  },true);
@@ -240,7 +253,7 @@ const studyTools=(()=>{
    if(records.enabled)h+=btn('지금 동기화','refresh');
    h+='<h3>이 기기의 메모 '+notes.length+'개</h3>'+notes.map((n,i)=>btn('<small>'+esc(n.where)+'</small><br>'+esc(n.text),'note'+i,'review-row')).join('');
    open('내 기록',h,'history');
-   on('reset',()=>go(unit(),0));on('last',()=>go(recent,records.get('p/'+recent)));
+   on('reset',()=>{journey.reset(unit());go(unit(),0)});on('last',()=>go(recent,records.get('p/'+recent)));
    on('review',()=>cards(true));
    for(const k of ['sync','refresh'])on(k,async()=>{
      if(k==='refresh')await records.sync();else await records.connect(!records.enabled);

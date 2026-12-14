@@ -6,6 +6,7 @@
 .see-cover{background:transparent;color:var(--ink-2);padding:10px 2px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
 .see-actions{display:flex;align-items:stretch;gap:3px;background:var(--surface-2);border-radius:11px;padding:3px;margin:3px 0 12px}
 .see-step{flex:1 1 0;min-height:42px;color:var(--ink-2);padding:3px;background:transparent;overflow-wrap:anywhere}
+.see .see-step{transition:none}
 .see-step[aria-pressed=true]{color:#fff;background:#146958}
 .see-step[aria-pressed=false]:hover{background:var(--surface)}
 .see button:focus-visible{outline:3px solid #cf762a;outline-offset:2px}

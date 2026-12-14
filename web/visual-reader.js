@@ -51,7 +51,7 @@
     function move(i){
       if(i<0||i>=steps.length)return;
       const old=state.i;
-      state.i=i;draw(old);
+      state.i=i;draw(old);panel.stages.onmove?.(i);
       const r=panel.getBoundingClientRect(),y=actions.getBoundingClientRect().top;
       if(r.top<54||r.bottom>innerHeight-54){
         window.scrollBy({top:Math.max(r.top-62,Math.min(y-62,r.bottom-innerHeight+66)),behavior:'instant'});
@@ -93,6 +93,10 @@
       }
       panel.dataset.caption=scene.title+' · '+steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);
     }
+    panel.stages={
+      size:steps.length,move,
+      restore(i){if(i!==state.i){state.i=i;draw()}}
+    };
     draw();
   }
   window.ngVisual.mount=mount;

@@ -38,6 +38,19 @@ order = json.loads(re.search(r'^const PATH=(\[.*?\]);', app, re.M)[1])
 ids = {f.parent.name for f in (root/'content').glob('*/lesson.md')}
 assert ids <= set(order) and len(set(order)) == len(order)
 units = [u for u in order if u in ids]
+# 전체 순서를 따라가는 글은 지도와 따로 바뀔 수 있으므로 빌드할 때 확인한다.
+trail = {}
+for file in sorted((root/'web').glob('road-*.json')):
+    data = load(file)
+    assert not trail.keys() & data.keys(), file
+    trail.update(data)
+primers = load('web/primers.json')
+assert set(trail) == ids, ('단원별 마무리', set(trail) ^ ids)
+assert set(primers) == set(order)-ids, '미집필 단원의 짧은 설명을 확인한다'
+for i, u in enumerate(units):
+    item = trail[u]
+    assert item['next'] == (units[i+1] if i+1<len(units) else None), ('다음 단원', u)
+    assert all(item[k].strip() and item[k].count('$')%2 == 0 for k in ('q','a','lead')), u
 pages, cards, quizzes = {}, {}, {}
 for u in units:
     folder = Path('content')/u
@@ -53,7 +66,7 @@ for name in paths:
     shutil.copyfile(root/'app'/name, out/name)
 shutil.copyfile(root/'app/img/CREDITS.md', out/'img/CREDITS.md')
 visuals = ['visual'] + sorted(p.stem for p in (root/'web').glob('visual-*.js'))
-for name in ('library.js','library.css','study.css','study.js','practice.js','records.js','visual.css',*(v+'.js' for v in visuals)):
+for name in ('library.js','library.css','study.css','study.js','practice.js','records.js','journey.js','journey.css','visual.css',*(v+'.js' for v in visuals)):
     shutil.copyfile(root/'web'/name, out/name)
 app = re.sub(r'^<(?:link |script src=|meta name=).*$', '', app, flags=re.M)
 def change(old, new):
@@ -71,8 +84,8 @@ head = """<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173e40"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="library.css"><script src="math/katex.min.js"></script>"""
-write('course.js','const studyPages='+dump(pages)+';\nObject.assign(CARDS,'+dump(cards)+');\nObject.assign(QUIZ_BANK,'+dump(quizzes)+');\n')
-scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'study'])
-write('study.html',head+app+'<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="visual.css">'+scripts+'</html>')
+write('course.js','const trail='+dump(trail)+',primers='+dump(primers)+';\nconst studyPages='+dump(pages)+';\nObject.assign(CARDS,'+dump(cards)+');\nObject.assign(QUIZ_BANK,'+dump(quizzes)+');\n')
+scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'journey','study'])
+write('study.html',head+app+'<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="journey.css">'+scripts+'</html>')
 write('index.html','<!doctype html><html lang="ko"><meta charset="utf-8"><title>과학고양</title><script>location.replace("study.html"+location.search+location.hash)</script><a href="study.html">과학고양 열기</a></html>')
 print(len(pages), '단원',sum(map(len,cards.values())), '장',len(quizzes),'개 은행',sum(map(len,quizzes.values())), '문제',len(paths),'개 그림')
