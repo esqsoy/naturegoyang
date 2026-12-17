@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-ratio':['The colored part of the path shows how far you walked in 5 minutes. Below it is one square tile.', 'In 10 minutes you walk two stretches of equal length. If you double the side length of the tile, does its area double too?', 'Two tiles make a rectangle with twice the area. Its height hasn’t changed.', 'Add two more tiles. Both the width and the height double, so the area is 2 × 2 = 4 times as large.'],
     'f-method':['White grains are visible only in the cold water. Can we tell from this picture whether anyone used a spoon?', 'Both temperature and stirring differed. It’s hard to tell how much each mattered.', 'Change only the temperature and repeat the comparison. A consistent difference would support the temperature explanation.'],
     'f-measure':['The same number can stand for different lengths if the units differ.', 'The rod stays the same length. Both readings describe that length.', 'The last recorded digit is in a different place. We cannot tell which measurement is closer to the true length.'],
     'f-algebra/유리수를 소수로 나타내면':["Each bar has ten parts. Two bars and seven extra parts make 2.7.", "Each small square is one hundredth. Two rows and five squares make 25 hundredths."],
@@ -83,7 +84,7 @@ const parallelReader=(()=>{
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(c.sec==='원리'&&parallelBody[sv.id]){
       // A repeated sentence in a later chapter must not switch on partial translation.
-      const lastCheck=({'f-algebra':4,'f-method':2})[sv.id]??1;
+      const lastCheck=({'f-algebra':4,'f-method':2,'f-ratio':2})[sv.id]??1;
       const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
       if(passed>=lastCheck)return;
       // Translate only paragraphs already on screen, so answers stay hidden until revealed.
