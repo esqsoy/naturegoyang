@@ -1,4 +1,4 @@
-# 미리 만드는 설명·카드
+# 설명·카드·확인 문제 작성법
 
 단원마다 폴더 하나: `content/<단원 id>/` (id는 `app/naturegoyang.html`의 `N(...)` 첫 칸, 번호는 [CURRICULUM](../CURRICULUM.md)).
 
@@ -6,9 +6,11 @@
 |---|---|
 | `lesson.md` | 설명. Artifact 저장소 `lessons/<id>--v3`의 `md`로 올라간다 |
 | `cards.json` | 암기 카드 배열. `cards/<id>`의 `items`로 올라간다 |
+| `quiz.json` | 확인 문제 은행이 있으면 `quiz/<id>`의 `items`로 올라간다 |
 | `check.md` | 상태, 교과서 대조 기록, 한자 확인, 남은 질문 |
 
-원칙과 이유는 [PRINCIPLES](../PRINCIPLES.md) **2-0(설명 기준)**, 2-3, 5, 5-1이다. 흐름은 이렇다:
+[신장부](../PRINCIPLES.md)의 설명 기준과 [검수](../PRINCIPLES.md#검수)를 따른다. 아래 옛 절 번호는 [구 장부](../ARCHIVE.md#다시-찾을-곳)에서 찾는다. 작업 순서는 다음과 같다.
+
 1. 뼈대와 `>` 줄
 2. `>` 줄 검증
 3. 쓰기
@@ -17,7 +19,7 @@
 6. 교과서 대조(`tools/unit-sources.py`)
 7. `python3 -I tools/content-check.py <id>`
 8. 플레이테스트
-9. 올림
+9. 운영판에 반영할 때는 [두 팀의 검토와 배포 절차](../COLLAB.md) 적용
 
 ## lesson.md
 
@@ -138,3 +140,17 @@
 9. 한자는 표준국어대사전(https://stdict.korean.go.kr)에서 확인할 수 있으면 확인하고, check.md '한자'에 '사전 확인'/'Claude 확인'/'확인 필요'로 나눠 적는다(7번에서 사전 확인이 됐다).
 10. 쓴 뒤 `python3 -I tools/content-check.py <id>` 오류 0.
 11. 다른 단원 파일, 앱, 문서는 건드리지 않는다. 커밋·올리기는 하지 않는다(Claude가 읽고 검산한 뒤 한다).
+
+## 운영판에 반영할 때
+
+- [후보](../DEPLOYMENT.md)와 [협업 약속 4·6절](../COLLAB.md)을 확인한다. 과학고양 팀은 같은 주소에 반영한다. 저장소를 직접 고치기 전에 비공개 장부 쪽 `artifact-backup/<날짜>/`에 원본을 보관한다. 기존 값을 쓸 때는 받은 판을 `if_version`으로 확인한다.
+- `python3 -I tools/content-check.py --upload <id> --out <폴더>`는 올릴 파일을 만든다. 맨 위 표에 맞춰 반영한 뒤 다시 읽어 확인한다. 기존 단원 id는 유지하고 카드·문제 id는 위 규칙을 따른다. 생성 지시를 바꿔도 `--v3`을 유지한다. 형식 변경이 꼭 필요하면 올림 도구도 고치고 이전 판을 계속 읽게 한다.
+- 그림은 `sources/images.json`과 `tools/images.py`로 출처와 파일을 대조해 앱과 함께 올린다. 영상은 `python3 -I tools/videos.py block <id>`로 짝을 살핀다. 교재 문제의 목표 배정을 고치면 `tools/problems.py`로 확인한다.
+
+## 앱 메모와 췍
+
+초이의 ‘췍’은 앱 메모를 읽고 처리해 달라는 뜻이다. 과학고양 팀은 `fixes/`에서 `state`가 `open`인 항목을 읽는다. 별도 검수 페이지를 매번 갱신하지 않는다.
+
+- 고칠 점은 재현한 뒤 고치면 `done`, 유지하면 `kept`로 바꾸고 `reply`에 이유와 날짜를 쓴다. 공개 검수 기록에는 개인 내용을 빼고 원고를 보완한 근거만 남긴다.
+- 메모는 `notes/<단원 id>`에 `{u, md, at}`로 목표와 쪽 순서에 맞춰 정리한다. 원래 표현을 살리고 오해는 ‘바로잡기’로 붙인다. 기존 판은 `if_version`으로 확인하고 저장한 뒤 `noted`로 바꾼다.
+- `kind: "qa"`는 `qsum`과 `asum`이 비어 있으면 1~5줄로 채운 뒤 요약만 짝지어 노트에 넣는다. 질문에서 드러난 설명의 빈틈도 고친다. 교재 원문을 넣지 않는다.

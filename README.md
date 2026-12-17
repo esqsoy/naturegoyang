@@ -1,23 +1,15 @@
-# 과학고양 (naturegoyang)
+# 과학고양
 
-고양 시리즈의 자연과학판이다. 한국어로 자연과학을 **마스터**하는 코스다. 목표는 지금의 과학 전체를 제대로 아는 것이고, 바닥부터 한 단계씩 단단하게 올라간다.
+기초부터 한 길로 읽고, 계산하고, 실험하며 대학 자연과학 교재를 스스로 읽을 준비를 한다.
 
-- [기존 단원 지도](CURRICULUM.md)는 126단원, 5영역, 4단계다. 단원별 [설명·카드·검수 기록과 확인 문제](content/README.md)를 이어 쓴다.
-- [개편판 입문부](book/README.md)는 기존 측정·운동·탐구 내용을 더 일찍 접해 보는 시범 원고다. 앱 반영 여부는 [배포 기록](DEPLOYMENT.md)에서 확인한다.
-- 운영판에서는 설명과 점검, 간격 반복 카드, 확인 문제와 교재 풀이를 연결한다. 개편판의 숙달과 교재 완주에 관한 결정은 [집필 원칙](PRINCIPLES.md)에 있다.
+## 작업을 시작할 때
 
-## 어디서 돌아가나
+[두 팀의 약속](COLLAB.md)을 먼저 읽고 [작업자 안내](AGENTS.md)와 [현재 인계](HANDOFF.md)를 본다. 집필과 검수는 [신장부](PRINCIPLES.md)를 따른다. 예전 결정의 맥락이 필요할 때 [구 장부](ARCHIVE.md)와 [이후 일지](WORK_LOG.md)를 연다.
 
-운영 앱과 개인 학습 기록은 비공개 Claude Artifact에 있다. 저장소에서 설명·카드와 단원별 문제 은행을 고치는 일과 앱에 배포하는 일은 구분한다. [배포 기록](DEPLOYMENT.md)에서 단원별로 올린 판을 확인한다.
+## 원고와 앱
 
-- 앱 원본: [app/naturegoyang.html](app/naturegoyang.html) (Artifact 페이지 형식이라 `<!doctype>`·`<html>` 없이 시작한다)
-
-## 교과서 대조
-
-설명·카드·문제는 영신의 교과서(맥미니 iCloud `30 과학/`)와 맞춰 본다. 원문은 저장소에 넣지 않고, 단원 → 교과서 절 대응표와 도구만 둔다: [sources/](sources/README.md), [tools/](tools/).
-
-## 문서
-
-[AGENTS](AGENTS.md) → [PRINCIPLES](PRINCIPLES.md)(결정과 이유) → [HANDOFF](HANDOFF.md)(지금 상태·대기 중인 일) → [WORK_LOG](WORK_LOG.md)(경위) → [DEPLOYMENT](DEPLOYMENT.md)(실제 공개된 것)
+- [126개 단원 지도](CURRICULUM.md)와 [단원별 설명·카드·확인 문제](content/README.md)를 함께 관리한다. [교재 대조](sources/README.md)에는 책의 위치와 확인 방법을 남긴다. 소장 교재와 개인 기록은 공개하지 않는다.
+- [독립 웹앱](web/README.md)은 이 원고와 그림을 이어 읽는다. 개인 자료실은 별도로 연결한다. [입문부 시범 원고](book/README.md)는 앞선 수업 설계를 살펴볼 때 쓴다.
+- [기존 운영 앱](app/naturegoyang.html)은 설명·카드·확인 문제와 교재 풀이를 연결한다. 두 앱의 실제 반영 범위와 검토할 후보는 [배포 기록](DEPLOYMENT.md)에 있다.
 
 시리즈 공통 원칙(고양공유): [tangogoyang PRINCIPLES 0절](https://github.com/esqsoy/tangogoyang/blob/main/PRINCIPLES.md#0-목적), [palagoyang goyang-common](https://github.com/esqsoy/palagoyang/tree/main/goyang-common)
