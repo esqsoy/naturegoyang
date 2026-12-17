@@ -1,7 +1,16 @@
 // 두 언어로 읽어도 현재 쪽과 그림, 본문 해설은 한 벌만 둔다.
 const parallelReader=(()=>{
   const key='ng.parallel.1';
+  // Keep the page's footnote numbers in both languages, including the notes themselves.
+  const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
+  const notes={
+    'f-algebra':['The green packet holds 100 pencils. Two loose pencils lie beside it.','700 counts only the pencils we took out. Look inside the boxes.','Two are left in each box. Seven pairs make 14 pencils.','7 × (100 + 2) = 7 × 100 + 7 × 2. Multiply both 100 and 2 by the number of boxes.'],
+    'f-algebra/수직선과 실수':['Each equal step to the right adds 1.','Half a step from 0 toward 1 takes us to 1/2.','From 2, take seven steps of 0.1 to the right to reach 2.7.'],
+    'f-algebra/자연수, 정수, 유리수, 무리수':['The number 2 is a natural number, an integer, a rational number and a real number.','We start counting at 1. Some books include 0 among the natural numbers.','Irrational numbers lie here. The areas tell us nothing about how many numbers each set contains.']
+  };
   const asks={
+    'f-algebra/수직선과 실수':['From 0, take one step to the right. Where are you?','Mark the point halfway between 0 and 1.','Divide the interval from 2 to 3 into ten equal parts. Where is 2.7?'],
+    'f-algebra/자연수, 정수, 유리수, 무리수':['Find every box that contains the natural number 2.','Do we include 0 among the natural numbers?','Which real numbers lie outside the set of rational numbers?'],
     'f-ratio':['Take the distance you walk in 5 minutes as one unit.','How far will you get if you walk for another 5 minutes at the same speed?','What shape do two tiles make when you place them side by side?','How many more tiles do you need to double the height as well?'],
     'f-func':['What do you get when you square 3?','Is 3 the only number whose square is 9?','What if you can choose only positive numbers?'],
     'f-sci':['How many steps take us from an atom to our galaxy?','How many steps take us from the diameter of an atom to 1 m?','How many more steps take us from 1 m to the diameter of the galaxy?'],
@@ -28,7 +37,7 @@ const parallelReader=(()=>{
     'p-fluid':['A block of iron is fully submerged. Does the seawater it displaces weigh as much as the block?','We shape the same iron into a wide, flat-bottomed ship. How has the volume that water cannot enter changed?','The ship floats at rest. What mass of seawater would fill the space below the waterline occupied by the ship?']
   };
   function prompt(node,id,i,ko){
-    const english=asks[id]?.[i]??ngVisual.scenes.get(id)?.prompts?.[i];
+    const english=node.classList.contains('see-note')?notes[id]?.[i]:asks[id]?.[i]??ngVisual.scenes.get(id)?.prompts?.[i];
     if(mode==='ko'||!english){node.textContent=ko;return}
     const en=el('span','parallel-question',english);en.lang='en';
     node.replaceChildren(en);
@@ -61,10 +70,10 @@ const parallelReader=(()=>{
     }else if(c.sec==='원리'&&parallelBody[sv.id]){
       // Translate only paragraphs already on screen, so answers stay hidden until revealed.
       const norm=n=>n.textContent.replace(/\s+/g,'');
-      const candidates=new Map(Array.from(body.querySelectorAll('.md p,figure.graph figcaption'),n=>[norm(n),n]));
+      const candidates=new Map(Array.from(body.querySelectorAll('.md p,figure.graph figcaption')).filter(n=>!n.closest('.see')).map(n=>[norm(n),n]));
       parallelBody[sv.id].forEach((pairs,index)=>{
         const tmp=el('div','');
-        tmp.innerHTML=inl(pairs.map(p=>p[1]).join(' '));
+        tmp.innerHTML=inline(pairs.map(p=>p[1]).join(' '));
         const node=candidates.get(norm(tmp));
         if(node)segments.push({pairs,index,node,original:node});
       });
@@ -105,9 +114,9 @@ const parallelReader=(()=>{
         const lines=pairs.map(([english,korean])=>{
           const row=el('div','parallel-pair');
           const en=el('p','parallel-en'),ko=el('p','parallel-ko');
-          en.lang='en';en.innerHTML=inl(english.replace(/(\d) (°C|cm|mm|kJ|g)\b/g,'$1\u00a0$2'));
+          en.lang='en';en.innerHTML=inline(english.replace(/(\d) (°C|cm|mm|kJ|g)\b/g,'$1\u00a0$2'));
           for(const ref of en.querySelectorAll('.xref.xnum'))ref.textContent='Unit '+NODE[ref.dataset.id].no;
-          ko.lang='ko';ko.innerHTML=inl(korean);
+          ko.lang='ko';ko.innerHTML=inline(korean);
           row.append(en);
           if(mode==='both')row.append(ko);
           else{

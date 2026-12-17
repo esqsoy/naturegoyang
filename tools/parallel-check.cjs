@@ -139,7 +139,15 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       check(id+'/'+j);
       if(parallelBody[id]&&c.sec==='원리'&&j<=cs.findIndex(x=>x.type==='check')){
        if(q('.parallel-mode'))mode('both');
-       const leftover=qa('.rd-body .md p,.rd-body figure.graph figcaption').find(n=>!n.closest('[data-pair-index],.recap > .eyebrow')&&/[가-힣]/.test(n.textContent));
+       const leftover=qa('.rd-body .md p,.rd-body figure.graph figcaption').find(n=>!n.closest('[data-pair-index],.recap > .eyebrow,.see')&&/[가-힣]/.test(n.textContent));
+       if(id==='f-algebra'&&q('.see')){
+        for(const step of qa('.see-step')){
+         step.click();
+         for(const part of ['.see-prompt','.see-note']){
+          if(!q(part+' .parallel-question')||!/[가-힣]/.test(q(part).textContent))throw Error(id+'/'+j+' 그림 병기 '+part);
+         }
+        }
+       }
        if(leftover)throw Error(id+'/'+j+' 대조하지 않은 원문 '+leftover.textContent.slice(0,24));
       }
       if(parallelBody[id]&&c.sec==='원리'&&q('.parallel-mode')){
@@ -179,7 +187,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,321);assert.equal(summary.body,127);
+   assert.equal(summary.pairs,321);assert.equal(summary.body,161);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,582);assert(summary.graphs>=188);
    await p.close();
   }

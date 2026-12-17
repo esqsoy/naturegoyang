@@ -83,6 +83,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
         if(!c||!lessonTerms(c.body).length)throw Error(id+' 용어 위치');
        }
        sv.reader.toc=false;
+       sv.reader.i=cs.findIndex(c=>c.sec==='원리'&&c.type==='text');
+       paintLesson();
+       if(document.querySelector('.rd-body .rd-obj')||!document.querySelector('.rd-body .md'))throw Error(id+' 목표와 본문');
       }else{
        const control=body.querySelector('.return-question summary');
        control.click();

@@ -49,8 +49,20 @@ parallel = load('web/parallel.json')
 bilingual_body = load('web/parallel-body.json')
 for u, paragraphs in bilingual_body.items():
     source = read(Path('content')/u/'lesson.md')
-    for paragraph in paragraphs:
-        assert ' '.join(ko for en, ko in paragraph) in source, ('본문 번역 확인', u, paragraph[0][1][:24])
+    # Each paragraph with footnotes is followed by its translated notes in reading order.
+    texts = [' '.join(ko for en, ko in paragraph) for paragraph in paragraphs]
+    marker = r'\[\^(\d+)\]'
+    for i, paragraph in enumerate(paragraphs):
+        ko_text = texts[i]
+        assert re.findall(marker, ko_text) == re.findall(marker, ' '.join(en for en, ko in paragraph)), u
+        if re.match(marker, ko_text):
+            assert '^[' + re.sub('^' + marker + ' ', '', ko_text) + ']' in source, (u, ko_text)
+        else:
+            for j, number in enumerate(re.findall(marker, ko_text), 1):
+                prefix = '[^' + number + '] '
+                assert texts[i+j].startswith(prefix), (u, prefix)
+                ko_text = ko_text.replace(prefix.strip(), '^[' + texts[i+j][len(prefix):] + ']', 1)
+            assert ko_text in source, ('본문 번역 확인', u, ko_text[:24])
         assert all(en and ko and en.count('$')%2 == ko.count('$')%2 == 0 for en,ko in paragraph), u
 for u, pairs in parallel.items():
     source = read(Path('content')/u/'lesson.md').split('## 핵심 질문',1)[1].split('## 원리',1)[0]

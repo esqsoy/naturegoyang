@@ -14,7 +14,7 @@ const placeKey='ng.study.reader.1';
 let places={};
 try{places=JSON.parse(localStorage.getItem(placeKey))||{}}catch{}
 const nextUnit=id=>unitIds[unitIds.indexOf(id)+1];
-// 목표는 각 절에서 읽고, 목록과 용어의 첫 정의는 목차에서 찾는다.
+// 절 제목 아래에 목표를 반복하지 않는다. 목표와 용어의 첫 정의는 목차에서 찾는다.
 previewHTML=()=>'';
 function unitIndex(sv,chunks){
   const toc=document.querySelector('.rd-body .toc');
@@ -65,6 +65,7 @@ function rememberPage(){
   const sv=UI.study,R=sv.reader;
   const chunks=readChunks(sv);
   if(!R.toc){
+    document.querySelectorAll('.rd-body .rd-obj').forEach(n=>n.remove());
     revisit(sv,chunks);
     parallelReader.mount(sv,chunks[R.i]);
     ngVisual.mount(sv.id,chunks[R.i]);

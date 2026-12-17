@@ -1,13 +1,13 @@
 {
   "f-algebra": [
-    ["Each of the seven boxes holds 102 pencils.", "“상자 일곱 개에 연필이 102자루씩 들어 있다.”"],
-    ["The word “each” tells us that every box holds the same number of pencils.", "여기서 ‘씩’은 상자마다 같은 수의 연필이 들어 있다는 뜻이다."],
-    ["Take 100 pencils out of each box. That makes 700 pencils in all.", "각 상자에서 100자루씩 꺼내면 모두 700자루를 꺼낸 셈이다."],
-    ["Keep “each” in mind when you count what’s left, too.", "남은 연필을 셀 때도 ‘씩’을 잊지 말자."],
-    ["Two pencils are left in each box. How many are left in all seven boxes?", "한 상자에 두 자루가 남았으니 일곱 상자에는 모두 몇 자루가 남았을까?"],
-    ["At first, we counted the pencils box by box.", "처음에는 상자별로 연필을 셌다."],
-    ["This time, we counted the pencils we took out first, then added the ones left in the boxes.", "이번에는 꺼낸 연필을 먼저 세고 상자 안에 남은 연필을 더했다."],
-    ["Write an expression for each count. What changes, and what stays the same?", "두 계산을 식으로 쓰면 어디가 다르고, 무엇이 같을까?"]
+    ["Each of the seven boxes holds 102 pencils.", "상자 일곱 개에 연필이 102자루씩 들어 있다."],
+    ["In each box, 100 pencils are tied in a bundle.", "그중 100자루는 한 묶음이고 나머지는 낱개다."],
+    ["Take one bundle out of each box.", "각 상자에서 한 묶음씩 꺼내 보자."],
+    ["That gives us 700 pencils.", "꺼낸 연필은 모두 700자루다."],
+    ["How many pencils are left in the seven boxes altogether?", "일곱 상자 안에 남은 연필은 모두 몇 자루일까?"],
+    ["We can count all the pencils in two ways.", "처음에 연필이 모두 몇 자루였는지 두 가지 방법으로 세어 보자."],
+    ["We can count by the box, or we can count the bundles and the loose pencils separately.", "상자째 세어도 되고, 묶음과 낱개를 따로 세어도 된다."],
+    ["Where does the 7 appear in each calculation?", "두 방법을 식으로 쓰면 상자가 일곱 개라는 사실은 어디에 드러날까?"]
   ],
   "f-measure": [
     ["A friend sends you a note that says only “length 5.”", "친구가 보낸 쪽지에는 “길이 5”라고만 적혀 있다."],

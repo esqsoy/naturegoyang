@@ -130,7 +130,9 @@
       cover.textContent=hidden?'그림 보기':'그림 가리기';
       cover.setAttribute('aria-expanded',String(!hidden));
       parallelReader.prompt(prompt,key,i,f.ask);
-      note.hidden=hidden;note.textContent=hidden?'':f.note;
+      note.hidden=hidden;
+      if(hidden)note.textContent='';
+      else parallelReader.prompt(note,key,i,f.note);
       go.textContent=i===steps.length-1?'처음부터 보기':(scene.next?.[i]||'다음 그림');
       figure.style.aspectRatio='340 / '+(scene.height||206);
       figure.replaceChildren();figure.hidden=hidden;
@@ -154,7 +156,11 @@
     }
     panel.stages={
       size:steps.length,move,
-      translate(){parallelReader.prompt(prompt,key,state.i,scene.frame(state.i,state.settings?.[state.i]).ask)},
+      translate(){
+        const f=scene.frame(state.i,state.settings?.[state.i]);
+        parallelReader.prompt(prompt,key,state.i,f.ask);
+        if(!note.hidden)parallelReader.prompt(note,key,state.i,f.note);
+      },
       restore(i){if(i!==state.i){state.i=i;draw()}}
     };
     draw();
