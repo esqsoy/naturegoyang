@@ -4,11 +4,23 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-algebra/유리수를 소수로 나타내면':["Each bar has ten parts. Two bars and seven extra parts make 2.7.", "Each small square is one hundredth. Two rows and five squares make 25 hundredths."],
+    'f-algebra/순환소수를 분수로 고치기':["Call the number x. The pair 14 in green repeats forever.", "Multiplying by 100 leaves all the digits after the decimal point unchanged.", "Taking one copy of x away from 100 copies leaves 99 copies. Divide both sides by 99."],
+    'f-algebra/교환 법칙과 결합 법칙':["25 and 4 make 100 when multiplied. For now, 7 is between them.", "The product stays the same. Now 25 and 4 are neighbors.", "Either grouping gives the same product. This is the associative law."],
+    'f-algebra/분배 법칙':["We left two pencils in each box. Here we separate two tiles from each row.", "There are three rows on the right too. That gives us three groups of two.", "Counting all three rows at once or adding the two parts gives 18 tiles either way."],
+    'f-algebra/뺄셈과 나눗셈':["Subtracting 3 and adding −3 move you the same distance in the same direction.", "Multiplying 2 by 1/2 gives 1. Dividing by 2 is equivalent to multiplying by 1/2."],
+    'f-algebra/음수를 곱하면':["The numbers go up by 3. Predict the next two.", "Subtracting 1 on top subtracts −3 on the bottom. Can you explain why with the distributive law?"],
     'f-algebra':['The green packet holds 100 pencils. Two loose pencils lie beside it.','700 counts only the pencils we took out. Look inside the boxes.','Two are left in each box. Seven pairs make 14 pencils.','7 × (100 + 2) = 7 × 100 + 7 × 2. Multiply both 100 and 2 by the number of boxes.'],
     'f-algebra/수직선과 실수':['Each equal step to the right adds 1.','Half a step from 0 toward 1 takes us to 1/2.','From 2, take seven steps of 0.1 to the right to reach 2.7.'],
     'f-algebra/자연수, 정수, 유리수, 무리수':['The number 2 is a natural number, an integer, a rational number and a real number.','We start counting at 1. Some books include 0 among the natural numbers.','Irrational numbers lie here. The areas tell us nothing about how many numbers each set contains.']
   };
   const asks={
+    'f-algebra/유리수를 소수로 나타내면':["One bar stands for 1. How many full bars fit into 2.7?", "Now one square stands for 1. How would you shade 0.25?"],
+    'f-algebra/순환소수를 분수로 고치기':["Which digits repeat as a block in 0.1414…?", "Move the decimal point two places to the right. Compare the numbers.", "When you subtract the bottom number from the top one, which part cancels?"],
+    'f-algebra/교환 법칙과 결합 법칙':["In 25 × 7 × 4, which two numbers would you multiply first?", "Swap 25 and 7.", "Multiply 25 and 4 first."],
+    'f-algebra/분배 법칙':["There are three rows of six tiles. How many tiles do you take off if you remove two from every row?", "How many rows are in the part you moved?", "Does splitting the tiles change the total?"],
+    'f-algebra/뺄셈과 나눗셈':["Where do you land if you go three steps left from 3?", "Divide the six pieces into two equal groups."],
+    'f-algebra/음수를 곱하면':["The numbers on top go down by 1 at each step. What happens in the bottom row?", "What comes next if the pattern continues?"],
     'f-algebra/수직선과 실수':['From 0, take one step to the right. Where are you?','Mark the point halfway between 0 and 1.','Divide the interval from 2 to 3 into ten equal parts. Where is 2.7?'],
     'f-algebra/자연수, 정수, 유리수, 무리수':['Find every box that contains the natural number 2.','Do we include 0 among the natural numbers?','Which real numbers lie outside the set of rational numbers?'],
     'f-ratio':['Take the distance you walk in 5 minutes as one unit.','How far will you get if you walk for another 5 minutes at the same speed?','What shape do two tiles make when you place them side by side?','How many more tiles do you need to double the height as well?'],
@@ -68,6 +80,10 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(c.sec==='원리'&&parallelBody[sv.id]){
+      // A repeated sentence in a later chapter must not switch on partial translation.
+      const lastCheck=sv.id==='f-algebra'?4:1;
+      const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
+      if(passed>=lastCheck)return;
       // Translate only paragraphs already on screen, so answers stay hidden until revealed.
       const norm=n=>n.textContent.replace(/\s+/g,'');
       const candidates=new Map(Array.from(body.querySelectorAll('.md p,figure.graph figcaption')).filter(n=>!n.closest('.see')).map(n=>[norm(n),n]));

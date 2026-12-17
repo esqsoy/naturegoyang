@@ -9,6 +9,7 @@ body{margin:0}
 @media(max-width:600px){.study-head .eyebrow{display:none}.ex-content .rd-sub{font-size:18px;text-wrap:pretty}.study-head h1{font-size:21px}.study-head .study-q{font-size:16px}.ex-content .shelf{margin-bottom:10px;min-height:38px}.ex-content #rulelab{margin-block:12px}.topbar-in{padding-block:6px}}
 .rd-top [data-act=rd-whole],.rd-body [data-act=bk-obj],.pv-bk{display:none}
 .rd-body{min-width:0;overflow-wrap:anywhere}
+.reader .rd-body .md p:not([lang]):not(.eyebrow){word-break:keep-all;text-align:left;text-wrap:pretty}
 .reader .preview{padding:2px 14px}
 .reader .preview details+details{border-top:1px solid var(--line)}
 .reader .preview summary,.reader .return-question summary{cursor:pointer;padding:12px 0;font:600 15px/1.5 var(--font-ui);color:var(--ink-2)}

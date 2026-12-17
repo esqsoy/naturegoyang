@@ -3,7 +3,7 @@
  const t='#09695c',r='#ae4217',b='#20364b',v='#6551ab',mint='#d8efe8',peach='#ffe5cc';
  const many=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('');
  function add(key,title,frames){
-  register('f-algebra/'+key,{title,steps:frames.map(f=>f[0]),frame:i=>{
+  register('f-algebra/'+key,{title,anchor:{'유리수를 소수로 나타내면': 'decimals', '분배 법칙': 'distribute', '등식의 성질과 이항': 'balance'}[key],steps:frames.map(f=>f[0]),frame:i=>{
     const [,ask,svg,alt,note]=frames[i];return {ask,svg,alt,note};
   }});
  }

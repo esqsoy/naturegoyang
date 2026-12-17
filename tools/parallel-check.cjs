@@ -125,9 +125,11 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(q('.rd-body > .md').innerHTML!==original)throw Error(id+' 본문 복원');
      if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
      const seen=new Set();
+     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[id==='f-algebra'?3:0]:-1;
+     if(through===undefined)throw Error(id+' 점검 범위');
      for(const [j,c] of cs.entries()){
       R.i=j;
-      if(parallelBody[id]&&j===cs.findIndex(x=>x.type==='check')){
+      if(j<=through&&c.type==='check'){
        R.revealed=false;paintLesson();mode('both');
        if(!q('.cb-q .parallel-en')||q('.cb-a')||!q('#chk-form'))throw Error(id+' 풀이 미리 노출');
        q('#chk-typed').value='test';
@@ -137,7 +139,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        if(!q('.cb-a .parallel-en'))throw Error(id+' 풀이 번역 누락');
       }else{R.revealed=true;paintLesson()}
       check(id+'/'+j);
-      if(parallelBody[id]&&c.sec==='원리'&&j<=cs.findIndex(x=>x.type==='check')){
+      if(parallelBody[id]&&c.sec==='원리'&&j<=through){
        if(q('.parallel-mode'))mode('both');
        const leftover=qa('.rd-body .md p,.rd-body figure.graph figcaption').find(n=>!n.closest('[data-pair-index],.recap > .eyebrow,.see')&&/[가-힣]/.test(n.textContent));
        if(id==='f-algebra'&&q('.see')){
@@ -187,7 +189,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,321);assert.equal(summary.body,161);
+   assert.equal(summary.pairs,321);assert.equal(summary.body,254);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,582);assert(summary.graphs>=188);
    await p.close();
   }
