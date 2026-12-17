@@ -46,7 +46,24 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     function verifyValues(id,k){
      const text=qa('.see-figure text').map(t=>t.textContent);
      const expect=label=>{if(!text.includes(label))throw Error(id+'/'+k+' 예상값 '+label)};
-     if(id==='f-series'){
+     if(id==='f-odetwo'||id==='p-osc'){
+      const dots=qa('.see-figure circle');
+      const a=Math.cos(k*Math.PI/8),b=id==='p-osc'?2*a:Math.SQRT2*Math.sin(k*Math.PI/8+Math.PI/4);
+      if(dots.length!==2||[a,b].some((v,j)=>Math.abs(dots[j].cx.baseVal.value-171-v*55)>.001))throw Error(id+' 추 위치 '+k);
+     }else if(id==='c-mole'){
+      const bars=qa('.see-figure rect');
+      if(bars.length!==2*(k+1)||bars.some(r=>r.x.baseVal.value+r.width.baseVal.value>340))throw Error('질량 보존 또는 잘림 '+k);
+     }else if(id==='f-stats'){
+      const [a,b]=qa('.see-figure rect').map(r=>r.width.baseVal.value);
+      if(Math.abs((a/b)**2-k)>.0001)throw Error('평균의 표준오차 '+k);
+     }else if(id==='f-linalg'){
+      const [a,b,c]=qa('.see-figure circle').map(r=>(179-r.cy.baseVal.value)/21);
+      if(a+b!==c||c!==(text.includes('2p')?k+4:3))throw Error('높이의 합 '+k);
+     }else if(id==='f-hyper'){
+      const rise=(Math.exp(k/10)-1)*10/k;
+      expect('상승 ÷ h ≈ '+Number(rise.toFixed(3)));
+      expect('틈 ÷ h ≈ '+Number((rise-1).toFixed(3)));
+     }else if(id==='f-series'){
       // 남은 길이를 반으로 줄여 계산하고, 색칠한 조각의 실제 폭을 더해 대조한다.
       let gap=1;
       for(let j=0;j<k;j++)gap/=2;
@@ -162,8 +179,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,225);assert.equal(summary.body,71);
-   assert.equal(summary.prompts,199);assert.equal(summary.settings,427);assert(summary.graphs>=103);
+   assert.equal(summary.pairs,306);assert.equal(summary.body,103);
+   assert.equal(summary.prompts,268);assert.equal(summary.settings,526);assert(summary.graphs>=149);
    await p.close();
   }
  }finally{await b.close()}

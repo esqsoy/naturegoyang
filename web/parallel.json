@@ -157,6 +157,99 @@
     ["The plunger moves easily in the one filled with air but barely moves in the one filled with water.", "공기 쪽은 쑥 들어가는데 물 쪽은 거의 움직이지 않는다."],
     ["How can the spacing between particles explain this difference between liquids and gases that we saw in [[c-matter|#]]?", "[[c-matter|#]]에서 본 액체와 기체의 이런 차이를 입자 사이의 거리로 어떻게 설명할까?"]
   ],
+  "c-atom": [
+    ["When heavy particles were fired at a thin sheet of gold, most passed straight through, but a very few bounced back.", "얇은 금박에 무거운 입자를 쏘았더니 대부분 곧게 통과했지만 아주 드물게 되튀는 입자도 있었다."],
+    ["In [[c-particle|#]] we pictured atoms as tiny grains. How must mass and positive charge be distributed within an atom to explain both observations?", "[[c-particle|#]]에서 작은 알갱이로만 보았던 원자 안에 질량과 양전하가 어떻게 분포해야 두 관찰을 함께 설명할 수 있을까?"]
+  ],
+  "f-count": [
+    ["Call three stations A, B, and C (가, 나, 다).", "관측소 세 곳을 가, 나, 다라고 부르자."],
+    ["A single line between two stations can carry signals in both directions.", "두 곳 사이에 통신선 한 개를 놓으면 신호를 양쪽으로 보낼 수 있다."],
+    ["How many lines do we need to connect every pair directly?", "모든 쌍을 직접 연결하려면 통신선은 몇 개가 필요할까?"],
+    ["How many routes are there if we count the two directions separately?", "신호를 보내는 방향까지 구별하면 몇 가지일까?"]
+  ],
+  "c-mole": [
+    ["A reaction between 1.0 g of hydrogen and 8.0 g of oxygen produced 9.0 g of water.", "수소 1.0 g과 산소 8.0 g이 반응해 물 9.0 g이 생겼다."],
+    ["If we keep the amount of hydrogen the same and increase the oxygen to 16.0 g, will we get more water?", "수소의 양은 그대로 두고 산소만 16.0 g으로 늘리면 물이 더 생길까?"]
+  ],
+  "f-stats": [
+    ["We timed five drops of a ball from the same height and found a mean fall time of 0.640 s.", "공이 같은 높이에서 떨어지는 시간을 다섯 번 쟀더니 평균은 0.640초였다."],
+    ["If we increase the number of trials to twenty, will the spread of the individual times and the spread of the means both shrink by half?", "측정 횟수를 스무 번으로 늘리면 개별 측정값의 퍼짐도, 평균의 퍼짐도 절반으로 줄어들까?"]
+  ],
+  "c-periodic": [
+    ["Lithium, sodium, and potassium have different atomic numbers (3, 11, and 19), yet each readily loses one electron to form a positive ion.", "리튬·나트륨·칼륨은 원자 번호가 3, 11, 19로 다른데 모두 전자 하나를 잃고 양이온이 되기 쉽다."],
+    ["What do the three atoms have in common when we fill the electron shells from the inside out, as in [[c-atom|#]]?", "[[c-atom|#]]에서 배운 전자 껍질을 안쪽부터 채워 보면 세 원자에 어떤 공통점이 드러날까?"]
+  ],
+  "f-infer": [
+    ["We timed how long a sugar cube took to dissolve in four trials and found a mean of 61 seconds.", "각설탕이 녹는 시간을 네 번 쟀더니 평균이 61초였다."],
+    ["In a new set of sixteen trials under the same conditions, the mean was again 61 seconds.", "같은 조건에서 새로 열여섯 번 쟀을 때도 평균은 61초였다."],
+    ["“The true mean is 60 seconds. Our result just happened to be a second higher.” What else do we need to know to judge how plausible this claim is?", "“실제로는 평균 60초가 걸리는데 어쩌다 1초 길게 나온 거야.” 이 말이 얼마나 그럴듯한지 판단하려면 무엇을 더 알아야 할까?"]
+  ],
+  "c-bond": [
+    ["A salt crystal barely conducts electricity, but salt water conducts it well.", "소금 결정은 전기가 거의 통하지 않지만 소금물은 전기가 잘 통한다."],
+    ["Copper conducts electricity well even as a solid.", "그런데 구리는 고체인 채로도 전기가 잘 통한다."],
+    ["Which particles carry charge in salt water and which in copper?", "소금물과 구리에서 전하를 나르는 입자는 각각 무엇일까?"]
+  ],
+  "e-rock": [
+    ["In one sample of igneous rock, the crystals are hard to see with the naked eye. In another, large crystals fit together tightly.", "화성암 두 조각을 살펴보니 한쪽은 맨눈으로 결정을 알아보기 어렵고 다른 쪽은 굵은 결정들이 맞물려 있다."],
+    ["Which rock cooled more slowly?", "어느 쪽이 더 천천히 식었을까?"],
+    ["Can crystal size alone tell us the name of the rock?", "결정의 크기만으로 암석의 이름까지 알 수 있을까?"]
+  ],
+  "f-intapp": [
+    ["We roll a sheet of paper into a cone-shaped cup 3 cm high with an opening of radius 4 cm.", "종이를 말아 높이 3 cm, 입구 반지름 4 cm인 원뿔 컵을 만든다."],
+    ["How many cubic centimeters of water will the cup hold?", "이 컵에 물을 가득 부으면 몇 세제곱센티미터가 들어갈까?"],
+    ["How many square centimeters of paper do we need for the curved side?", "옆면을 만드는 데는 종이가 몇 제곱센티미터나 들까?"],
+    ["Ignore the thickness of the paper and any overlap at the seam.", "종이 두께와 겹쳐 붙이는 부분은 무시하자."],
+    ["We can answer both questions by dividing the cup into thin slices.", "두 물음 다 컵을 잘게 나눠 풀 수 있다."],
+    ["What length do we measure on each slice to find the volume of water, and what length do we measure to find the area of the paper?", "컵에 물을 채울 때와 종이를 두를 때, 한 조각에서 재야 할 길이가 어떻게 달라질까?"]
+  ],
+  "c-acid": [
+    ["As we heated pure water from 25 °C to 60 °C, its pH fell from 7 to about 6.5.", "순수한 물을 25 °C에서 60 °C로 데웠더니 pH가 7에서 약 6.5로 낮아졌다."],
+    ["Does that mean the water became acidic?", "이 물이 산성으로 바뀌었다고 판단해도 될까?"],
+    ["Which two ions should we compare to find out?", "어떤 두 이온을 비교하면 알 수 있을까?"]
+  ],
+  "f-space": [
+    ["We want to mount a rod at right angles to a board tilted on a table.", "탁자 위에 비스듬히 세운 판에 막대를 수직으로 꽂으려 한다."],
+    ["If we know the components of two nonparallel arrows on the board, which way should the rod point?", "판 위에서 서로 나란하지 않은 두 화살표의 성분을 알면 막대를 어느 방향으로 세워야 할까?"],
+    ["Suppose we also know the coordinates of a point on the board and of a weight hanging from the ceiling. How can we find the shortest distance from the weight to the plane of the board?", "판 위의 한 점과 천장에 매달린 추의 좌표도 안다면 추에서 판이 놓인 평면까지의 최단 거리를 어떻게 구할까?"],
+    ["Imagine extending the board forever in every direction to form a plane.", "평면은 판을 어느 쪽으로든 끝없이 이은 것이다."],
+    ["We can use the two arrows to find a direction perpendicular to the board and then measure along that direction.", "두 화살표로 판에 수직인 방향을 구한 다음 그 방향을 따라 거리를 재자."],
+    ["Finally, we will identify curved surfaces by comparing horizontal cross sections at different heights.", "마지막에는 수평으로 자른 자국을 층마다 비교해 둥글게 굽은 면도 알아본다."]
+  ],
+  "c-redox": [
+    ["Oxygen is consumed when an iron nail rusts, when methane burns, and when cells use oxygen to break down glucose.", "쇠못이 녹슬 때도, 메테인이 탈 때도, 세포가 산소를 써서 포도당을 분해할 때도 산소가 소모된다."],
+    ["In these reactions, does oxygen give up electrons or gain them?", "이 세 반응에서 산소는 전자를 주는 쪽일까, 받는 쪽일까?"]
+  ],
+  "e-surface": [
+    ["After a rainstorm, a grain of quartz that broke off a piece of granite travels down a stream.", "화강암에서 떨어져 나온 석영 알갱이가 비 온 뒤 개울을 따라 흘러간다."],
+    ["How does rock breaking apart in place differ from rock being worn away and carried off by flowing water?", "바위가 제자리에서 부서지는 일과 물살에 깎여 나가는 일은 어떻게 다를까?"],
+    ["On which side of a bend in a river does sand collect?", "굽이치는 하천의 어느 쪽에 모래가 쌓일까?"]
+  ],
+  "f-expo": [
+    ["A curve passes through $(0,1)$.", "그래프가 점 $(0,1)$을 지난다."],
+    ["Where its height is 2, the tangent has slope 2. Where its height is 3, the slope is 3.", "높이가 2인 곳에서 접선의 기울기는 2이고, 높이가 3인 곳에서는 3이다."],
+    ["What equation describes the curve if its slope equals its height at every point?", "어느 점에서나 기울기와 높이가 같다면 이 곡선을 어떤 식으로 나타낼 수 있을까?"],
+    ["Something similar happens as hot tea cools.", "뜨거운 차가 식는 동안에도 비슷한 일이 일어난다."],
+    ["The temperature drops quickly at first and then more slowly.", "처음에는 온도가 빠르게 떨어지다가 차츰 더디게 떨어진다."],
+    ["What determines how fast the tea cools?", "이때 식는 빠르기를 정하는 양은 무엇일까?"]
+  ],
+  "p-momentum": [
+    ["A cart moving along a level, frictionless track collides head-on with a stationary cart.", "마찰 없는 수평 궤도에서 달리던 수레가 멈춰 있던 수레와 정면으로 부딪친다."],
+    ["Whether the carts bounce apart or stick together, what quantity has the same value before and after the collision?", "두 수레가 튕겨 나갈 때와 한 덩어리로 붙을 때, 두 경우 모두 충돌 전후에 변하지 않는 양은 무엇일까?"]
+  ],
+  "e-history": [
+    ["In a cliff face, we see granite cutting through shale and sandstone covering both rocks.", "절벽에서 셰일을 뚫고 들어간 화강암과 그 위를 덮은 사암이 보인다."],
+    ["We also find fragments of granite at the base of the sandstone.", "사암 바닥에서 화강암 조각도 발견했다."],
+    ["In what order did the three rocks form?", "세 암석은 어떤 순서로 생겼을까?"],
+    ["Can these observations tell us how many years ago the granite formed?", "화강암이 몇 년 전에 생겼는지도 이 관찰로 알 수 있을까?"]
+  ],
+  "f-hyper": [
+    ["Draw the tangent to $y=e^x$ at $x=0$.", "$y=e^x$의 그래프에 $x=0$에서 접선을 그리자."],
+    ["Move a distance $h$ to the right and measure two lengths, the rise of the curve and the vertical gap between the curve and the tangent.", "오른쪽으로 $h$만큼 가서 곡선이 올라간 높이와 곡선에서 접선까지의 세로 간격을 각각 잰다."],
+    ["If we divide each length by $h$ and let $h$ approach zero, will the two ratios approach the same value?", "두 길이를 $h$로 나누고 $h$를 0에 가까이 보내면 두 비도 같은 값에 가까워질까?"],
+    ["The rates at which two quantities change can suggest where their ratio is heading.", "두 양이 얼마나 빠르게 변하는지 알면 그 비가 어디로 가는지 짐작할 수 있다."],
+    ["When can we trust that prediction?", "그 짐작을 어디까지 믿어도 될까?"],
+    ["We will also follow rates of change as we recover an angle from a height and as we add and subtract two exponential functions.", "이번에는 높이에서 각을 거꾸로 찾을 때, 두 지수함수를 더하고 뺄 때에도 변화율을 따라가 보자."]
+  ],
   "p-rotation": [
     ["A figure skater spins faster as she pulls her arms in.", "얼음 위에서 돌던 스케이터가 팔을 오므리자 더 빨리 돈다."],
     ["Why does she speed up even when nothing outside her body gives her an extra twist?", "밖에서 돌려 주는 힘이 없어도 왜 빨라질까?"],
@@ -349,5 +442,39 @@
   "b-regulation": [
     ["A person’s nerve cells and liver cells developed from the same fertilized egg.", "사람의 신경 세포와 간세포는 같은 수정란에서 나왔다."],
     ["Why do the two kinds of cells look and function so differently when their DNA is nearly identical?", "두 세포가 지닌 DNA가 거의 같은데도 모양과 하는 일이 다른 까닭은 무엇일까?"]
+  ],
+  "f-odetwo": [
+    ["A mass is attached to the end of a horizontal spring.", "수평으로 놓인 용수철 끝에 추를 달았다."],
+    ["We pull it 1 cm to the right of its equilibrium position and release it from rest.", "추가 멈춰 있을 수 있는 자리에서 오른쪽으로 1 cm 당긴 뒤 가만히 놓는다."],
+    ["This time we release it from the same point with a velocity of 2 cm/s to the right.", "이번에는 같은 자리에서 오른쪽으로 초속 2 cm의 속도를 주며 놓는다."],
+    ["At the instant of release, the spring exerts the same force on the mass in both cases.", "놓는 순간 두 경우에 용수철이 추를 당기는 힘은 같다."],
+    ["Will the mass also be in the same place a moment later?", "그렇다면 잠시 뒤 추의 위치도 같을까?"],
+    ["Besides the initial position, what do we need to know to determine the motion uniquely?", "운동을 하나로 정하려면 처음 위치 말고 무엇을 더 알아야 할까?"]
+  ],
+  "p-osc": [
+    ["With the same mass on the same spring, we pull it twice as far as before and let go.", "같은 용수철에 같은 추를 달고 처음보다 두 배 멀리 당겼다 놓는다."],
+    ["Since the mass travels farther, will a round trip take longer?", "추는 더 먼 거리를 오가야 하니 한 번 왕복하는 시간도 길어질까?"]
+  ],
+  "c-buffer": [
+    ["When we added equal amounts of hydrochloric acid, the pH of water fell from 7 to 2, while the pH of a solution of acetic acid and sodium acetate fell only from 4.74 to 4.66.", "같은 양의 염산을 넣었더니 물은 pH가 7에서 2로 떨어졌지만 아세트산과 아세트산 나트륨이 섞인 용액은 4.74에서 4.66으로만 내려갔다."],
+    ["What accounts for the difference?", "이 차이는 어디서 생겼을까?"]
+  ],
+  "b-micro": [
+    ["Both bacteria and viruses are hard to see with the naked eye.", "세균과 바이러스는 둘 다 맨눈으로 보기 어렵다."],
+    ["Can a substance that blocks bacterial cell wall synthesis also prevent viruses from multiplying?", "그렇다면 세균의 세포벽 합성을 막는 물질이 바이러스의 증식도 막을 수 있을까?"]
+  ],
+  "f-linalg": [
+    ["For every step to the right, one line rises by one unit and another falls by one unit.", "오른쪽으로 한 칸 갈 때마다 높이가 1씩 올라가는 직선과, 1씩 내려가는 직선이 있다."],
+    ["Their equations are $p(x)=1+x$ and $q(x)=2-x$, respectively.", "두 직선의 식은 각각 $p(x)=1+x$, $q(x)=2-x$다."],
+    ["What shape will we see if we add their heights at each $x$ and plot the sums?", "같은 $x$에서 두 높이를 더해 점을 찍으면 어떤 모양이 나타날까?"],
+    ["Can we add these functions and multiply them by numbers, just as we do with arrows, to produce a line with any slope and vertical intercept we choose?", "이 두 식을 화살표처럼 더하고 수를 곱해서 원하는 기울기와 세로축 절편을 가진 직선을 만들 수 있을까?"]
+  ],
+  "c-gibbs": [
+    ["One molecule of gas A can turn into one molecule of B, and B can turn back into A.", "기체 A 한 분자가 B 한 분자로 바뀌고, B도 다시 A로 돌아갈 수 있다."],
+    ["We mix A and B in two closed vessels held at constant temperature and pressure.", "온도와 압력을 일정하게 유지한 두 밀폐 용기에 A와 B를 섞어 놓았다."],
+    ["At equilibrium there is four times as much B as A.", "평형에서는 B가 A의 네 배다."],
+    ["One vessel contains equal amounts of the gases, while the other has nine times as much B as A.", "한쪽은 두 기체의 양이 같고, 다른 쪽은 B가 A의 아홉 배다."],
+    ["If both reactions occur in both vessels, in which vessel will the amount of B increase?", "두 용기에서 모두 양방향으로 반응이 일어난다면, 어느 쪽에서 B가 늘어날까?"],
+    ["What stops when the mixture reaches equilibrium?", "평형에 도달하면 무엇이 멈출까?"]
   ]
 }

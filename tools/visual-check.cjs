@@ -49,6 +49,20 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
          if((parcel.bottom<pen.top)!==(i>0))bugs.push('꺼낸 묶음 위치');
         }
        }
+       if(key.startsWith('p-osc/')&&i===2){
+        // 정상 응답을 수치로 훑어 두 극대 표시의 가로 위치와 비교한다.
+        const slider=q('.see-tune input');
+        for(let k=2;k<=13;k++){
+         slider.value=k;slider.dispatchEvent(new Event('input',{bubbles:true}));
+         const peaks=Array.from(document.querySelectorAll('.see-figure circle')).map(dot=>(dot.cx.baseVal.value-32)/138);
+         const max=[0,0],at=[];
+         for(let j=0;j<=20000;j++){
+          const x=j/10000,y=1/Math.hypot(1-x*x,k*x/10);
+          [y,x*x*y*y].forEach((z,l)=>{if(z>max[l]){max[l]=z;at[l]=x}});
+         }
+         if(peaks.length!==2||peaks.some((x,l)=>Math.abs(x-at[l])>.00006))bugs.push('공명 '+k);
+        }
+       }
        states++;
       }
       q('.see-go').click();
@@ -60,7 +74,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,63);assert.equal(results.stories,80);assert.equal(results.states,240);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,86);assert.equal(results.stories,104);assert.equal(results.states,312);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    await sel('.see-cover').click();
    const canvas=sel('.see-sketch canvas');
    await canvas.scrollIntoViewIfNeeded();
@@ -79,6 +93,17 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
    await word.click();
    await sel('.term-found').first().waitFor();
    assert.equal(await page.evaluate(()=>UI.study.reader.i),dest);
+   // 실제 이미지가 있는 열람본도 통신 실패 뒤에 단서와 표시가 남아야 한다.
+   await page.route('**/img/cliff.png',route=>route.abort());
+   await page.evaluate(()=>{
+    ngVisual.cliff=true;showUnit('e-history',true);
+    UI.study.reader.i=readChunks(UI.study).findIndex(c=>c.sec==='핵심 질문');paintLesson();
+   });
+   await page.waitForFunction(()=>ngVisual.cliff===false);
+   await sel('.see-step').nth(2).click();
+   assert.equal(await sel('.see-figure image').count(),0);
+   assert(await sel('.see-figure path').count()>=2);
+   assert.match(await sel('.see-figure').innerText(),/화강암 조각/);
    assert.deepEqual(errors,[]);
    await page.close();
   }

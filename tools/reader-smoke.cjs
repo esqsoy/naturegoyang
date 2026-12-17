@@ -255,7 +255,7 @@ function sweep(el,key){
    }
    console.log('path',states.size,JSON.stringify(moves));
    assert.deepEqual(seen,expected);
-   for(const [kind,count] of Object.entries({figure:160,read:80,prose:80,check:430,checked:430,question:111,arrived:111,review:108,recalled:108}))
+   for(const [kind,count] of Object.entries({figure:208,read:104,prose:104,check:461,checked:461,question:113,arrived:113,review:110,recalled:110}))
     assert.equal(moves[kind],count,kind);
    assert(await l('.rd-next').isDisabled());
    assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);
