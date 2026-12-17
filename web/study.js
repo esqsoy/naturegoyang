@@ -67,10 +67,12 @@ function rememberPage(){
   if(!R.toc){
     document.querySelectorAll('.rd-body .rd-obj').forEach(n=>n.remove());
     revisit(sv,chunks);
-    parallelReader.mount(sv,chunks[R.i]);
+    if(!chunks[R.i].road&&chunks[R.i].sec!=='연결')parallelReader.mount(sv,chunks[R.i]);
     ngVisual.mount(sv.id,chunks[R.i]);
   }else unitIndex(sv,chunks);
   journey.draw(sv,chunks);
+  // 마무리와 이전 단원의 회상은 journey가 만든 뒤 본문과 같은 방식으로 읽는다.
+  if(!R.toc&&(chunks[R.i].road||chunks[R.i].sec==='연결'))parallelReader.mount(sv,chunks[R.i]);
   if(savePosition&&(places.last!==sv.id||places[sv.id]?.i!==R.i))studyRecords.set('p/'+sv.id,R.i);
   places.last=sv.id;
   places[sv.id]={i:R.i};

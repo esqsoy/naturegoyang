@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-func':['Multiplying 3 by itself gives 9. Does 9 tell you which number you started with?', 'The product of two negative numbers is positive too. The result 9 can’t tell us whether the input was 3 or −3.', 'Only 3 is allowed as the starting number here. The square of −3 is still 9.'],
     'f-ratio':['The colored part of the path shows how far you walked in 5 minutes. Below it is one square tile.', 'In 10 minutes you walk two stretches of equal length. If you double the side length of the tile, does its area double too?', 'Two tiles make a rectangle with twice the area. Its height hasn’t changed.', 'Add two more tiles. Both the width and the height double, so the area is 2 × 2 = 4 times as large.'],
     'f-method':['White grains are visible only in the cold water. Can we tell from this picture whether anyone used a spoon?', 'Both temperature and stirring differed. It’s hard to tell how much each mattered.', 'Change only the temperature and repeat the comparison. A consistent difference would support the temperature explanation.'],
     'f-measure':['The same number can stand for different lengths if the units differ.', 'The rod stays the same length. Both readings describe that length.', 'The last recorded digit is in a different place. We cannot tell which measurement is closer to the true length.'],
@@ -73,6 +74,20 @@ const parallelReader=(()=>{
     if(text)n.textContent=text;
     return n;
   };
+  // 긴 단원의 다른 쪽에 있는 수식까지 매번 다시 그리지 않는다.
+  const norm=n=>n.textContent.replace(/\s+/g,'');
+  const indexes=new Map();
+  function indexFor(id){
+    const saved=indexes.get(id);
+    if(saved&&saved.math===window.katex)return saved.rows;
+    const tmp=el('div',''),rows=new Map();
+    parallelBody[id].forEach((pairs,index)=>{
+      tmp.innerHTML=inline(pairs.map(p=>p[1]).join(' '));
+      rows.set(norm(tmp),{pairs,index});
+    });
+    indexes.set(id,{math:window.katex,rows});
+    return rows;
+  }
   function mount(sv,c){
     const body=document.querySelector('.rd-body');
     if(!body||body.querySelector('.parallel-mode'))return;
@@ -82,20 +97,24 @@ const parallelReader=(()=>{
       const copy=body.querySelector(':scope > .md');
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
-    }else if(c.sec==='원리'&&parallelBody[sv.id]){
-      // A repeated sentence in a later chapter must not switch on partial translation.
-      const lastCheck=({'f-algebra':4,'f-method':2,'f-ratio':2})[sv.id]??1;
-      const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
-      if(passed>=lastCheck)return;
-      // Translate only paragraphs already on screen, so answers stay hidden until revealed.
-      const norm=n=>n.textContent.replace(/\s+/g,'');
-      const candidates=new Map(Array.from(body.querySelectorAll('.md p,figure.graph figcaption')).filter(n=>!n.closest('.see')).map(n=>[norm(n),n]));
-      parallelBody[sv.id].forEach((pairs,index)=>{
-        const tmp=el('div','');
-        tmp.innerHTML=inline(pairs.map(p=>p[1]).join(' '));
-        const node=candidates.get(norm(tmp));
-        if(node)segments.push({pairs,index,node,original:node});
-      });
+    }else if(parallelBody[sv.id]){
+      const complete=sv.id==='f-func';
+      if(!complete){
+        if(c.sec!=='원리')return;
+        // A repeated sentence later on must not switch on a partial translation.
+        const lastCheck=({'f-algebra':4,'f-method':2,'f-ratio':2})[sv.id]??1;
+        const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
+        if(passed>=lastCheck)return;
+      }
+      const rows=indexFor(sv.id);
+      const selector='.md p,figure.graph figcaption'+(complete?',.md li:not(.mis),.md .mis-x,.md .mis-o':'');
+      for(const node of body.querySelectorAll(selector)){
+        if(node.closest('.see'))continue;
+        const badge=node.querySelector(':scope > .mis-k');
+        const key=norm(node).slice(badge?norm(badge).length:0);
+        const match=rows.get(key);
+        if(match)segments.push({...match,node,original:node,badge});
+      }
     }
     if(!segments.length)return;
     const group=el('div','parallel-mode');
@@ -128,7 +147,12 @@ const parallelReader=(()=>{
           segment.node=original;
           continue;
         }
-        const copy=el(original.matches('figcaption')?'figcaption':'div',intro?'md parallel-copy':'parallel-segment');
+        const tag=original.matches('figcaption,li')?original.localName:'div';
+        const copy=el(tag,intro?'md parallel-copy':'parallel-segment');
+        if(segment.badge){
+          copy.classList.add(...original.classList);
+          copy.append(segment.badge.cloneNode(true));
+        }
         if(!intro)copy.dataset.pairIndex=index;
         const lines=pairs.map(([english,korean])=>{
           const row=el('div','parallel-pair');

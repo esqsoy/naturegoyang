@@ -10,6 +10,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(5000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const l=s=>p.locator(s);
+   // 이전 문제를 풀어 본 빈 연습 기록에서 5번 연결 장의 복습 문장도 검사한다.
+   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-measure':{tried:true}})));
    await p.goto(base+'study.html?lang=both#f-techn');
    assert(await l('.parallel-question').isVisible());
    await l('.rd-next').click();
@@ -125,7 +127,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(q('.rd-body > .md').innerHTML!==original)throw Error(id+' 본문 복원');
      if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
      const seen=new Set();
-     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1})[id]??0]:-1;
+     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1,'f-func':12})[id]??0]:-1;
      if(through===undefined)throw Error(id+' 점검 범위');
      for(const [j,c] of cs.entries()){
       R.i=j;
@@ -152,7 +154,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        }
        if(leftover)throw Error(id+'/'+j+' 대조하지 않은 원문 '+leftover.textContent.slice(0,24));
       }
-      if(parallelBody[id]&&c.sec==='원리'&&q('.parallel-mode')){
+      if(parallelBody[id]&&(c.sec==='원리'||(id==='f-func'&&j>through))&&q('.parallel-mode')){
        mode('both');check(id+'/'+j);
        for(const node of qa('[data-pair-index]')){
         const index=+node.dataset.pairIndex;
@@ -189,7 +191,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,321);assert.equal(summary.body,318);
+   assert.equal(summary.pairs,321);assert.equal(summary.body,547);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,582);assert(summary.graphs>=188);
    await p.close();
   }

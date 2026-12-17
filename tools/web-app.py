@@ -49,6 +49,11 @@ parallel = load('web/parallel.json')
 bilingual_body = load('web/parallel-body.json')
 for u, paragraphs in bilingual_body.items():
     source = read(Path('content')/u/'lesson.md')
+    # The last page and the spaced review come from the reading path, not the manuscript.
+    i_unit = units.index(u)
+    extra = {trail[u][key] for key in ('q', 'a', 'lead')}
+    if i_unit >= 3:
+        extra.update(trail[units[i_unit-3]][key] for key in ('q', 'a'))
     # Each paragraph with footnotes is followed by its translated notes in reading order.
     texts = [' '.join(ko for en, ko in paragraph) for paragraph in paragraphs]
     marker = r'\[\^(\d+)\]'
@@ -62,7 +67,7 @@ for u, paragraphs in bilingual_body.items():
                 prefix = '[^' + number + '] '
                 assert texts[i+j].startswith(prefix), (u, prefix)
                 ko_text = ko_text.replace(prefix.strip(), '^[' + texts[i+j][len(prefix):] + ']', 1)
-            assert ko_text in source, ('본문 번역 확인', u, ko_text[:24])
+            assert ko_text in source or ko_text in extra, ('본문 번역 확인', u, ko_text[:24])
         assert all(en and ko and en.count('$')%2 == ko.count('$')%2 == 0 for en,ko in paragraph), u
 for u, pairs in parallel.items():
     source = read(Path('content')/u/'lesson.md').split('## 핵심 질문',1)[1].split('## 원리',1)[0]
