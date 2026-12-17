@@ -66,7 +66,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     }
     return [count,refs,missing.size];
    });
-   assert.deepEqual(stats,[7,8,18]);assert.deepEqual(errors,[]);
+   assert.deepEqual(stats,[5,6,15]);assert.deepEqual(errors,[]);
    console.log(width,stats,'OK');await p.close();
   }
  }finally{await b.close()}

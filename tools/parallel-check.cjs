@@ -30,6 +30,53 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     const check=where=>{
      if(q('code.tex,.katex-error,.g-err')||document.documentElement.scrollWidth>innerWidth+1)throw Error(where+' 수식 또는 너비');
     };
+    // 한 화면의 기본 그림만 검사하면 조절 도중 겹치는 축 이름과 수치를 놓친다.
+    function labels(where){
+     const svg=q('.see-figure svg'),box=svg.getBoundingClientRect();
+     const items=[...svg.querySelectorAll('text')].map(n=>[n.textContent,n.getBoundingClientRect()]);
+     for(const [j,[t,a]] of items.entries()){
+      if(a.left<box.left-1||a.top<box.top-1||a.right>box.right+1||a.bottom>box.bottom+1)throw Error(where+' 범위 '+t);
+      for(const [u,b] of items.slice(j+1)){
+       const dx=Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x);
+       const dy=Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y);
+       if(dx>1&&dy>1)throw Error(where+' 겹침 '+t+' / '+u);
+      }
+     }
+    }
+    function verifyValues(id,k){
+     const text=qa('.see-figure text').map(t=>t.textContent);
+     const expect=label=>{if(!text.includes(label))throw Error(id+'/'+k+' 예상값 '+label)};
+     if(id==='f-series'){
+      // 남은 길이를 반으로 줄여 계산하고, 색칠한 조각의 실제 폭을 더해 대조한다.
+      let gap=1;
+      for(let j=0;j<k;j++)gap/=2;
+      const [strip,...pieces]=qa('.see-figure rect').map(r=>r.width.baseVal.value);
+      if(pieces.length!==k||Math.abs(pieces.reduce((a,b)=>a+b,0)/strip+gap-1)>1e-7)throw Error('종이띠 '+k);
+      expect('1/'+(1/gap)+' m');
+     }else if(id==='f-complex'){
+      let x=1,y=0;
+      for(let j=0;j<k;j++)[x,y]=[-y,x];
+      const tip=qa('.see-figure line').at(-1);
+      if(Math.abs(tip.x2.baseVal.value-170-69*x)>.001||Math.abs(tip.y2.baseVal.value-110+69*y)>.001)throw Error('회전 '+k);
+     }else if(id==='f-taylor'){
+      const x=k/10,bound=x**5/120;
+      if(Math.abs(Math.sin(x)-(x-x**3/6))>bound+1e-14)throw Error('사인 오차 '+k);
+      expect('상한  x⁵/120 ≈ '+bound.toFixed(7));
+     }else if(id==='f-optim'){
+      const [sheet,...cuts]=qa('.see-figure rect').map(r=>r.width.baseVal.value);
+      const side=cuts.pop()*18/sheet;
+      if(cuts.length!==4||cuts.some(a=>a*18/sheet!==k)||side+2*k!==18)throw Error('네 귀퉁이 '+k);
+      expect(side*side*k+' cm³');
+     }else if(id==='f-rate'){
+      const area=qa('.see-figure rect').reduce((v,r)=>v+r.width.baseVal.value*r.height.baseVal.value,0)/(240*120);
+      const midpoint=2/3+1/(12*k*k);
+      if(Math.abs(area-midpoint)>1e-6)throw Error('직사각형 합 '+k);
+      if(Math.abs(+text.at(-1).match(/\d+\.\d+/)[0]-midpoint)>.0000051)throw Error('유량 '+k);
+     }else if(id==='c-kinetics'){
+      if(qa('.see-figure rect').length!==k*k)throw Error('대리석 한 층 '+k);
+      expect('겉넓이의 합  '+Math.round(6*k**3/k**2)+' cm²');
+     }
+    }
     for(const [id,pairs] of Object.entries(parallelText)){
      showUnit(id,true);
      const sv=UI.study,R=sv.reader,cs=readChunks(sv);
@@ -42,14 +89,14 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      for(const btn of qa('.see-step')){
       btn.click();
       if(!q('.parallel-question')?.textContent||!/[가-힣]/.test(q('.see-prompt').textContent))throw Error(id+' 그림 질문');
-      tally.prompts++;
+      tally.prompts++;labels(id+'/'+tally.prompts);
       const range=q('.see-tune:not([hidden]) input');
       if(range){
        for(let k=+range.min;k<=+range.max;k+=+range.step){
         range.value=k;range.dispatchEvent(new Event('input',{bubbles:true}));check(id);
         if(q('.see-figure').innerHTML.match(/NaN|Infinity|undefined/))throw Error(id+' 손잡이');
         if(!range.getAttribute('aria-valuetext'))throw Error(id+' 손잡이 이름');
-        tally.settings++;
+        labels(id+'/'+tally.prompts+'/'+k);verifyValues(id,k);tally.settings++;
        }
       }
      }
@@ -73,6 +120,11 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        if(!q('.cb-a .parallel-en'))throw Error(id+' 풀이 번역 누락');
       }else{R.revealed=true;paintLesson()}
       check(id+'/'+j);
+      if(parallelBody[id]&&c.sec==='원리'&&j<=cs.findIndex(x=>x.type==='check')){
+       if(q('.parallel-mode'))mode('both');
+       const leftover=qa('.rd-body .md p,.rd-body figure.graph figcaption').find(n=>!n.closest('[data-pair-index],.recap > .eyebrow')&&/[가-힣]/.test(n.textContent));
+       if(leftover)throw Error(id+'/'+j+' 대조하지 않은 원문 '+leftover.textContent.slice(0,24));
+      }
       if(parallelBody[id]&&c.sec==='원리'&&q('.parallel-mode')){
        mode('both');check(id+'/'+j);
        for(const node of qa('[data-pair-index]')){
@@ -110,8 +162,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,128);assert.equal(summary.body,38);
-   assert.equal(summary.prompts,109);assert.equal(summary.settings,266);assert(summary.graphs>=62);
+   assert.equal(summary.pairs,225);assert.equal(summary.body,71);
+   assert.equal(summary.prompts,199);assert.equal(summary.settings,427);assert(summary.graphs>=103);
    await p.close();
   }
  }finally{await b.close()}

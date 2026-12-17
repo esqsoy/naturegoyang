@@ -34,7 +34,12 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
     sum.checks+=checks.length;
     if(checks.length!==(src.match(/^\*\*Q\.\*\*/gm)||[]).length||checks.some(c=>!c.q||!c.a))issue('점검 누락');
     const expected=src.split(/^## 예제\s*$/m)[1]?.split(/^## /m)[0].match(/^\*\*예제.*\*\*/gm)||[];
-    sum.examples+=expected.length;
+    // 원리 안에서 바로 푸는 예제도 원고 번호와 실제 읽기 장을 대조한다.
+    const numbers=s=>[...s.matchAll(/^(?:#### |\*\*)예제\s*(\d*)\./gm)].map(m=>+m[1]);
+    const planned=numbers(src),shown=cs.filter(c=>c.type==='text').flatMap(c=>numbers(c.body));
+    sum.examples+=planned.length;
+    const key=a=>a.sort((x,y)=>x-y).join(',');
+    if(key(planned)!==key(shown))issue('본문 속 예제 번호 또는 개수 확인');
     const seen=[];
     for(const [j,c] of cs.entries()){
      if(c.type!=='text')continue;

@@ -104,6 +104,59 @@
     ["If the temperature drops by 6.5 °C for every kilometer of altitude gained, how much does the temperature around the balloon change in a minute?", "높이가 1 km 늘 때마다 기온이 6.5 ℃씩 내려간다면 기구 주변의 기온은 1분에 얼마나 변할까?"],
     ["What if the ascent rate or the temperature change per kilometer varies? How can we find the rate of change at a particular instant?", "기구가 오르는 빠르기나 높이에 따른 기온 변화가 일정하지 않다면 한순간의 변화율은 어떻게 구할까?"]
   ],
+  "f-curve": [
+    ["You have just crossed a peak on a mountain trail.", "산길에서 봉우리 하나를 넘었다."],
+    ["The descent ends and the trail starts to climb again.", "내리막이 끝나고 길이 다시 오르기 시작한다."],
+    ["Was that peak the highest point on the entire trail?", "방금 지난 봉우리가 산길 전체에서 가장 높은 곳일까?"],
+    ["It depends on where the trail ends.", "어디서 길을 끝내느냐에 따라 답이 달라진다."],
+    ["Let’s use the derivative to tell uphill from downhill and decide which heights we need to compare.", "도함수로 오르막과 내리막을 가려서 어느 지점들의 높이를 견주면 될지 찾아보자."]
+  ],
+  "e-sky": [
+    ["A long exposure of the northern sky over Seoul shows stars tracing arcs over several hours.", "서울에서 북쪽 하늘을 몇 시간 동안 찍으면 별들이 둥근 호를 그린다."],
+    ["From the same spot, you can see that the midday Sun stands higher in one season than another and that the Moon’s sunlit portion changes shape over several days.", "같은 자리에서 한낮의 해를 보면 여름과 겨울에 높이가 다르고, 달을 여러 날 살피면 밝은 부분의 모양도 달라진다."],
+    ["Which motions account for the changes we see over a few hours, a year, and a month, respectively?", "몇 시간, 한 해, 한 달에 걸쳐 보이는 이 변화들은 각각 어떤 운동 때문에 생길까?"]
+  ],
+  "f-optim": [
+    ["We cut identical squares from the four corners of a square sheet of cardboard 18 cm on a side and fold it into a box.", "한 변이 18 cm인 정사각형 판지의 네 귀퉁이를 똑같이 잘라 상자를 접는다."],
+    ["How large should the cuts be to maximize the volume?", "얼마나 잘라야 부피가 가장 클까?"],
+    ["Now reverse the question. If we know only how fast the volume changes with the size of the cut, can we recover the volume?", "이번에는 반대로, 잘라 내는 길이에 따른 부피의 변화율만 안다면 상자의 부피를 되찾을 수 있을까?"]
+  ],
+  "f-rate": [
+    ["Oil is leaking from a tank.", "기름 탱크에서 기름이 새고 있다."],
+    ["The first reading was 1 L per hour, and an hour later the rate was zero.", "처음 측정한 빠르기는 시간당 1 L였고 한 시간 뒤에 다시 재니 0이었다."],
+    ["Are two readings enough to tell us how much oil leaked?", "두 번의 기록만으로 샌 양을 알 수 있을까?"],
+    ["Now suppose that after $t$ hours the leak rate is $1-t^2$ L/h.", "이번에는 $t$시간 뒤 기름이 새는 빠르기가 $1-t^2$ L/h라고 하자."],
+    ["How can we use this formula to find the amount lost in one hour?", "이 식을 알면 한 시간 동안 샌 양을 어떻게 구할까?"]
+  ],
+  "f-vdiff": [
+    ["Picture a point moving around a circle at constant speed.", "같은 빠르기로 원을 도는 점을 떠올려 보자."],
+    ["At the rightmost point it moves up, and at the top it moves left.", "원의 오른쪽 끝에서는 위로 움직이던 점이 맨 위에서는 왼쪽으로 움직인다."],
+    ["Can it be accelerating even though its speed is constant?", "속력이 그대로인데도 가속도가 있을까?"],
+    ["By recording the horizontal and vertical components of position separately, we can find the velocity and acceleration as the direction changes.", "가로와 세로로 나눠 위치를 기록하면 방향이 바뀌는 운동의 속도와 가속도를 구할 수 있다."]
+  ],
+  "p-motion": [
+    ["A marble moved along a straight track.", "구슬이 곧은 길을 따라 움직였다."],
+    ["Two photographs taken four seconds apart show that it ended up 2 cm to the right of its starting point.", "출발할 때와 4초 뒤에 찍은 사진을 비교하니 구슬이 처음보다 오른쪽으로 2 cm 옮겨 갔다."],
+    ["The two photos give us its average velocity.", "이 두 장으로 평균 속도는 구할 수 있다."],
+    ["Can we also tell its instantaneous velocity one second after it started?", "출발한 지 1초가 되는 순간의 속도도 알 수 있을까?"]
+  ],
+  "p-force": [
+    ["One puck slides straight across the ice while another, attached to a taut string, travels in a circle.", "얼음판 위에서 퍽 하나는 곧게 미끄러지고 다른 하나는 팽팽한 줄에 매여 원을 그린다."],
+    ["Both move at a constant speed of 3 m/s.", "두 퍽 모두 속력은 3 m/s로 일정하다."],
+    ["As we saw in [[p-motion|#]], the direction of velocity can change even when speed stays the same.", "[[p-motion|#]]에서 살핀 것처럼 속력은 같아도 속도의 방향이 달라질 수 있다."],
+    ["Ignoring friction and air resistance, which puck needs a continuous pull?", "마찰과 공기 저항을 무시하면 어느 퍽을 계속 당겨야 할까?"],
+    ["What happens if the string breaks?", "줄이 끊어지면 어떻게 될까?"]
+  ],
+  "p-energy": [
+    ["A roller coaster starts from rest at a height of 30 m.", "롤러코스터가 높이 30 m에서 처음 속력 0으로 출발한다."],
+    ["Without any additional power, can it reach 30 m again on the next hill?", "도중에 동력을 더 받지 않는다면 다음 언덕에서 다시 30 m까지 오를 수 있을까?"],
+    ["How would friction between the wheels and rails or air resistance affect the answer?", "바퀴와 레일의 마찰이나 공기 저항이 있으면 답이 어떻게 달라질까?"]
+  ],
+  "c-particle": [
+    ["Seal the tips of two syringes, one full of water and the other full of air, and press the plungers.", "물을 가득 담은 주사기와 공기를 가득 담은 주사기의 입구를 각각 막고 피스톤을 눌러 보자."],
+    ["The plunger moves easily in the one filled with air but barely moves in the one filled with water.", "공기 쪽은 쑥 들어가는데 물 쪽은 거의 움직이지 않는다."],
+    ["How can the spacing between particles explain this difference between liquids and gases that we saw in [[c-matter|#]]?", "[[c-matter|#]]에서 본 액체와 기체의 이런 차이를 입자 사이의 거리로 어떻게 설명할까?"]
+  ],
   "p-rotation": [
     ["A figure skater spins faster as she pulls her arms in.", "얼음 위에서 돌던 스케이터가 팔을 오므리자 더 빨리 돈다."],
     ["Why does she speed up even when nothing outside her body gives her an extra twist?", "밖에서 돌려 주는 힘이 없어도 왜 빨라질까?"],
@@ -192,5 +245,109 @@
     ["A puck tied to a string moves in a circle on frictionless ice. Which way will it go if the string breaks?", "마찰 없는 얼음판에서 줄에 매여 원을 그리던 퍽은 줄이 끊어지면 어느 쪽으로 갈까?"],
     ["What would happen to the Moon in its orbit around Earth if gravity suddenly vanished?", "지구 둘레를 도는 달도 중력이 갑자기 사라지면 어떻게 움직일까?"],
     ["Ignore all other forces.", "다른 힘은 무시하자."]
+  ],
+  "e-atmos": [
+    ["A parcel of air starts at the coast at 20 °C with a dew point of 12 °C, crosses a 2,000 m mountain, and reaches the opposite coast.", "해안에서 기온이 20 °C이고 이슬점이 12 °C인 공기가 높이 2000 m인 산을 넘어 반대쪽 해안에 닿았다."],
+    ["If clouds form and rain falls on the way up, will the air be warmer on the far side than it was at the start?", "산을 오르며 구름이 생기고 비가 내렸다면, 산을 넘은 공기는 출발할 때보다 따뜻할까?"],
+    ["How will its relative humidity change?", "상대 습도는 어떻게 달라질까?"]
+  ],
+  "c-solution": [
+    ["When salt or sugar dissolves in water, the grains disappear from view.", "소금도 설탕도 물에 녹이면 알갱이가 보이지 않는다."],
+    ["Yet salt water conducts electricity well, while sugar water hardly conducts at all.", "그런데 소금물에는 전류가 잘 흐르고 설탕물에는 거의 흐르지 않는다."],
+    ["What kinds of particles does each substance form in water that might account for this difference?", "물속에서 어떤 입자로 흩어지기에 이런 차이가 날까?"]
+  ],
+  "b-cell": [
+    ["Consider two cube-shaped cells.", "정육면체 모양의 세포 두 개가 있다."],
+    ["One has a side length of 2 μm and the other 20 μm. Which has more membrane area per unit volume?", "한 변이 각각 2 μm와 20 μm라면 어느 세포가 같은 부피당 더 넓은 세포막을 가질까?"],
+    ["How might that difference affect the exchange of materials?", "그 차이는 물질을 주고받는 데 어떤 영향을 줄까?"]
+  ],
+  "e-ocean": [
+    ["After several days of wind blowing north along Korea’s east coast in summer, the water near the shore suddenly turned cold.", "여름 동해안에 남쪽에서 북쪽으로 바람이 며칠 불자 해안의 바닷물이 갑자기 차가워졌다."],
+    ["Where did the warm surface water go?", "따뜻한 표층의 물은 어느 쪽으로 옮겨 갔을까?"],
+    ["Where did the cold water that replaced it come from?", "그 자리를 채운 찬물은 어디에서 왔을까?"]
+  ],
+  "b-membrane": [
+    ["When a red blood cell and an onion epidermal cell are placed in distilled water, water enters both cells.", "적혈구와 양파 표피 세포를 각각 증류수에 넣으면 두 세포에 모두 물이 들어온다."],
+    ["Why can the red blood cell burst while the onion cell keeps its shape?", "적혈구는 터질 수 있는데 양파 세포는 왜 모양을 유지할까?"]
+  ],
+  "e-solar": [
+    ["Earth is more than five times as dense as water on average, while Saturn, a much larger planet, is less dense than water.", "지구의 평균 밀도는 물의 다섯 배가 넘는데, 훨씬 큰 토성의 평균 밀도는 물보다 작다."],
+    ["If both planets formed from the same cloud, why did they accumulate such different materials?", "같은 구름에서 생긴 두 행성에 왜 이렇게 다른 물질이 모였을까?"]
+  ],
+  "b-enzyme": [
+    ["We add a little saliva to one bowl of starch paste and a little plain water to another at the same temperature.", "같은 온도의 녹말풀 두 그릇에 각각 침과 맹물을 조금씩 섞었다."],
+    ["After a few minutes, we detect maltose only in the bowl with saliva.", "몇 분 뒤 침을 섞은 쪽에서만 엿당이 검출됐다."],
+    ["Why did the reaction rates differ at the same temperature?", "온도는 같은데 왜 반응 속도가 달라졌을까?"]
+  ],
+  "b-respiration": [
+    ["In bread dough, yeast breaks down a molecule of glucose by alcoholic fermentation.", "빵 반죽 속 효모가 포도당 한 분자를 알코올 발효로 분해한다."],
+    ["How much ATP does this yield compared with aerobic respiration of the same amount of glucose?", "같은 양의 포도당으로 산소 호흡을 할 때와 비교하면 ATP를 얼마나 얻을까?"],
+    ["At what stage does the difference arise?", "차이는 어느 단계에서 생길까?"]
+  ],
+  "b-division": [
+    ["When you cut your skin, cells divide to fill the gap.", "사람의 피부에 상처가 나면 세포가 분열해 빈자리를 채운다."],
+    ["The nuclei of the new cells normally contain 46 chromosomes. Why do human sperm and egg cells have only 23?", "이렇게 생긴 세포의 핵에는 보통 염색체가 46개인데 정자나 난자에는 왜 23개만 있을까?"],
+    ["Let’s compare what separates in the two kinds of cell division.", "두 분열에서 무엇이 갈라지는지 비교해 보자."]
+  ],
+  "b-mendel": [
+    ["A cross between true-breeding pea plants with round seeds and those with wrinkled seeds produced only round seeds in the first generation.", "둥근 완두와 주름진 완두를 순종끼리 교배하자 첫 세대의 씨가 모두 둥글었다."],
+    ["When the plants grown from these seeds self-pollinated, wrinkled seeds reappeared.", "그런데 그 씨에서 자란 완두를 자가 수분하자 주름진 씨가 다시 나타났다."],
+    ["How was the wrinkled trait passed on, and what fraction of the second generation should show it?", "주름진 형질은 어떻게 이어졌고, 두 번째 세대에서 어느 정도의 비율로 나타날까?"]
+  ],
+  "b-dna": [
+    ["One DNA base has changed in a gene that codes for a protein.", "단백질을 만드는 정보가 담긴 유전자에서 DNA의 염기 하나가 바뀌었다."],
+    ["Must one amino acid in the protein change as well?", "단백질의 아미노산도 꼭 하나 바뀔까?"],
+    ["Let’s see how bases pair across the two strands and how the cell reads the information.", "두 가닥의 염기가 어떻게 짝을 짓고, 세포가 그 정보를 어떻게 읽는지 살펴보자."]
+  ],
+  "b-body": [
+    ["You start shivering when you step outside on a cold day and stop when you enter a warm room.", "추운 날 밖에 나가면 몸이 떨리다가 따뜻한 방에 들어오면 떨림이 멎는다."],
+    ["How does your body regulate when to produce extra heat and when to stop?", "몸은 언제 열을 더 내고 언제 그만둘지 어떻게 조절할까?"]
+  ],
+  "f-series": [
+    ["Starting at the left end of a 1 m strip of paper, shade half the strip.", "길이가 1 m인 종이띠를 왼쪽 끝에서부터 절반만 칠한다."],
+    ["Next, shade half of what remains.", "다음에는 남은 부분의 절반을 칠한다."],
+    ["Keep shading half of the unshaded portion each time.", "매번 이렇게 남은 부분의 절반씩 칠해 보자."],
+    ["After three steps, what length will you shade next?", "세 번 칠했다면 다음에 칠할 길이는 얼마일까?"],
+    ["How much have you shaded in all so far?", "지금까지 칠한 길이는 모두 얼마일까?"],
+    ["If a gap remains after every finite number of steps, how can the infinite sum be 1 m?", "몇 번을 칠해도 빈 곳이 남는데, 어떻게 끝없이 더한 합이 1 m가 될까?"]
+  ],
+  "c-kinetics": [
+    ["For equal masses of marble reacting with hydrochloric acid of the same concentration, powdered marble bubbles more vigorously than a lump.", "같은 질량의 대리석을 같은 농도의 염산과 반응시킬 때 덩어리보다 가루에서 거품이 더 세차게 인다."],
+    ["What changes when the marble is broken into smaller pieces?", "대리석을 잘게 부수면 무엇이 달라질까?"]
+  ],
+  "b-evolution": [
+    ["The first two lizards to reach an island lack an allele that was rare on the mainland.", "섬에 처음 닿은 도마뱀 두 마리에게 본토에서 드물던 대립유전자가 없다."],
+    ["Does that alone show that the allele makes it harder to survive on the island?", "이 사실만으로 그 대립유전자가 섬에서 살아가는 데 불리하다고 판단할 수 있을까?"]
+  ],
+  "f-complex": [
+    ["An arrow of length 1 points east.", "동쪽을 향한 길이 1인 화살표가 있다."],
+    ["Keep its tail fixed and turn it counterclockwise through a right angle.", "꼬리를 고정하고 반시계 방향으로 직각만큼 돌린다."],
+    ["Which way will it point after another quarter turn in the same direction?", "한 번 더 같은 방향으로 직각만큼 돌리면 화살표는 어디를 향할까?"],
+    ["Let 1 represent east and $-1$ represent west.", "동쪽을 1, 서쪽을 $-1$로 표시해 보자."],
+    ["If each turn amounts to multiplying by the same number, what is that number?", "한 번 돌릴 때마다 같은 수를 곱한다고 하면, 그 수는 무엇일까?"]
+  ],
+  "c-equilibrium": [
+    ["A sealed bottle contains a little water.", "마개를 닫은 병에 물을 조금 담아 두었다."],
+    ["If the temperature is constant and the water level no longer changes, have water molecules stopped crossing the surface?", "온도가 일정하고 수면의 높이도 더는 변하지 않는다면 물 분자도 수면을 오가지 않을까?"]
+  ],
+  "b-immune": [
+    ["When the same antigen enters the body again, antibody levels rise faster than they did the first time.", "같은 항원이 다시 들어오면 처음보다 항체가 빨리 늘어난다."],
+    ["Why might a different antigen fail to trigger the same rapid response?", "그런데 다른 항원이 들어오면 왜 같은 효과를 기대하기 어려울까?"]
+  ],
+  "f-taylor": [
+    ["For a small angle $x$ measured in radians, we can approximate $\\sin x$ by $x$.", "각도 $x$를 라디안으로 잴 때, 각이 작으면 $\\sin x$를 $x$로 어림할 수 있다."],
+    ["If $x=0.5$, is its sine close to 0.5?", "$x=0.5$라면 사인값도 0.5쯤 될까?"],
+    ["We are told that subtracting $x^3/6$ gives a better approximation.", "여기서 $x^3/6$을 빼면 더 정확해진다고 한다."],
+    ["Why divide by 6?", "왜 하필 6으로 나눌까?"],
+    ["Can we guarantee an error of less than 0.001 without knowing the sine in advance?", "사인값을 모르는 상태에서도 오차가 0.001보다 작다고 장담할 수 있을까?"]
+  ],
+  "c-organic": [
+    ["Ethanol and dimethyl ether have the same molecular formula, C₂H₆O.", "에탄올과 다이메틸 에테르는 모두 분자식이 C₂H₆O다."],
+    ["Yet at the same pressure their boiling points differ by more than 100 °C.", "그런데 같은 압력에서 끓는점이 100 °C 넘게 차이 난다."],
+    ["What difference does the molecular formula leave out?", "분자식에 드러나지 않는 어떤 차이 때문일까?"]
+  ],
+  "b-regulation": [
+    ["A person’s nerve cells and liver cells developed from the same fertilized egg.", "사람의 신경 세포와 간세포는 같은 수정란에서 나왔다."],
+    ["Why do the two kinds of cells look and function so differently when their DNA is nearly identical?", "두 세포가 지닌 DNA가 거의 같은데도 모양과 하는 일이 다른 까닭은 무엇일까?"]
   ]
 }
