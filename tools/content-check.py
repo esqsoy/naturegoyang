@@ -254,6 +254,8 @@ def check_graphs(md, errs):
         if kind == 'link':
             check_link(body, f'{at}줄 링크', errs)
             continue
+        if re.search(r'^\s*equal\s*$', body, re.M) and re.search(r'^\s*h\s+\S', body, re.M):
+            errs.append(f'{at}줄 그림: 높이 h가 equal을 무시한다. 좌우와 위아래의 눈금을 맞출 때는 h를 지운다.')
         names = {'x', 't'}
         for l in lines:
             tk = l.split('|')[0].split()

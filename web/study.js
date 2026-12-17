@@ -66,6 +66,7 @@ function rememberPage(){
   const chunks=readChunks(sv);
   if(!R.toc){
     revisit(sv,chunks);
+    parallelReader.mount(sv,chunks[R.i]);
     ngVisual.mount(sv.id,chunks[R.i]);
   }else unitIndex(sv,chunks);
   journey.draw(sv,chunks);

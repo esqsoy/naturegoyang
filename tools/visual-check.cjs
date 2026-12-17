@@ -16,7 +16,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
    const results=await page.evaluate(()=>{
     let states=0,seen=new Set(),intro=0;
     const bugs=[],q=s=>document.querySelector(s);
-    for(const id of unitIds.slice(0,18)){
+    for(const id of unitIds.filter(u=>[...ngVisual.scenes.keys()].some(k=>k===u||k.startsWith(u+'/')))){
      showUnit(id,true);
      const sv=UI.study,cs=readChunks(sv);
      for(const [j,c] of cs.entries()){
@@ -60,7 +60,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,18);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,24);assert.equal(results.stories,41);assert.equal(results.states,123);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    await sel('.see-cover').click();
    const canvas=sel('.see-sketch canvas');
    await canvas.scrollIntoViewIfNeeded();

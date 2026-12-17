@@ -45,6 +45,11 @@ for file in sorted((root/'web').glob('road-*.json')):
     assert not trail.keys() & data.keys(), file
     trail.update(data)
 primers = load('web/primers.json')
+parallel = load('web/parallel.json')
+for u, pairs in parallel.items():
+    source = read(Path('content')/u/'lesson.md').split('## 핵심 질문',1)[1].split('## 원리',1)[0]
+    assert ' '.join(source.split()) == ' '.join(ko for en, ko in pairs), ('첫 질문 번역 확인', u)
+    assert all(en.strip() and en.count('$')%2 == 0 for en, ko in pairs), u
 assert set(trail) == ids, ('단원별 마무리', set(trail) ^ ids)
 assert set(primers) == set(order)-ids, '미집필 단원의 짧은 설명을 확인한다'
 for i, u in enumerate(units):
@@ -66,7 +71,7 @@ for name in paths:
     shutil.copyfile(root/'app'/name, out/name)
 shutil.copyfile(root/'app/img/CREDITS.md', out/'img/CREDITS.md')
 visuals = ['visual'] + sorted(p.stem for p in (root/'web').glob('visual-*.js'))
-for name in ('library.js','library.css','study.css','study.js','practice.js','records.js','journey.js','journey.css','visual.css',*(v+'.js' for v in visuals)):
+for name in ('library.js','library.css','study.css','study.js','practice.js','records.js','parallel.js','journey.js','journey.css','visual.css',*(v+'.js' for v in visuals)):
     shutil.copyfile(root/'web'/name, out/name)
 app = re.sub(r'^<(?:link |script src=|meta name=).*$', '', app, flags=re.M)
 def change(old, new):
@@ -84,8 +89,8 @@ head = """<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173e40"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="library.css"><script src="math/katex.min.js"></script>"""
-write('course.js','const trail='+dump(trail)+',primers='+dump(primers)+';\nconst studyPages='+dump(pages)+';\nObject.assign(CARDS,'+dump(cards)+');\nObject.assign(QUIZ_BANK,'+dump(quizzes)+');\n')
-scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'journey','study'])
+write('course.js','const parallelText='+dump(parallel)+';\nconst trail='+dump(trail)+',primers='+dump(primers)+';\nconst studyPages='+dump(pages)+';\nObject.assign(CARDS,'+dump(cards)+');\nObject.assign(QUIZ_BANK,'+dump(quizzes)+');\n')
+scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'parallel','journey','study'])
 write('study.html',head+app+'<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="journey.css">'+scripts+'</html>')
 write('index.html','<!doctype html><html lang="ko"><meta charset="utf-8"><title>과학고양</title><script>location.replace("study.html"+location.search+location.hash)</script><a href="study.html">과학고양 열기</a></html>')
 print(len(pages), '단원',sum(map(len,cards.values())), '장',len(quizzes),'개 은행',sum(map(len,quizzes.values())), '문제',len(paths),'개 그림')

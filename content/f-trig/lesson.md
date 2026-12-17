@@ -88,7 +88,7 @@ $$\cos\theta=x,\quad\sin\theta=y,\quad\tan\theta=\frac{y}{x}\ (x\neq0)$$
 
 ```graph
 x -2.7 8.4
-y -1.5 1.5
+y -1.6 1.6
 equal
 slider th 0 2*pi 1 0.01 play | 각 θ (rad)
 vline pi c0 dot

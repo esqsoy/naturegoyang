@@ -32,7 +32,14 @@
     const question=make('div','see-live');
     question.setAttribute('aria-live','polite');question.setAttribute('aria-atomic','true');
     pair.append(figure);
-    question.append(prompt,pair,note);
+    const tune=make('label','see-tune'),range=make('input',''),caption=make('span','');
+    range.type='range';
+    tune.append(caption,range);
+    range.oninput=()=>{
+      (state.settings??={})[state.i]=+range.value;
+      draw();
+    };
+    question.append(prompt,pair,tune,note);
     const steps=scene.steps.map((name,i)=>{
       const btn=button('see-step',name,()=>move(i));
       btn.setAttribute('aria-label',(i+1)+'단계 '+name);
@@ -58,18 +65,26 @@
       }
     }
     panel.addEventListener('keydown',ev=>{
-      if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;
+      if(ev.target===range||ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;
       ev.preventDefault();ev.stopPropagation();
       move(state.i+(ev.key==='ArrowRight'?1:-1));
       steps[state.i].focus({preventScroll:true});
     });
     function draw(old){
-      const i=state.i,f=scene.frame(i),hidden=state.hidden;
+      const i=state.i,f=scene.frame(i,state.settings?.[i]),hidden=state.hidden;
+      tune.hidden=hidden||!f.control;
+      if(!tune.hidden){
+        const {label,value,min,max,step=1,text}=f.control;
+        Object.assign(range,{min,max,step,value});
+        range.setAttribute('aria-label',label);
+        range.setAttribute('aria-valuetext',text);
+        caption.textContent=label+' · '+text;
+      }
       steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       count.textContent=(i+1)+' / '+steps.length;
       cover.textContent=hidden?'그림 보기':'그림 가리기';
       cover.setAttribute('aria-expanded',String(!hidden));
-      prompt.textContent=f.ask;
+      parallelReader.prompt(prompt,key,i,f.ask);
       note.hidden=hidden;note.textContent=hidden?'':f.note;
       go.textContent=i===steps.length-1?'처음부터 보기':(scene.next?.[i]||'다음 그림');
       figure.style.aspectRatio='340 / '+(scene.height||206);
@@ -95,6 +110,7 @@
     }
     panel.stages={
       size:steps.length,move,
+      translate(){parallelReader.prompt(prompt,key,state.i,scene.frame(state.i,state.settings?.[state.i]).ask)},
       restore(i){if(i!==state.i){state.i=i;draw()}}
     };
     draw();

@@ -96,7 +96,6 @@ $x+y<2$의 경계선 $x+y=2$는 $y=-x+2$, 곧 $(2,0)$과 $(0,2)$를 지나는 �
 x -3 3
 y -2 2
 equal
-h 240
 area 1-abs(x)/2 -2 2 abs(x)/2-1 c1
 f 1-abs(x)/2 from -2 to 2 c1
 f abs(x)/2-1 from -2 to 2 c1

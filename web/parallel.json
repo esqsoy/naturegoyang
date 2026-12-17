@@ -1,0 +1,67 @@
+{
+  "f-algebra": [
+    ["Each of the seven boxes holds 102 pencils.", "“상자 일곱 개에 연필이 102자루씩 들어 있다.”"],
+    ["The word “each” tells us that every box holds the same number of pencils.", "여기서 ‘씩’은 상자마다 같은 수의 연필이 들어 있다는 뜻이다."],
+    ["Take 100 pencils out of each box. That makes 700 pencils in all.", "각 상자에서 100자루씩 꺼내면 모두 700자루를 꺼낸 셈이다."],
+    ["Keep “each” in mind when you count what’s left, too.", "남은 연필을 셀 때도 ‘씩’을 잊지 말자."],
+    ["Two pencils are left in each box. How many are left in all seven boxes?", "한 상자에 두 자루가 남았으니 일곱 상자에는 모두 몇 자루가 남았을까?"],
+    ["At first, we counted the pencils box by box.", "처음에는 상자별로 연필을 셌다."],
+    ["This time, we counted the pencils we took out first, then added the ones left in the boxes.", "이번에는 꺼낸 연필을 먼저 세고 상자 안에 남은 연필을 더했다."],
+    ["Write an expression for each count. What changes, and what stays the same?", "두 계산을 식으로 쓰면 어디가 다르고, 무엇이 같을까?"]
+  ],
+  "f-measure": [
+    ["A friend sends you a note that says only “length 5.”", "친구가 보낸 쪽지에는 “길이 5”라고만 적혀 있다."],
+    ["Is that enough information to make a rod of the same length?", "이대로 같은 길이의 막대를 만들 수 있을까?"],
+    ["If the note says 5 cm, you have some idea of the length.", "5 cm라고 알려 주면 길이를 짐작할 수 있다."],
+    ["What about 5.0 cm and 5.00 cm?", "그런데 5.0 cm와 5.00 cm는 어떨까?"],
+    ["Both numbers represent the same length, but the last digit read from the scale is in a different decimal place.", "두 수가 나타내는 길이는 같아도 잰 사람이 어느 자리까지 읽었는지는 다르다."],
+    ["When you read a measurement, look at both the unit and the last digit.", "측정값을 읽을 때는 단위와 마지막 숫자를 함께 보자."]
+  ],
+  "f-method": [
+    ["“The sugar cube in warm water dissolved first.”", "“따뜻한 물에서 각설탕이 먼저 녹았다.”"],
+    ["That statement describes what we saw.", "이 말에는 우리가 본 일이 담겨 있다."],
+    ["“The sugar cube dissolved first because the water was warm.”", "“물이 따뜻해서 먼저 녹았다.”"],
+    ["What else would we need to know to support the second statement?", "두 번째 문장을 뒷받침하려면 무엇을 더 알아야 할까?"]
+  ],
+  "p-rotation": [
+    ["A figure skater spins faster as she pulls her arms in.", "얼음 위에서 돌던 스케이터가 팔을 오므리자 더 빨리 돈다."],
+    ["Why does she speed up even when nothing outside her body gives her an extra twist?", "밖에서 돌려 주는 힘이 없어도 왜 빨라질까?"],
+    ["If her rotational kinetic energy increases, where does the extra energy come from?", "회전 운동 에너지가 늘었다면 그 에너지는 어디에서 왔을까?"]
+  ],
+  "f-techn": [
+    ["The base of the natural logarithm, $e$, is approximately 2.72.", "자연로그의 밑 $e$는 약 2.72다."],
+    ["Draw a rectangle of width $e$ and height 1.", "밑변의 길이가 $e$, 높이가 1인 직사각형을 그린다."],
+    ["Place its lower left corner at the origin.", "왼쪽 아래 꼭짓점은 원점이다."],
+    ["Draw the curve $y=\\ln x$ from $(1,0)$ on the base to the upper right corner. The curve divides the rectangle into two regions.", "밑변의 $(1,0)$에서 출발해 오른쪽 위 꼭짓점에 닿을 때까지 $y=\\ln x$를 그리면 직사각형이 둘로 나뉜다."],
+    ["We want the area under the curve.", "곡선 아래쪽 조각의 넓이가 궁금하다."],
+    ["A vertical strip at $x$ has height $\\ln x$.", "세로로 잘라 보면 높이가 $\\ln x$인 띠들이 나온다."],
+    ["But can you think of a function whose derivative is $\\ln x$?", "그런데 미분해서 $\\ln x$가 되는 함수가 얼른 떠오르지 않는다."],
+    ["Would it be easier to slice the other region horizontally?", "나머지 조각을 가로로 자르면 더 쉬울까?"]
+  ],
+  "p-heat": [
+    ["Each of two cups contains 200 g of water at 25 °C.", "25 °C 물 200 g이 든 컵 두 개가 있다."],
+    ["Add 20 g of ice at 0 °C to one cup and 20 g of water at 0 °C to the other.", "한쪽에 0 °C 얼음 20 g을, 다른 쪽에 0 °C 물 20 g을 넣는다."],
+    ["If neither cup exchanges heat with its surroundings, which ends up colder?", "두 컵이 밖과 열을 주고받지 않는다면 어느 쪽이 더 차가워질까?"]
+  ],
+  "f-improp": [
+    ["A cup of hot water cools.", "뜨거운 물 한 컵이 식는다."],
+    ["Heat continues to flow from the water to its surroundings, but at a decreasing rate.", "물에서 주위로 열이 계속 옮겨 가되, 그 속도는 점점 줄어든다."],
+    ["In the first minute, the water loses $\\tfrac12$ kJ of heat.", "처음 1분 동안 옮겨 간 열량은 $\\tfrac12$ kJ이다."],
+    ["The total heat lost reaches $\\tfrac34$ kJ after 3 minutes and $\\tfrac78$ kJ after 7 minutes.", "처음부터 3분까지는 $\\tfrac34$ kJ, 7분까지는 $\\tfrac78$ kJ이다."],
+    ["Will the total heat lost ever exceed 1 kJ if we wait long enough?", "아주 오래 기다리면 옮겨 간 열량이 1 kJ보다 커질까?"],
+    ["Those three measurements alone cannot tell us how fast the water will cool after that.", "세 번의 기록만으로는 그 뒤에 얼마나 빨리 식는지 모른다."],
+    ["Let’s come back to the question once we have a formula for the cooling rate.", "식는 속도를 나타내는 식을 정한 뒤에 다시 판단해 보자."]
+  ],
+  "f-ode": [
+    ["The room is at 20 °C. A freshly poured cup of tea is at 80 °C.", "방 안은 20°C, 막 따른 차는 80°C다."],
+    ["Right now, the temperature of the tea is falling at 6 °C per minute.", "지금 차의 온도가 내려가는 속도는 분당 6°C다."],
+    ["At that rate, the tea would reach 20 °C in just 10 minutes.", "이대로면 10분 뒤에는 벌써 20°C다."],
+    ["But suppose the cooling rate drops to half its initial value by the time the tea reaches 50 °C.", "그런데 차가 50°C가 되었을 때는 식는 속도가 처음의 절반으로 줄어든다고 한다."],
+    ["Can we find the temperature after 10 minutes if all we know is how fast the tea cools at any given instant?", "어느 순간에 얼마나 식는지만 알고도 10분 뒤의 온도를 알아낼 수 있을까?"]
+  ],
+  "p-fluid": [
+    ["A solid block of iron with a mass of 50,000 metric tons sinks in seawater.", "철 5만 톤을 한 덩어리로 뭉쳐 바다에 넣으면 가라앉는다."],
+    ["How can the same amount of iron float when it is shaped into a hollow ship?", "같은 철로 속이 빈 배를 만들면 어떻게 물에 뜰 수 있을까?"],
+    ["What is the mass of the seawater displaced by the floating ship?", "배가 떠 있을 때 밀어낸 바닷물의 질량은 얼마일까?"]
+  ]
+}
