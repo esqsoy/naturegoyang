@@ -95,14 +95,17 @@ def seed_for(ids):
         for u in ids:
             r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'content-check.py'), '--upload', u, '--out', tmp],
                                capture_output=True, text=True)
-            got = False
-            for name, key in ((f'{u}--v3.lesson.json', f'lessons/{u}--v3'), (f'{u}.cards.json', f'cards/{u}'), (f'{u}.quiz.json', f'quiz/{u}')):
+            if r.returncode:
+                raise SystemExit(f'{u}: 단원 검사에 실패해 연습 앱을 만들지 않았다.\n{(r.stdout + r.stderr)[-600:]}')
+            files = [(f'{u}--v3.lesson.json', f'lessons/{u}--v3'), (f'{u}.cards.json', f'cards/{u}')]
+            if os.path.isfile(os.path.join(CONTENT, u, 'quiz.json')):
+                files.append((f'{u}.quiz.json', f'quiz/{u}'))
+            for name, key in files:
                 fp = os.path.join(tmp, name)
-                if os.path.exists(fp):
-                    seed[key] = json.load(open(fp, encoding='utf-8'))
-                    got = True
-            if not got:
-                print(f'{u}: 올릴 파일을 만들지 못했다(content-check 오류)\n{r.stdout[-400:]}', file=sys.stderr)
+                if not os.path.isfile(fp):
+                    raise SystemExit(f'{u}: {name}이 빠져 연습 앱을 만들지 않았다.')
+                with open(fp, encoding='utf-8') as f:
+                    seed[key] = json.load(f)
     return seed
 
 

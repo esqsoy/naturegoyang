@@ -74,7 +74,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,86);assert.equal(results.stories,104);assert.equal(results.states,312);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,89);assert.equal(results.stories,112);assert.equal(results.states,336);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    await sel('.see-cover').click();
    const canvas=sel('.see-sketch canvas');
    await canvas.scrollIntoViewIfNeeded();

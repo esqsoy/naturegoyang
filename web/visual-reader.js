@@ -39,6 +39,46 @@
       (state.settings??={})[state.i]=+range.value;
       draw();
     };
+    // 같은 눈금을 그림 안에서 끌거나 아래의 표준 입력으로 조절한다.
+    // 잡은 자리가 중심에서 조금 벗어나도 처음 값이 튀지 않도록 이동량만 읽는다.
+    const grip=make('span','see-grip');
+    grip.setAttribute('aria-hidden','true');
+    let track=null,drag=null,prior=-1;
+    grip.onpointerdown=ev=>{
+      if(!track||drag||ev.button!==0)return;
+      const [a,b,c,d]=track;
+      const scale=figure.getBoundingClientRect().width/340;
+      const dx=(c-a)*scale,dy=(d-b)*scale;
+      drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,v:+range.value,dx,dy};
+      grip.setPointerCapture(ev.pointerId);
+      ev.preventDefault();
+    };
+    grip.onpointermove=ev=>{
+      if(ev.pointerId!==drag?.id)return;
+      const {x,y,v,dx,dy}=drag;
+      const part=((ev.clientX-x)*dx+(ev.clientY-y)*dy)/(dx*dx+dy*dy);
+      const raw=v+part*(range.max-range.min),before=range.value;
+      range.value=+range.min+Math.round((raw-range.min)/range.step)*range.step;
+      if(range.value!==before)range.oninput();
+    };
+    grip.onlostpointercapture=grip.onpointercancel=grip.onpointerup=ev=>{
+      if(ev.pointerId===drag?.id)drag=null;
+    };
+    function paint(f){
+      const h=scene.height||206;
+      const svg=figure.firstChild||document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 340 '+h);
+      svg.setAttribute('role','img');svg.setAttribute('aria-label',f.alt);
+      if(!svg.firstChild||!scene.slide?.(svg,f.control?.value))svg.innerHTML=f.svg;
+      if(!svg.parentNode)figure.append(svg);
+      track=f.control?.track;
+      if(track){
+        const [x,y,X,Y]=track,{value,min,max}=f.control,t=(value-min)/(max-min);
+        grip.style.left=(x+t*(X-x))*100/340+'%';
+        grip.style.top=(y+t*(Y-y))*100/h+'%';
+        if(!grip.parentNode)figure.append(grip);
+      }else grip.remove();
+    }
     question.append(prompt,pair,tune,note);
     const steps=scene.steps.map((name,i)=>{
       const btn=button('see-step',name,()=>move(i));
@@ -80,6 +120,11 @@
         range.setAttribute('aria-valuetext',text);
         caption.textContent=label+' · '+text;
       }
+      // 조작 중에는 포인터를 잡은 요소와 펼친 번역을 그대로 둔다.
+      if(!hidden&&state.i===prior&&old===undefined&&!figure.hidden&&figure.firstChild&&grip.parentNode&&f.control?.track){
+        paint(f);return;
+      }
+      prior=i;
       steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       count.textContent=(i+1)+' / '+steps.length;
       cover.textContent=hidden?'그림 보기':'그림 가리기';
@@ -102,8 +147,7 @@
         paper.panel.querySelector('p').textContent=hidden?'머릿속에 그려 보자. 직접 그린 그림은 다른 쪽으로 넘어가면 사라진다.':'내 그림과 비교해 보자. 어떤 관계가 같은가?';
       }
       if(!hidden){
-        figure.innerHTML='<svg viewBox="0 0 340 '+(scene.height||206)+'" role="img" xmlns="http://www.w3.org/2000/svg">'+f.svg+'</svg>';
-        figure.firstChild.setAttribute('aria-label',f.alt);
+        paint(f);
         if(old!==undefined&&old!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.animate?.(figure,old,i);
       }
       panel.dataset.caption=scene.title+' · '+steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);

@@ -256,6 +256,22 @@ def check_graphs(md, errs):
             continue
         if re.search(r'^\s*equal\s*$', body, re.M) and re.search(r'^\s*h\s+\S', body, re.M):
             errs.append(f'{at}줄 그림: 높이 h가 equal을 무시한다. 좌우와 위아래의 눈금을 맞출 때는 h를 지운다.')
+        # gSVG는 축의 범위를 유지하면서 그림 높이를 140~520으로 제한한다.
+        # 두 축의 한계가 숫자로 주어진 경우에만 미리 확인한다. 식은 화면에서 검사한다.
+        if 'equal' in lines and 'numline' not in lines:
+            spans = {}
+            for line in lines:
+                args = line.split()
+                if len(args) == 3 and args[0] in ('x', 'y'):
+                    try:
+                        spans[args[0]] = float(args[2]) - float(args[1])
+                    except ValueError:
+                        spans.pop(args[0], None)
+            if spans.get('x', 0) > 0 and spans.get('y', 0) > 0:
+                width = 532 if 'noaxes' in lines else 508
+                height = width * spans['y'] / spans['x']
+                if not 140 - 1e-7 <= height <= 520 + 1e-7:
+                    errs.append(f'{at}줄 그림: equal에 필요한 높이 {height:.2f}가 140~520을 벗어난다. 가로 또는 세로 범위를 넓혀 두 축의 한 칸 길이를 맞춘다.')
         names = {'x', 't'}
         for l in lines:
             tk = l.split('|')[0].split()

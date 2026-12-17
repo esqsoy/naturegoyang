@@ -170,11 +170,13 @@ function jumpToScene(){
   const jump=location.hash.slice(1),key=jump==='paper'?'length':jump;
   if(!/^[a-z][a-z0-9-]*$/.test(key))return false;
   const photo='src img/'+key+'.jpg';
-  const id=unitIds.find(id=>id===key||examplesByUnit[id]?.includes(key)||
+  const figure=[...ngVisual.scenes].find(([,scene])=>scene.anchor===key)?.[0];
+  const id=figure?.split('/')[0]||unitIds.find(id=>id===key||examplesByUnit[id]?.includes(key)||
     Object.values(inlineScenes[id]||{}).includes(key)||studyPages[id].includes(photo));
   if(!id)return false;
   const chunks=readChunks({id,lesson:{md:placeExamples(studyPages[id])}});
-  const i=id===key?0:chunks.findIndex(c=>c.type==='scene'?c.key===key:c.body?.includes(photo));
+  const i=figure?chunks.findIndex(c=>c.type==='text'&&c.body?.trim().split('\n')[0]==='#### '+figure.slice(id.length+1))
+    :id===key?0:chunks.findIndex(c=>c.type==='scene'?c.key===key:c.body?.includes(photo));
   if(i<0)return false;
   if(previews.has(id))Object.assign(previews.get(id).reader,{i,toc:false,whole:false,typed:'',revealed:false});
   journey.reset(id);

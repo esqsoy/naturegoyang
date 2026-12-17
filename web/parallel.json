@@ -476,5 +476,26 @@
     ["One vessel contains equal amounts of the gases, while the other has nine times as much B as A.", "한쪽은 두 기체의 양이 같고, 다른 쪽은 B가 A의 아홉 배다."],
     ["If both reactions occur in both vessels, in which vessel will the amount of B increase?", "두 용기에서 모두 양방향으로 반응이 일어난다면, 어느 쪽에서 B가 늘어날까?"],
     ["What stops when the mixture reaches equilibrium?", "평형에 도달하면 무엇이 멈출까?"]
+  ],
+  "f-linmap": [
+    ["We drew the line $y=a+bx$ and covered it with a sheet of paper.", "직선 $y=a+bx$를 그려 놓고 종이를 가렸다."],
+    ["Through a small hole we can see just one point, $(1,2)$.", "작은 구멍으로 $(1,2)$ 한 점만 보인다."],
+    ["Does the hidden line rise or fall as we move to the right?", "종이 밑의 직선은 오른쪽으로 갈수록 올라갈까, 내려갈까?"],
+    ["Where could we make a second hole to determine both coefficients $a$ and $b$?", "구멍을 어디에 하나 더 뚫으면 두 계수 $a,b$를 알아낼 수 있을까?"],
+    ["How can a matrix help us work backward from two heights to the equation of the line?", "두 높이를 읽고 거꾸로 식을 찾는 일에 행렬은 무슨 일을 할까?"]
+  ],
+  "f-inner": [
+    ["An arrow runs from the origin two units to the right and one unit up.", "원점에서 오른쪽으로 두 칸, 위로 한 칸 가는 화살표가 있다."],
+    ["Use it as the base of a parallelogram and draw the other side one unit to the right and two units up.", "이 화살표를 밑변으로 삼고, 옆변은 오른쪽으로 한 칸, 위로 두 칸 가게 그려 평행사변형을 만들자."],
+    ["Sliding the top edge parallel to the base changes the length of the side.", "윗변을 밑변과 나란히 밀면 옆변의 길이가 달라진다."],
+    ["Does the area change too?", "넓이도 달라질까?"],
+    ["How can we find the position that makes the side as short as possible?", "옆변이 가장 짧아지는 자리는 어떻게 찾을까?"]
+  ],
+  "f-eigen": [
+    ["We drew several arrows on paper, all starting at the origin.", "종이에 원점에서 출발하는 화살표를 여러 개 그렸다."],
+    ["We move every tip from $(x,y)$ to $(2x+y,x+2y)$.", "끝점 $(x,y)$를 한꺼번에 $(2x+y,x+2y)$로 옮긴다."],
+    ["Where does the arrow that pointed to the right point now?", "오른쪽을 가리키던 화살표는 이제 어디를 가리킬까?"],
+    ["Which initial direction makes an arrow triple in length without turning?", "처음부터 어떤 방향으로 그려 두면 화살표가 돌지 않고 길이만 세 배가 될까?"],
+    ["Can an arrow keep both its direction and its length?", "길이까지 그대로인 화살표도 있을까?"]
   ]
 }

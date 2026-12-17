@@ -53,3 +53,6 @@
 @media(prefers-reduced-motion:reduce){.see button{transition:none}}
 .see-tune:not([hidden]){display:flex;flex-direction:column;align-items:stretch;max-width:490px;margin:4px auto 10px;padding:9px 15px 0;border-radius:12px;background:var(--surface-2);font:600 15px/1.5 var(--font-ui);color:var(--ink);font-variant-numeric:tabular-nums}
 .see-tune input[type=range]{width:100%;min-width:0;height:44px;cursor:pointer;accent-color:#15856f;padding:0;margin:0}
+.see-figure:has(.see-grip){position:relative}
+.see-grip{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.see-grip:active{cursor:grabbing}
