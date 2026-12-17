@@ -573,8 +573,8 @@ def check_quiz(items, nobj, errs, warns, info):
             if not isinstance(a, (int, float)) or isinstance(a, bool):
                 errs.append(f'{w}: num의 answer는 수')
             tol = x.get('tol', 0.02)
-            if not isinstance(tol, (int, float)) or not 0.001 <= tol <= 0.2:
-                errs.append(f'{w}: tol은 0.001~0.2')
+            if type(tol) not in (int, float) or not (tol == 0 or 0.001 <= tol <= 0.2):
+                errs.append(f'{w}: tol은 0(정확한 값) 또는 0.001~0.2')
         elif t == 'short':
             if not isinstance(x.get('rubric'), list) or len(x['rubric']) < 2:
                 errs.append(f'{w}: short는 채점 요소(rubric)가 둘 이상')

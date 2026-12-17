@@ -172,7 +172,7 @@ const studyTools=(()=>{
    const field=it.type==='short'?'textarea':'input';
    if(!graded&&!q.compare){
      if(it.type==='mcq')h+=it.choices.map((t,i)=>btn(MARKS[i]+' '+inl(t),'pick'+i,'review-row')).join('');
-     else h+='<form class="answer-form"><label>'+(it.type==='short'?'내 설명':('숫자 또는 분수로 답하기 '+esc(it.unit||'')))+
+     else h+='<form class="answer-form"><label>'+(it.type==='short'?'내 설명':((it.tol===0?'정확한 값 쓰기 · 숫자 또는 분수':'숫자 또는 분수로 답하기')+(it.unit?' ('+esc(it.unit)+')':'')))+
        (field==='textarea'?'<textarea required rows="4"></textarea>':'<input required autocomplete="off">')+'</label><button class="btn primary">'+(it.type==='short'?'기준과 비교':'정답 확인')+'</button></form>';
    }else{
      const expect=it.type==='mcq'?it.choices[it.answer]:it.type==='num'?fmtNum(it.answer)+' '+(it.unit||''):it.model;
@@ -193,9 +193,9 @@ const studyTools=(()=>{
      e.preventDefault();const input=form.querySelector(field);q.typed=input.value.trim();
      if(!q.typed)return input.focus();
      if(it.type==='short'){q.compare=true;sessionWrite(qKey(),q);question(q);return}
-     const v=parseNum(q.typed);
-     if(!Number.isFinite(v)){input.setCustomValidity('숫자나 분수를 적어 줘.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}
-     mark(Math.abs(v-it.answer)<=Math.max(Math.abs(it.answer)*it.tol,1e-12));
+     const correct=gradeNumber(q.typed,it);
+     if(correct===null){input.setCustomValidity('숫자나 분수를 적어 줘.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}
+     mark(correct);
    };
    on('yes',()=>mark(true));on('no',()=>mark(false));
    on('next',()=>{
