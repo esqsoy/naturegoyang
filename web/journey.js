@@ -68,7 +68,7 @@ const journey=(()=>{
     const from=unitIds[unitIds.indexOf(id)-3];
     return from&&saved[from]?.tried?from:null;
   }
-  function draw(sv,chunks){
+  function draw(sv,chunks,backwards){
     const R=sv.reader,cur=chunks[R.i],body=document.querySelector('.rd-body');
     const next=document.querySelector('.rd-next'),prev=document.querySelector('.rd-prev');
     if(!body||!next||!cur)return;
@@ -84,10 +84,10 @@ const journey=(()=>{
       next.textContent=label;next.setAttribute('aria-label',label);
       next.disabled=disabled;next.dataset.move=kind;
       next.advance=forward;prev.retreat=back;
-      prev.textContent=back?'앞 단계':'이전 장';
+      prev.textContent='이전';
       prev.disabled=!back&&!R.i&&id===unitIds[0];
     }
-    const ordinary=()=>buttons(chunks[R.i+1]?.road?'한 번 풀어 보기':'다음 장',null,null);
+    const ordinary=()=>buttons(chunks[R.i+1]?.road?'한 번 풀어 보기':'다음',null,null);
     ordinary();
     if(R.toc){
       buttons('본문으로',()=>{R.toc=false;paintLesson()},null,false,'toc');return;
@@ -104,7 +104,7 @@ const journey=(()=>{
         if(form)buttons('풀이 보기',()=>form.requestSubmit(),null,false,'check');
       }else{
         remember({kind:'check',open:true});
-        buttons('다음 장',null,()=>{remember({open:false});R.revealed=false;paintLesson()},false,'checked');
+        buttons('다음',null,()=>{remember({open:false});R.revealed=false;paintLesson()},false,'checked');
       }
       return;
     }
@@ -130,7 +130,7 @@ const journey=(()=>{
         answer.hidden=false;show.hidden=true;
         if(cur.road){
           buttons(nxt?'다음 단원 · '+NODE[nxt].s:'마지막 장',null,hide,!nxt,'arrived');
-        }else buttons('다음 장',null,hide,false,'recalled');
+        }else buttons('다음',null,hide,false,'recalled');
         fitMath();
       };
       const look=()=>{reveal();scroll(answer)};
@@ -148,26 +148,16 @@ const journey=(()=>{
     if(panel){
       const controls=panel.stages;
       const end=controls.size-1;
-      const after=()=>panel.nextElementSibling;
-      function change(i,reading=false){
-        remember({kind:'visual',step:i,reading});
-        const back=i?()=>controls.move(i-1):null;
-        if(i<end){
-          buttons('다음 그림',()=>controls.move(i+1),back,false,'figure');
-        }else if(!reading&&after()){
-          buttons('본문 읽기',()=>{
-            change(i,true);
-            after().scrollIntoView({block:'start',behavior:'instant'});
-            window.scrollBy(0,-85);
-          },back,false,'read');
-        }else{
-          buttons('다음 장',null,()=>{change(i);scroll(panel)},false,'prose');
-        }
+      function change(i){
+        remember({kind:'visual',step:i});
+        buttons('다음',i<end?()=>controls.move(i+1):null,
+          i?()=>controls.move(i-1):null,false,i<end?'figure':'passage');
       }
-      const stage=at.kind==='visual'&&Number.isInteger(at.step)?Math.max(0,Math.min(end,at.step)):0;
+      const savedStep=at.kind==='visual'&&Number.isInteger(at.step)?Math.max(0,Math.min(end,at.step)):0;
+      const stage=backwards?end:savedStep;
       controls.restore(stage);
       controls.onmove=change;
-      change(stage,stage===end&&at.reading);
+      change(stage);
       return;
     }
     if(local.kind)remember({});

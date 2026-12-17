@@ -10,8 +10,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(5000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const l=s=>p.locator(s);
-   // 이전 문제를 풀어 본 빈 연습 기록에서 5번 연결 장의 복습 문장도 검사한다.
-   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-measure':{tried:true}})));
+   // 이전 문제를 풀어 본 빈 연습 기록에서 5·6번 연결 장의 복습 문장도 검사한다.
+   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-measure':{tried:true},'f-method':{tried:true}})));
    await p.goto(base+'study.html?lang=both#f-techn');
    assert(await l('.parallel-question').isVisible());
    await l('.rd-next').click();
@@ -48,7 +48,13 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     function verifyValues(id,k){
      const text=qa('.see-figure text').map(t=>t.textContent);
      const expect=label=>{if(!text.includes(label))throw Error(id+'/'+k+' 예상값 '+label)};
-     if(id==='f-odetwo'||id==='p-osc'){
+     if(id==='f-sci'){
+      const power=String(k-10).replace(/[-0-9]/g,d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+      expect('10'+power+' m');
+      const ticks=qa('.see-figure [data-mark]');
+      const x=q('.see-figure [data-pointer]').cx.baseVal.value;
+      if(ticks.length!==32||ticks[k].x1.baseVal.value!==x)throw Error(id+' 칸과 눈금 '+k);
+     }else if(id==='f-odetwo'||id==='p-osc'){
       const dots=qa('.see-figure circle');
       const a=Math.cos(k*Math.PI/8),b=id==='p-osc'?2*a:Math.SQRT2*Math.sin(k*Math.PI/8+Math.PI/4);
       if(dots.length!==2||[a,b].some((v,j)=>Math.abs(dots[j].cx.baseVal.value-171-v*55)>.001))throw Error(id+' 추 위치 '+k);
@@ -101,7 +107,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      const sv=UI.study,R=sv.reader,cs=readChunks(sv);
      R.i=cs.findIndex(c=>c.sec==='핵심 질문');paintLesson();
      const mode=m=>q('.parallel-mode [data-lang='+m+']').click();
-     mode('ko');const original=q('.rd-body > .md').innerHTML;
+     mode('ko');const original=q('.see-lead .md').textContent;
      mode('both');check(id);
      if(qa('.parallel-en').length!==pairs.length||qa('.parallel-ko').length!==pairs.length)throw Error(id+' 번역 누락');
      tally.pairs+=pairs.length;
@@ -122,12 +128,12 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      mode('en');
      if(qa('.parallel-ko').some(n=>n.offsetHeight))throw Error(id+' 가린 번역');
      for(const d of qa('.parallel-hint'))d.open=true;
-     if(qa('.parallel-ko').some(n=>!n.offsetHeight))throw Error(id+' 번역 열기');
+     if(qa('.parallel-ko').some(n=>!n.closest('[hidden]')&&!n.offsetHeight))throw Error(id+' 번역 열기');
      mode('ko');
-     if(q('.rd-body > .md').innerHTML!==original)throw Error(id+' 본문 복원');
+     if(q('.see-lead .md').textContent!==original)throw Error(id+' 본문 복원');
      if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
      const seen=new Set();
-     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1,'f-func':12})[id]??0]:-1;
+     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1,'f-func':12,'f-sci':16})[id]??0]:-1;
      if(through===undefined)throw Error(id+' 점검 범위');
      for(const [j,c] of cs.entries()){
       R.i=j;
@@ -154,7 +160,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        }
        if(leftover)throw Error(id+'/'+j+' 대조하지 않은 원문 '+leftover.textContent.slice(0,24));
       }
-      if(parallelBody[id]&&(c.sec==='원리'||(id==='f-func'&&j>through))&&q('.parallel-mode')){
+      if(parallelBody[id]&&(c.sec==='원리'||(['f-func','f-sci'].includes(id)&&j>through))&&q('.parallel-mode')){
        mode('both');check(id+'/'+j);
        for(const node of qa('[data-pair-index]')){
         const index=+node.dataset.pairIndex;
@@ -191,8 +197,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,321);assert.equal(summary.body,547);
-   assert.equal(summary.prompts,277);assert.equal(summary.settings,582);assert(summary.graphs>=188);
+   assert.equal(summary.pairs,321);assert.equal(summary.body,796);
+   assert.equal(summary.prompts,277);assert.equal(summary.settings,678);assert(summary.graphs>=188);
    await p.close();
   }
  }finally{await b.close()}

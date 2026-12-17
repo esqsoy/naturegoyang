@@ -29,7 +29,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
       sv.reader.i=j;paintLesson();
       const panel=q('.see');
       if(!panel||panel.dataset.visual!==key)throw Error(key+' missing');
-      if(key===id&&(!panel.nextElementSibling.matches('.md')||!panel.nextElementSibling.offsetHeight))bugs.push('본문 가림 '+id);
+      if(key===id&&!panel.querySelector('.see-lead .md')?.offsetHeight)bugs.push('본문 가림 '+id);
       const steps=[...panel.querySelectorAll('.see-step')];
       for(const [i,step] of steps.entries()){
        step.click();
@@ -65,8 +65,9 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
        }
        states++;
       }
-      q('.see-go').click();
-      if(steps[0].getAttribute('aria-pressed')!=='true')bugs.push('다시 보기 '+key);
+      if(q('.see-go')||q('.rd-next').dataset.move!=='passage')bugs.push('마지막 그림 뒤 경로 '+key);
+      steps[0].click();
+      if(steps[0].getAttribute('aria-pressed')!=='true')bugs.push('처음 그림으로 '+key);
      }
     }
     const unmounted=[...ngVisual.scenes.keys()].filter(k=>!seen.has(k));

@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-sci':['Move the circle one step to the right. The length increases tenfold. What happens if you move back one step?', 'It takes ten steps to raise the exponent from −10 to 0. At exponent 0 the length is 1 m.', 'From 1 m, go another 21 steps. That makes 31 steps in all. How many marks are there if we count both ends?'],
     'f-func':['Multiplying 3 by itself gives 9. Does 9 tell you which number you started with?', 'The product of two negative numbers is positive too. The result 9 can’t tell us whether the input was 3 or −3.', 'Only 3 is allowed as the starting number here. The square of −3 is still 9.'],
     'f-ratio':['The colored part of the path shows how far you walked in 5 minutes. Below it is one square tile.', 'In 10 minutes you walk two stretches of equal length. If you double the side length of the tile, does its area double too?', 'Two tiles make a rectangle with twice the area. Its height hasn’t changed.', 'Add two more tiles. Both the width and the height double, so the area is 2 × 2 = 4 times as large.'],
     'f-method':['White grains are visible only in the cold water. Can we tell from this picture whether anyone used a spoon?', 'Both temperature and stirring differed. It’s hard to tell how much each mattered.', 'Change only the temperature and repeat the comparison. A consistent difference would support the temperature explanation.'],
@@ -28,8 +29,8 @@ const parallelReader=(()=>{
     'f-algebra/수직선과 실수':['From 0, take one step to the right. Where are you?','Mark the point halfway between 0 and 1.','Divide the interval from 2 to 3 into ten equal parts. Where is 2.7?'],
     'f-algebra/자연수, 정수, 유리수, 무리수':['Find every box that contains the natural number 2.','Do we include 0 among the natural numbers?','Which real numbers lie outside the set of rational numbers?'],
     'f-ratio':['Take the distance you walk in 5 minutes as one unit.','How far will you get if you walk for another 5 minutes at the same speed?','What shape do two tiles make when you place them side by side?','How many more tiles do you need to double the height as well?'],
-    'f-func':['What do you get when you square 3?','Is 3 the only number whose square is 9?','What if you can choose only positive numbers?'],
-    'f-sci':['How many steps take us from an atom to our galaxy?','How many steps take us from the diameter of an atom to 1 m?','How many more steps take us from 1 m to the diameter of the galaxy?'],
+    'f-func':['What do you get when you square 3?','Check whether the lower arrow also leads to 9.','Which of the two arrows should we keep?'],
+    'f-sci':['First, find the mark labeled 1 m.','How many steps take us from the diameter of an atom to 1 m?','How many more steps take us from 1 m to the diameter of the galaxy?'],
     'f-trig':['A 2 m ramp rises at 30°. Is it also 2 m high?','What if the 4 m ramp starts at the same point?','Measure straight down from each endpoint to the floor. What do you find?','What stays the same when we divide the height by the length of the ramp?'],
     'f-vector':['You walk 3 km east from school. Where are you now?','What if you walk 3 km west from here?','What if you walk north for 3 km after walking east for 3 km?','How far is it from school to your destination in a straight line?'],
     'c-matter':['Do these two clear liquids have the same composition?','What remains when all the water evaporates?','What happens to the molecules when water turns into vapor?','If both water molecules break down, what happens to the atoms?'],
@@ -42,7 +43,7 @@ const parallelReader=(()=>{
     'e-sphere':['What changed when Mount Pinatubo erupted?','Where did the ash go when it rained?','What happened to the gas that rose high into the atmosphere?','Where does the sunlight go when it hits the sulfuric acid droplets?'],
     'f-deriv':['How far did the car travel between 1 second and 2 seconds?','What is the slope of the line through the two points?','Keep the start at 1 second and move the end back to 1.5 seconds.','What happens as the end of the interval approaches 1 second?'],
     'f-chain':['How far did the balloon rise in one minute?','Suppose the temperature drops by 6.5 °C for every kilometer of altitude gained.','How much does the temperature change as the balloon rises three divisions?'],
-    'f-algebra':['Each of seven boxes holds 102 pencils. Look inside one box.','Take one bundle out of each box. How many pencils are left in all?','Two pencils remain in each box. Count all the yellow pencils.','Do the pencils we took out and the ones left inside add up to the original total?'],
+    'f-algebra':['How many loose pencils can you see beside the green bundle?','Point to each box with two pencils left in it.','Two pencils remain in each box. Count all the yellow pencils.','Do the pencils we took out and the ones left inside add up to the original total?'],
     'f-measure':['Your friend reads “length 5.” Which rod should they make?','You meant 5 cm. Where does the rod end on the millimeter scale?','How do the readings 5.0 cm and 5.00 cm differ?'],
     'f-method':['We dropped the sugar cubes in at the same time. What do you see in each cup?','What if we stirred only the warm water?','What should we hold constant to test the effect of temperature?'],
     'p-rotation':['Look down at a skater spinning with arms extended. How far are the hands from the axis of rotation?','How far does the skater turn in the same time with arms pulled in? Compare the orange arcs.','Rotational kinetic energy rose from 6 J to 15 J. Who did the work?'],
@@ -98,7 +99,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=sv.id==='f-func';
+      const complete=sv.id==='f-func'||sv.id==='f-sci';
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
@@ -111,9 +112,10 @@ const parallelReader=(()=>{
       for(const node of body.querySelectorAll(selector)){
         if(node.closest('.see'))continue;
         const badge=node.querySelector(':scope > .mis-k');
-        const key=norm(node).slice(badge?norm(badge).length:0);
+        const credit=node.querySelector(':scope > .g-credit');
+        const key=norm(node).slice(badge?norm(badge).length:0,credit?-norm(credit).length:undefined);
         const match=rows.get(key);
-        if(match)segments.push({...match,node,original:node,badge});
+        if(match)segments.push({...match,node,original:node,badge,credit});
       }
     }
     if(!segments.length)return;
@@ -171,6 +173,7 @@ const parallelReader=(()=>{
           return row;
         });
         copy.append(...lines);
+        if(segment.credit)copy.append(segment.credit.cloneNode(true));
         node.replaceWith(copy);
         segment.node=copy;
       }

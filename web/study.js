@@ -39,7 +39,10 @@ function unitIndex(sv,chunks){
         requestAnimationFrame(()=>{
           if(UI.study!==sv||sv.reader.i!==j)return;
           const word=[...document.querySelectorAll('.rd-body .md strong')].find(e=>e.textContent.trim()===target);
-          if(word){word.classList.add('term-found');word.scrollIntoView({block:'center',behavior:'instant'})}
+          if(word){
+            const group=word.closest('.see-passage');
+            if(group?.hidden)document.querySelector('.see')?.stages.move(+group.dataset.stage);
+            word.classList.add('term-found');word.scrollIntoView({block:'center',behavior:'instant'})}
         });
       };
       list.append(jump);
@@ -60,7 +63,7 @@ function revisit(sv,chunks){
   question.innerHTML='<summary>처음 질문 다시 보기</summary>'+md(start.body);
   recap.prepend(question);
 }
-let savePosition=true;
+let savePosition=true,returningToPage=false;
 function rememberPage(){
   const sv=UI.study,R=sv.reader;
   const chunks=readChunks(sv);
@@ -70,7 +73,7 @@ function rememberPage(){
     if(!chunks[R.i].road&&chunks[R.i].sec!=='연결')parallelReader.mount(sv,chunks[R.i]);
     ngVisual.mount(sv.id,chunks[R.i]);
   }else unitIndex(sv,chunks);
-  journey.draw(sv,chunks);
+  journey.draw(sv,chunks,returningToPage);
   // 마무리와 이전 단원의 회상은 journey가 만든 뒤 본문과 같은 방식으로 읽는다.
   if(!R.toc&&(chunks[R.i].road||chunks[R.i].sec==='연결'))parallelReader.mount(sv,chunks[R.i]);
   if(savePosition&&(places.last!==sv.id||places[sv.id]?.i!==R.i))studyRecords.set('p/'+sv.id,R.i);
@@ -93,7 +96,8 @@ rdPrev=function(){
   if(retreat){retreat();return}
   const sv=UI.study,R=sv.reader,prev=unitIds[unitIds.indexOf(sv.id)-1];
   if(prev&&R.i===0){showUnit(prev,false,true);return}
-  originalPrev();
+  returningToPage=true;
+  try{originalPrev()}finally{returningToPage=false}
 };
 function enableBack(){
   const btn=document.querySelector('.rd-prev');

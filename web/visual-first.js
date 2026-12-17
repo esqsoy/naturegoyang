@@ -31,7 +31,7 @@
    el.querySelectorAll('.packet').forEach((g,j)=>g.animate([{transform:'translateY('+(b===0?-72:72)+'px)'},{transform:'translateY(0)'}],{duration:510,delay:j*55,fill:'backwards',easing:'ease-in-out'}));
   },
   frame(i){
-   const ask=['상자 일곱 개에 연필이 102자루씩 들어 있다. 한 상자 안을 살펴보자.','상자마다 한 묶음씩 꺼냈다. 상자 안에 남은 연필은 모두 몇 자루일까?','일곱 상자에 두 자루씩 남았다. 노란 연필을 모두 세어 보자.','꺼낸 연필과 남은 연필을 합하면 처음과 같을까?'][i];
+   const ask=['초록색 묶음 옆에 연필이 몇 자루 보일까?','두 자루가 남은 상자를 하나씩 짚어 보자.','일곱 상자에 두 자루씩 남았다. 노란 연필을 모두 세어 보자.','꺼낸 연필과 남은 연필을 합하면 처음과 같을까?'][i];
    const label=['한 상자에 100자루 + 2자루','꺼낸 연필　7 × 100 = 700자루','꺼낸 연필　700자루','꺼낸 연필　7 × 100 = 700자루'][i];
    const top=i===0?rect(7,27,326,51,'#e1f2ea',9)+txt(170,59,label,19,teal,750):
     txt(170,21,label,17,teal,700)+line(7,83,331,83,'#8db5a9',1,'stroke-dasharray="4 4"');

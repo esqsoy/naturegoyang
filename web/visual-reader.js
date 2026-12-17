@@ -2,6 +2,58 @@
 (()=>{
   const {scenes}=window.ngVisual;
   const positions=new Map();
+  // 첫 질문은 한영 문장 쌍의 순서, 본문은 제목 아래 문단·식·그림의 순서다.
+  // 각 수는 다음 그림과 함께 읽기 시작할 첫 문장의 위치다. 같은 수면 그림만 한 번 더 본다.
+  const openings={
+    'f-algebra':[2,5,5], 'f-measure':[3,4], 'f-method':[2,3],
+    'f-ratio':[1,1,2], 'f-func':[1,2], 'f-sci':[3,3], 'f-trig':[2,3,3],
+    'f-vector':[1,2,3], 'c-matter':[1,1,2], 'f-logic':[1,2],
+    'f-proof':[1,2], 'b-life':[1,2], 'f-set':[1,2,3], 'f-induct':[1,2,2],
+    'f-limit':[2,2,3], 'e-sphere':[1,2,2], 'f-deriv':[1,2,3],
+    'f-chain':[1,2], 'f-curve':[1,3], 'f-optim':[1,2], 'f-rate':[2,3],
+    'f-vdiff':[1,2], 'p-motion':[2,3], 'p-force':[2,4], 'p-energy':[1,2],
+    'c-particle':[1,2], 'f-count':[2,3], 'f-infer':[1,2], 'e-rock':[1,2],
+    'f-intapp':[1,2], 'c-acid':[1,2], 'f-space':[2,4], 'c-redox':[1,1],
+    'e-surface':[2,2], 'f-expo':[1,3], 'e-history':[1,1], 'f-hyper':[2,3],
+    'p-rotation':[1,2], 'f-techn':[5,7], 'p-heat':[1,2], 'f-improp':[3,4],
+    'f-ode':[3,4], 'p-fluid':[1,2], 'c-gas':[1,2], 'f-polar':[2,3],
+    'p-thermo':[2,3], 'c-thermochem':[1,2], 'f-conic':[2,3],
+    'c-shape':[1,2], 'b-molecule':[1,1], 'f-vfunc':[2,3], 'p-gravity':[1,1],
+    'e-atmos':[1,2], 'c-solution':[1,2], 'b-cell':[1,2], 'e-ocean':[1,2],
+    'b-membrane':[1,1], 'b-enzyme':[1,2], 'b-respiration':[1,2],
+    'b-division':[1,2], 'b-mendel':[1,2], 'b-dna':[1,2], 'b-body':[1,1],
+    'f-series':[1,4], 'c-kinetics':[1,2], 'b-evolution':[1,1],
+    'f-complex':[2,3], 'c-equilibrium':[1,1], 'b-immune':[1,1],
+    'f-taylor':[2,4], 'c-organic':[1,2], 'b-regulation':[1,1],
+    'f-odetwo':[3,5], 'p-osc':[1,1], 'c-buffer':[1,2], 'b-micro':[1,1],
+    'f-linalg':[2,3], 'c-gibbs':[2,4], 'f-linmap':[2,3],
+    'f-inner':[2,4], 'f-eigen':[3,4]
+  };
+  const sections={
+    'f-algebra/수직선과 실수':[4,5],
+    'f-algebra/자연수, 정수, 유리수, 무리수':[2,4],
+    'f-algebra/유리수를 소수로 나타내면':[1],
+    'f-algebra/순환소수를 분수로 고치기':[1,2],
+    'f-algebra/교환 법칙과 결합 법칙':[1,4],
+    'f-algebra/분배 법칙':[2,3],
+    'f-algebra/뺄셈과 나눗셈':[4],
+    'f-algebra/음수를 곱하면':[1],
+    'f-algebra/거듭제곱과 지수 법칙':[0,0],
+    'f-algebra/0과 음수 지수':[0,2],
+    'f-algebra/거듭제곱근':[5],
+    'f-algebra/분수 지수':[2],
+    'f-algebra/과학적 표기법':[1],
+    'f-algebra/과학적 표기법으로 셈하기':[2],
+    'f-algebra/예제 1. 과학적 표기법으로 분자 수 세기':[2],
+    'f-algebra/등식의 성질과 이항':[1],
+    'f-method/아이스크림 판매량과 물놀이 사고':[2],
+    'f-linmap/두 방향을 따로 늘리는 기저':[1,2],
+    'f-inner/넓이가 사라졌다가 되살아나는 순간':[1,2],
+    'f-eigen/기울어진 두 축을 따라 읽으면':[1,2],
+    'p-osc/감쇠의 크기와 공명 곡선':[1,2],
+    'e-surface/모래톱과 깎인 둑':[0,1],
+    'e-surface/두 시기에 본 물길':[0,1]
+  };
   const make=(tag,cls,text)=>{
     const el=document.createElement(tag);
     if(cls)el.className=cls;
@@ -86,14 +138,60 @@
       actions.append(btn);return btn;
     });
     panel.append(meta,actions,question);
-    const go=button('see-go','',()=>move((state.i+1)%steps.length));
-    const bottom=make('div','see-bottom'),count=make('span','see-count');
-    bottom.append(count,go);panel.append(bottom);
+    const lead=make('div','see-lead'),parts=[];
     if(intro){
       copy.before(panel);
+      lead.append(copy);question.prepend(lead);
     }else{
       const h=copy.querySelector('h4');
       if(h)h.after(panel);else copy.prepend(panel);
+      // 한 번만 묶는다. 원문과 번역을 바꿔도 조절 중인 그래프와 답은 같은 자리에 남는다.
+      const nodes=[];
+      for(let n=panel.nextElementSibling;n;n=n.nextElementSibling)nodes.push(n);
+      const cuts=[0,...(sections[key]||[])];
+      for(const [j,start] of cuts.entries()){
+        const group=make('div','see-passage');
+        group.dataset.stage=j;
+        group.append(...nodes.slice(start,cuts[j+1]));
+        parts.push(group);
+      }
+      // 인용 번호를 읽는 단계에서 각주도 읽을 수 있게 한다.
+      const footnotes=nodes.find(n=>n.matches('.fnotes'));
+      if(footnotes){
+        const list=[...footnotes.children];
+        for(const part of parts){
+          const numbers=new Set([...part.querySelectorAll('.fn-ref')].filter(n=>!n.closest('.fnotes')).map(n=>n.textContent));
+          const notes=list.filter(n=>numbers.has(n.querySelector('.fn-ref')?.textContent));
+          if(notes.length){
+            const footer=make('div','fnotes');
+            footer.append(...notes);part.append(footer);
+          }
+        }
+        if(!footnotes.childElementCount)footnotes.remove();
+      }
+      panel.after(...parts);
+    }
+    function passage(){
+      const i=state.i;
+      if(intro){
+        const current=lead.firstElementChild;
+        const cuts=openings[id];
+        if(!cuts)lead.hidden=i!==0;
+        else{
+          if(!current.classList.contains('parallel-copy')&&!current.dataset.paired){
+            current.dataset.paired='1';
+            current.replaceChildren(...parallelText[id].map(([,ko])=>{
+              const e=make('p','');e.innerHTML=inl(ko);return e;
+            }));
+          }
+          const start=cuts[i-1]??0,end=cuts[i]??current.children.length;
+          [...current.children].forEach((n,j)=>n.hidden=j<start||j>=end);
+          lead.hidden=start===end;
+        }
+      }else{
+        parts.forEach((n,j)=>n.hidden=i!==j);
+      }
+      fitMath();
     }
     function move(i){
       if(i<0||i>=steps.length)return;
@@ -107,7 +205,12 @@
     panel.addEventListener('keydown',ev=>{
       if(ev.target===range||ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;
       ev.preventDefault();ev.stopPropagation();
-      move(state.i+(ev.key==='ArrowRight'?1:-1));
+      const next=state.i+(ev.key==='ArrowRight'?1:-1);
+      if(next<0||next>=steps.length){
+        document.querySelector(next<0?'.rd-prev':'.rd-next')?.click();
+        return;
+      }
+      move(next);
       steps[state.i].focus({preventScroll:true});
     });
     function draw(old){
@@ -126,14 +229,13 @@
       }
       prior=i;
       steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-      count.textContent=(i+1)+' / '+steps.length;
+      passage();
       cover.textContent=hidden?'그림 보기':'그림 가리기';
       cover.setAttribute('aria-expanded',String(!hidden));
       parallelReader.prompt(prompt,key,i,f.ask);
       note.hidden=hidden;
       if(hidden)note.textContent='';
       else parallelReader.prompt(note,key,i,f.note);
-      go.textContent=i===steps.length-1?'처음부터 보기':(scene.next?.[i]||'다음 그림');
       figure.style.aspectRatio='340 / '+(scene.height||206);
       figure.replaceChildren();figure.hidden=hidden;
       pair.replaceChildren(figure);
@@ -157,6 +259,7 @@
     panel.stages={
       size:steps.length,move,
       translate(){
+        passage();
         const f=scene.frame(state.i,state.settings?.[state.i]);
         parallelReader.prompt(prompt,key,state.i,f.ask);
         if(!note.hidden)parallelReader.prompt(note,key,state.i,f.note);

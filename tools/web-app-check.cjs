@@ -17,7 +17,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
    assert.equal(await l('.catalog button:enabled').count(),116);await fits();
    await l('.find-unit').fill('측정과 단위');await click('.catalog button');
    await l('.see[data-visual="f-measure"]').waitFor();
-   for(const move of ['figure','figure','read','prose']){
+   for(const move of ['figure','figure','passage']){
      assert.equal(await l('.rd-next').getAttribute('data-move'),move);
      await click('.rd-next');
    }
