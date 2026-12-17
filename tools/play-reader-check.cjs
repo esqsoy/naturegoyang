@@ -24,7 +24,8 @@ function inspect({id,md}){
     for(const k of body.querySelectorAll('.katex-error,code.tex,.g-err'))out.err.push([i+1,'render',k.innerText.slice(0,45)]);
     for(const k of body.querySelectorAll('.katex')){
       out.math++;
-      if(k.classList.contains('k-wide'))out.wide++;
+      // 줄 수식은 k-wide 표시가 없어도 자체 스크롤 영역에 가려질 수 있다.
+      if(k.classList.contains('k-wide')||(k.clientWidth>0&&k.scrollWidth>k.clientWidth+2))out.wide++;
       if(k.clientHeight&&k.scrollHeight>k.clientHeight+1&&['scroll','auto'].includes(getComputedStyle(k).overflowY))out.err.push([i+1,'vertical']);
     }
     for(const k of body.querySelectorAll('.g-sl')){

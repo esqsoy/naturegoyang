@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-trig':['The 2 m runs along the slope. Measure the height straight down from the tip to the floor.', 'Both ramps rise at 30°. The full 4 m includes the part that overlaps the shorter ramp.', 'The shorter ramp rises 1 m and the longer one rises 2 m. Doubling the ramp length doubles the rise.', 'Both 1 ÷ 2 and 2 ÷ 4 give 1/2. At 30° the rise is half the ramp length.'],
     'f-sci':['Move the circle one step to the right. The length increases tenfold. What happens if you move back one step?', 'It takes ten steps to raise the exponent from −10 to 0. At exponent 0 the length is 1 m.', 'From 1 m, go another 21 steps. That makes 31 steps in all. How many marks are there if we count both ends?'],
     'f-func':['Multiplying 3 by itself gives 9. Does 9 tell you which number you started with?', 'The product of two negative numbers is positive too. The result 9 can’t tell us whether the input was 3 or −3.', 'Only 3 is allowed as the starting number here. The square of −3 is still 9.'],
     'f-ratio':['The colored part of the path shows how far you walked in 5 minutes. Below it is one square tile.', 'In 10 minutes you walk two stretches of equal length. If you double the side length of the tile, does its area double too?', 'Two tiles make a rectangle with twice the area. Its height hasn’t changed.', 'Add two more tiles. Both the width and the height double, so the area is 2 × 2 = 4 times as large.'],
@@ -99,7 +100,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=sv.id==='f-func'||sv.id==='f-sci';
+      const complete=['f-func','f-sci','f-trig'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.

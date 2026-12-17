@@ -491,6 +491,15 @@ dialog.photo-view[open]{display:flex;flex-direction:column}
    (모든 수식을 inline-block+overflow로 두면 분수 182개에 세로 스크롤바가 생기고 접히던 수식도 갇혔다, 26.12.09) */
 .rd-body .md .katex.k-wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.35em 0;margin:.15em 0}
 .rd-body .md .math-block .katex{display:block}
+/* 풀이 안에서는 복습 상자, 정의와 식의 여백이 세 겹으로 포개진다. */
+@media(max-width:440px){
+ .reader{padding-inline:12px}
+ .reader .rd-body .recap{padding:10px 4px}
+ .reader .rd-body .recap .eyebrow{padding-inline:7px}
+ .reader .rd-body .md blockquote{padding-inline:9px}
+ .reader .rd-body .md .math-block{padding-inline:4px}
+ .reader .rd-body .recap-b blockquote{padding-inline:5px}
+}
 .rd-sub{font:700 calc(17.5px * var(--fs))/1.45 var(--font-ui); margin:0 0 14px}
 .rd-check .cb-q{font-size:calc(19px * var(--fs)); margin:10px 0 18px}
 .reader{padding-bottom:22px}

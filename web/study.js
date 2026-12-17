@@ -121,7 +121,7 @@ function showUnit(id,first=false,last=false){
     Object.assign(sv.reader,{i:places[id].i,whole:false,toc:false,revealed:false,typed:''});
   if(first)journey.reset(id);
   if(first||last)Object.assign(sv.reader,{i:last?readChunks(sv).length-1:0,whole:false,toc:false,revealed:false,typed:''});
-  const m=document.getElementById('main');m.className='view-study';
+  const m=document.getElementById('main');m.className='view-study';m.dataset.unit=id;
   m.innerHTML=studyView();
   m.querySelectorAll('.study-top').forEach(n=>n.remove());
   studyTools.nav('lesson');
