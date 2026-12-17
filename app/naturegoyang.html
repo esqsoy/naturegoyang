@@ -3080,7 +3080,7 @@ const exampleNames={length:'길이',units:'단위 환산',cube:'겉넓이와 부
 function openingKey(sv){
   const R=sv.reader;
   if(!R||R.whole||R.toc)return '';
-  if((inlineScenes[sv.id]||sv.id==='f-measure')&&sv.lesson?.md){
+  if((inlineScenes[sv.id]||sv.id==='f-measure'||sv.id==='f-method')&&sv.lesson?.md){
     const c=readChunks(sv)[R.i];
     return c?.type==='scene'?c.key:'';
   }
@@ -3108,8 +3108,8 @@ function mountExamples(){
     length:'친구도 자를 꺼내서 5 cm 길이의 선을 그었어. 그런데 친구가 센 칸 수는 우리와 달랐대. 어떻게 된 걸까?',
     units:'5 cm를 50 mm로 고쳐 적는 일과 더 촘촘한 자로 다시 재는 일은 어떻게 다를까?',
     cube:'한 변은 cm, 한 면의 넓이는 cm², 블록의 부피는 cm³로 썼지. 이제 길이의 단위 하나에서 어떻게 다른 단위들이 생기는지 살펴보자.',
-    research:'사진에 찍힌 사실과 사진 사이에 일어났으리라 추측한 일을 구별했지. 그럼 각설탕이 먼저 녹는 걸 봤을 때, 왜 먼저 녹았는지도 곧바로 알 수 있을까?',
-    sugar:'두 컵에서 딱 한 가지 조건만 바꿨어. 이제 어떤 결과가 나와야 우리 짐작에 힘이 실릴지 미리 적어 보자.',
+    research:'가운데 사진을 보고 처음 답을 두 개 다 고쳤어? 그대로 둔 값이 있다면 그 까닭을 말해 봐.',
+    sugar:'두 컵으로 어떤 차이를 살필 수 있었어? 컵을 하나 더 놓으면 온도의 영향과 조각 수의 영향을 어떻게 나눠 볼 수 있을까?',
     motion:'이제 구슬의 위치를 시간에 따라 그래프로 그려 보자. 구슬이 돌아선 순간은 그래프에 어떻게 나타날까?',
     averages:'이제 평균 하나만 관찰한 상황으로 돌아가 보자. 그 값이 예상보다 1초 길다면 얼마나 뜻밖의 일일까?',
     cone:'물은 가로로 잘라 쌓아 봤어. 컵에 쓸 종이의 넓이를 구할 때도 띠의 폭을 수직으로 재면 될까?',
@@ -3252,6 +3252,17 @@ function readChunks(sv){
   const scene=key=>({type:'scene',key,sec:exampleNames[key],sub:'',grp:'scene|'+key,body:key});
   const opening=(examplesByUnit[sv.id]||[]).map(scene);
   const body=withBooks(sv.id,chunkLesson(sv.lesson.md));
+  if(sv.id==='f-method'){
+    // 첫 관찰과 첫 추론을 구별한 뒤 구슬을 보고, 두 번째 점검 뒤에는 비교 조건을 직접 정한다.
+    const of=objOfChunk(body);
+    const checks=body.flatMap((c,i)=>of(c)===1&&c.type==='check'?[i]:[]);
+    const design=body.findIndex(c=>of(c)===2);
+    if(checks.length>=2&&design>checks[1]){
+      body.splice(design,0,scene('sugar'));
+      body.splice(checks[0]+1,0,scene('research'));
+      return body;
+    }
+  }
   if(sv.id==='f-measure'&&body[0]?.sec==='핵심 질문'){
     // 쪽지 다음에 두 자를, 부피를 재기 직전에 블록을 만난다. 옛 원고에는 기존 순서를 쓴다.
     const volume=body.findIndex(c=>c.body?.startsWith('#### 한 줄에 열 개면 한 통에는 몇 개일까?'));

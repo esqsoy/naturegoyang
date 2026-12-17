@@ -19,9 +19,9 @@
   ],
   "f-method": [
     ["“The sugar cube in warm water dissolved first.”", "“따뜻한 물에서 각설탕이 먼저 녹았다.”"],
-    ["That statement describes what we saw.", "이 말에는 우리가 본 일이 담겨 있다."],
-    ["“The sugar cube dissolved first because the water was warm.”", "“물이 따뜻해서 먼저 녹았다.”"],
-    ["What else would we need to know to support the second statement?", "두 번째 문장을 뒷받침하려면 무엇을 더 알아야 할까?"]
+    ["“The sugar cube dissolved first because the water was warm.”", "“물이 따뜻해서 각설탕이 먼저 녹았다.”"],
+    ["What more are we claiming when we change “in warm water” to “because the water was warm”?", "‘따뜻한 물에서’를 ‘물이 따뜻해서’로 바꾸면 무엇을 더 안다고 말하는 셈일까?"],
+    ["How much could you tell just by watching the two cups?", "두 컵을 지켜본 사람이 어디까지 말할 수 있을지 생각해 보자."]
   ],
   "f-ratio": [
     ["If you walk twice as long at the same speed, you cover twice the distance.", "같은 속력으로 걷는 시간을 두 배로 늘리면 걷는 거리도 두 배가 된다."],

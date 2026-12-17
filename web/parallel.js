@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-method':['White grains are visible only in the cold water. Can we tell from this picture whether anyone used a spoon?', 'Both temperature and stirring differed. It’s hard to tell how much each mattered.', 'Change only the temperature and repeat the comparison. A consistent difference would support the temperature explanation.'],
     'f-measure':['The same number can stand for different lengths if the units differ.', 'The rod stays the same length. Both readings describe that length.', 'The last recorded digit is in a different place. We cannot tell which measurement is closer to the true length.'],
     'f-algebra/유리수를 소수로 나타내면':["Each bar has ten parts. Two bars and seven extra parts make 2.7.", "Each small square is one hundredth. Two rows and five squares make 25 hundredths."],
     'f-algebra/순환소수를 분수로 고치기':["Call the number x. The pair 14 in green repeats forever.", "Multiplying by 100 leaves all the digits after the decimal point unchanged.", "Taking one copy of x away from 100 copies leaves 99 copies. Divide both sides by 99."],
@@ -82,7 +83,7 @@ const parallelReader=(()=>{
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(c.sec==='원리'&&parallelBody[sv.id]){
       // A repeated sentence in a later chapter must not switch on partial translation.
-      const lastCheck=sv.id==='f-algebra'?4:1;
+      const lastCheck=({'f-algebra':4,'f-method':2})[sv.id]??1;
       const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
       if(passed>=lastCheck)return;
       // Translate only paragraphs already on screen, so answers stay hidden until revealed.
@@ -133,7 +134,7 @@ const parallelReader=(()=>{
           const en=el('p','parallel-en'),ko=el('p','parallel-ko');
           en.lang='en';en.innerHTML=inline(english.replace(/(\d) (°C|cm|mm|kJ|g)\b/g,'$1\u00a0$2'));
           for(const ref of en.querySelectorAll('.xref.xnum'))ref.textContent='Unit '+NODE[ref.dataset.id].no;
-          ko.lang='ko';ko.innerHTML=inline(korean.replace(/(\d) (cm|mm)/g,'$1\u00a0$2'));
+          ko.lang='ko';ko.innerHTML=inline(korean.replace(/(\d) (°C|cm|mm)/g,'$1\u00a0$2'));
           row.append(en);
           if(mode==='both')row.append(ko);
           else{

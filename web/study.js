@@ -179,6 +179,8 @@ function jumpToScene(){
   const i=figure?chunks.findIndex(c=>c.type==='text'&&c.body?.trim().split('\n')[0]==='#### '+figure.slice(id.length+1))
     :id===key?0:chunks.findIndex(c=>c.type==='scene'?c.key===key:c.body?.includes(photo));
   if(i<0)return false;
+  // 같은 탭의 새 수업 링크 위에 이전 단원의 문제 창이 남지 않게 한다.
+  document.querySelector('#tools-pane[open]')?.close();
   if(previews.has(id))Object.assign(previews.get(id).reader,{i,toc:false,whole:false,typed:'',revealed:false});
   journey.reset(id);
   studyRecords.set('p/'+id,i);places[id]={i};showUnit(id);
