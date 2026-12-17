@@ -16,6 +16,11 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
    await click('.course-open');assert.equal(await l('.catalog button').count(),126);
    assert.equal(await l('.catalog button:enabled').count(),116);await fits();
    await l('.find-unit').fill('측정과 단위');await click('.catalog button');
+   await l('.see[data-visual="f-measure"]').waitFor();
+   for(const move of ['figure','figure','read','prose']){
+     assert.equal(await l('.rd-next').getAttribute('data-move'),move);
+     await click('.rd-next');
+   }
    await l('#rulelab').waitFor();
    await use('cards');await click('#reveal-form button');await click('[data-g="1"]');
    const answer=await l('.copy-key').innerText();

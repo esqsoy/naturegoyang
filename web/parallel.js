@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-measure':['The same number can stand for different lengths if the units differ.', 'The rod stays the same length. Both readings describe that length.', 'The last recorded digit is in a different place. We cannot tell which measurement is closer to the true length.'],
     'f-algebra/유리수를 소수로 나타내면':["Each bar has ten parts. Two bars and seven extra parts make 2.7.", "Each small square is one hundredth. Two rows and five squares make 25 hundredths."],
     'f-algebra/순환소수를 분수로 고치기':["Call the number x. The pair 14 in green repeats forever.", "Multiplying by 100 leaves all the digits after the decimal point unchanged.", "Taking one copy of x away from 100 copies leaves 99 copies. Divide both sides by 99."],
     'f-algebra/교환 법칙과 결합 법칙':["25 and 4 make 100 when multiplied. For now, 7 is between them.", "The product stays the same. Now 25 and 4 are neighbors.", "Either grouping gives the same product. This is the associative law."],
@@ -39,7 +40,7 @@ const parallelReader=(()=>{
     'f-deriv':['How far did the car travel between 1 second and 2 seconds?','What is the slope of the line through the two points?','Keep the start at 1 second and move the end back to 1.5 seconds.','What happens as the end of the interval approaches 1 second?'],
     'f-chain':['How far did the balloon rise in one minute?','Suppose the temperature drops by 6.5 °C for every kilometer of altitude gained.','How much does the temperature change as the balloon rises three divisions?'],
     'f-algebra':['Each of seven boxes holds 102 pencils. Look inside one box.','Take one bundle out of each box. How many pencils are left in all?','Two pencils remain in each box. Count all the yellow pencils.','Do the pencils we took out and the ones left inside add up to the original total?'],
-    'f-measure':['The note says “length 5.” Which rod would you make?','Your friend says 5 cm. Where does the rod end on the millimeter scale?','How do the readings 5.0 cm and 5.00 cm differ?'],
+    'f-measure':['Your friend reads “length 5.” Which rod should they make?','You meant 5 cm. Where does the rod end on the millimeter scale?','How do the readings 5.0 cm and 5.00 cm differ?'],
     'f-method':['We dropped the sugar cubes in at the same time. What do you see in each cup?','What if we stirred only the warm water?','What should we hold constant to test the effect of temperature?'],
     'p-rotation':['Look down at a skater spinning with arms extended. How far are the hands from the axis of rotation?','How far does the skater turn in the same time with arms pulled in? Compare the orange arcs.','Rotational kinetic energy rose from 6 J to 15 J. Who did the work?'],
     'f-techn':['Slice the green region into thin vertical strips. What is the height of each strip?','Slice the other region horizontally. How far is it from the left edge to the curve?','Subtract the orange area from the area of the rectangle. How much is left?'],
@@ -132,7 +133,7 @@ const parallelReader=(()=>{
           const en=el('p','parallel-en'),ko=el('p','parallel-ko');
           en.lang='en';en.innerHTML=inline(english.replace(/(\d) (°C|cm|mm|kJ|g)\b/g,'$1\u00a0$2'));
           for(const ref of en.querySelectorAll('.xref.xnum'))ref.textContent='Unit '+NODE[ref.dataset.id].no;
-          ko.lang='ko';ko.innerHTML=inline(korean);
+          ko.lang='ko';ko.innerHTML=inline(korean.replace(/(\d) (cm|mm)/g,'$1\u00a0$2'));
           row.append(en);
           if(mode==='both')row.append(ko);
           else{

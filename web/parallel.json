@@ -10,12 +10,12 @@
     ["Where does the 7 appear in each calculation?", "두 방법을 식으로 쓰면 상자가 일곱 개라는 사실은 어디에 드러날까?"]
   ],
   "f-measure": [
-    ["A friend sends you a note that says only “length 5.”", "친구가 보낸 쪽지에는 “길이 5”라고만 적혀 있다."],
-    ["Is that enough information to make a rod of the same length?", "이대로 같은 길이의 막대를 만들 수 있을까?"],
-    ["If the note says 5 cm, you have some idea of the length.", "5 cm라고 알려 주면 길이를 짐작할 수 있다."],
-    ["What about 5.0 cm and 5.00 cm?", "그런데 5.0 cm와 5.00 cm는 어떨까?"],
-    ["Both numbers represent the same length, but the last digit read from the scale is in a different decimal place.", "두 수가 나타내는 길이는 같아도 잰 사람이 어느 자리까지 읽었는지는 다르다."],
-    ["When you read a measurement, look at both the unit and the last digit.", "측정값을 읽을 때는 단위와 마지막 숫자를 함께 보자."]
+    ["You have a rod the same length as a colored pencil. You ask a friend to make another rod just as long.", "색연필 한 자루와 길이가 같은 막대가 있다. 친구에게 길이가 똑같은 막대를 하나 더 만들어 달라고 했다."],
+    ["You send a note saying “length 5.” Your friend calls.", "쪽지에 “길이 5”라고 써 보냈더니 친구에게서 전화가 왔다."],
+    ["“Five millimeters or five centimeters?”", "“5 mm야, 5 cm야?”"],
+    ["A 5 cm rod is ten times as long as a 5 mm rod.", "5 cm짜리 막대는 5 mm짜리 막대의 열 배 길이다."],
+    ["Before you rewrite the note, measure the rod again.", "쪽지를 고쳐 쓰기 전에 막대를 다시 재 보자."],
+    ["But the zero mark on your ruler has worn off.", "그런데 자에서 눈금 0이 지워졌다."]
   ],
   "f-method": [
     ["“The sugar cube in warm water dissolved first.”", "“따뜻한 물에서 각설탕이 먼저 녹았다.”"],

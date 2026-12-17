@@ -189,7 +189,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,321);assert.equal(summary.body,254);
+   assert.equal(summary.pairs,321);assert.equal(summary.body,264);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,582);assert(summary.graphs>=188);
    await p.close();
   }
