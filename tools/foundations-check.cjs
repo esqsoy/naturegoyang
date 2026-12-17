@@ -1,4 +1,4 @@
-// 1~7번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
+// 1~8번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith('/'));
@@ -11,7 +11,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.goto(base+'study.html?lang=ko#f-algebra');
    await p.locator('.rd-next').waitFor();
    const result=await p.evaluate(()=>{
-    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig'];
+    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector'];
     const pages=[],states=new Set(),moves={},reviews=[],answers=new Map();
     const text=n=>n.innerText.replace(/\s/g,'');
     for(let i=0;i<1000;i++){
@@ -42,7 +42,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        reviews.push(from);
       }
      }
-     if(id==='f-trig'&&kind==='arrived')break;
+     if(id==='f-vector'&&kind==='arrived')break;
      check(!next.disabled,'조기 종료');next.click();
     }
     const expected=ids.flatMap(id=>readChunks(previews.get(id)).map((_,i)=>id+'/'+i));
@@ -50,9 +50,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:pages.length,states:states.size,moves,reviews};
    });
    console.log(width,JSON.stringify(result));
-   assert.equal(result.pages,531);
-   assert.deepEqual(result.moves,{figure:41,passage:24,page:405,check:91,checked:91,question:7,arrived:7,review:4,recalled:4});
-   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio']);
+   assert.equal(result.pages,591);
+   assert.deepEqual(result.moves,{figure:44,passage:25,page:451,check:102,checked:102,question:8,arrived:8,review:5,recalled:5});
+   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func']);
    assert.deepEqual(errors,[]);await p.close();
   }
  }finally{await browser.close()}

@@ -11,11 +11,11 @@ body{margin:0}
 .rd-body{min-width:0;overflow-wrap:anywhere}
 /* 좁은 화면에서 삼각형의 변과 각 이름이 함께 축소되지 않게 한다. */
 @media(max-width:720px){
- .view-study[data-unit="f-trig"] .g-svg .g-lb{font-size:21px}
+ .view-study:is([data-unit="f-trig"],[data-unit="f-vector"]) .g-svg .g-lb{font-size:21px}
  .view-study[data-unit="f-trig"] .g-svg .g-pt{r:6px}
 }
 @media(max-width:360px){
- .view-study[data-unit="f-trig"] .g-svg .g-lb{font-size:25px}
+ .view-study:is([data-unit="f-trig"],[data-unit="f-vector"]) .g-svg .g-lb{font-size:25px}
 }
 .reader .rd-body .md p:not([lang]):not(.eyebrow){word-break:keep-all;text-align:left;text-wrap:pretty}
 .reader .preview{padding:2px 14px}

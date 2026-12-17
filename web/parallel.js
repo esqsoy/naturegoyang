@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-vector':["Right is east. The yellow dot shows your position.", "You walked 6 km but returned to school, so you are 0 km from the start.", "You walked 3 km east and 3 km north. Picture these legs as the sides of a right triangle.", "Turning north gives a straight-line distance of \u221a(3\u00b2 + 3\u00b2) = 3\u221a2 km. As you turn the second leg toward the west, the dot moves closer to school. You still walk 6 km."],
     'f-trig':['The 2 m runs along the slope. Measure the height straight down from the tip to the floor.', 'Both ramps rise at 30°. The full 4 m includes the part that overlaps the shorter ramp.', 'The shorter ramp rises 1 m and the longer one rises 2 m. Doubling the ramp length doubles the rise.', 'Both 1 ÷ 2 and 2 ÷ 4 give 1/2. At 30° the rise is half the ramp length.'],
     'f-sci':['Move the circle one step to the right. The length increases tenfold. What happens if you move back one step?', 'It takes ten steps to raise the exponent from −10 to 0. At exponent 0 the length is 1 m.', 'From 1 m, go another 21 steps. That makes 31 steps in all. How many marks are there if we count both ends?'],
     'f-func':['Multiplying 3 by itself gives 9. Does 9 tell you which number you started with?', 'The product of two negative numbers is positive too. The result 9 can’t tell us whether the input was 3 or −3.', 'Only 3 is allowed as the starting number here. The square of −3 is still 9.'],
@@ -33,7 +34,7 @@ const parallelReader=(()=>{
     'f-func':['What do you get when you square 3?','Check whether the lower arrow also leads to 9.','Which of the two arrows should we keep?'],
     'f-sci':['First, find the mark labeled 1 m.','How many steps take us from the diameter of an atom to 1 m?','How many more steps take us from 1 m to the diameter of the galaxy?'],
     'f-trig':['A 2 m ramp rises at 30°. Is it also 2 m high?','What if the 4 m ramp starts at the same point?','Measure straight down from each endpoint to the floor. What do you find?','What stays the same when we divide the height by the length of the ramp?'],
-    'f-vector':['You walk 3 km east from school. Where are you now?','What if you walk 3 km west from here?','What if you walk north for 3 km after walking east for 3 km?','How far is it from school to your destination in a straight line?'],
+    'f-vector':["Which way is east on this map?", "You retraced your steps. Where are you now?", "This time you turned north. How far are you from school?", "As the second leg swings from north toward west, which distance decreases?"],
     'c-matter':['Do these two clear liquids have the same composition?','What remains when all the water evaporates?','What happens to the molecules when water turns into vapor?','If both water molecules break down, what happens to the atoms?'],
     'f-logic':['Which case breaks the rule?','The game was canceled. Can we conclude that it rained?','If the game went ahead and the rule was followed, what do we know about the weather?'],
     'f-proof':['If we pair up the dots, how many are left over in each group?','Pair up the two remaining dots in the middle.','Does the argument still work for negative odd numbers?'],
@@ -100,7 +101,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-func','f-sci','f-trig'].includes(sv.id);
+      const complete=['f-func','f-sci','f-trig','f-vector'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
@@ -108,8 +109,12 @@ const parallelReader=(()=>{
         const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
         if(passed>=lastCheck)return;
       }
+      // Keep the language disclosure outside the video link.
+      if(sv.id==='f-vector')for(const why of body.querySelectorAll('.g-link a .g-lk-w')){
+        why.closest('.g-link').after(why);
+      }
       const rows=indexFor(sv.id);
-      const selector='.md p,figure.graph figcaption'+(complete?',.md li:not(.mis),.md .mis-x,.md .mis-o':'');
+      const selector='.md p,figure.graph figcaption'+(complete?',.g-lk-w,.md li:not(.mis),.md .mis-x,.md .mis-o':'');
       for(const node of body.querySelectorAll(selector)){
         if(node.closest('.see'))continue;
         const badge=node.querySelector(':scope > .mis-k');
