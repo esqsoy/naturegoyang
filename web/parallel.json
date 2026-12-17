@@ -23,6 +23,87 @@
     ["“The sugar cube dissolved first because the water was warm.”", "“물이 따뜻해서 먼저 녹았다.”"],
     ["What else would we need to know to support the second statement?", "두 번째 문장을 뒷받침하려면 무엇을 더 알아야 할까?"]
   ],
+  "f-ratio": [
+    ["If you walk twice as long at the same speed, you cover twice the distance.", "같은 속력으로 걷는 시간을 두 배로 늘리면 걷는 거리도 두 배가 된다."],
+    ["If you double the side length of a square tile, does it cover twice the floor area?", "정사각형 타일의 한 변을 두 배로 늘리면 바닥을 덮는 넓이도 두 배가 될까?"]
+  ],
+  "f-func": [
+    ["Choose a number and square it. You get a single answer.", "수를 하나 정해 제곱하면 답은 하나다."],
+    ["Now suppose all you know is that the square was 9. Can you recover the original number?", "거꾸로 제곱한 값이 9였다고 알려 주면 처음의 수를 알아낼 수 있을까?"],
+    ["What if you were allowed to choose only positive numbers?", "처음부터 양수만 고르기로 했다면 답이 달라질까?"]
+  ],
+  "f-sci": [
+    ["An atom is about $10^{-10}$ m across. Our galaxy is about $10^{21}$ m across.", "원자의 지름은 약 $10^{-10}$ m, 우리 은하의 지름은 약 $10^{21}$ m다."],
+    ["Imagine a scale on which each step represents a tenfold increase in length.", "자를 하나 그려서 한 칸을 갈 때마다 길이가 열 배씩 커지게 해 보자."],
+    ["How many steps would take you from the diameter of an atom to the diameter of our galaxy?", "원자에서 출발하면 몇 칸 만에 은하에 닿을까?"]
+  ],
+  "f-trig": [
+    ["Two ramps make the same angle of 30° with the horizontal.", "수평인 바닥과 30°를 이루는 경사로가 두 개 있다."],
+    ["Measured along the slope, one ramp is 2 m long and the other is 4 m long.", "하나는 비탈을 따라 잰 길이가 2 m이고 다른 하나는 4 m다."],
+    ["Do the ramps reach the same height above the floor?", "두 경사로의 끝은 바닥에서 같은 높이에 있을까?"],
+    ["What do the two ramps have in common?", "두 경사로에서 같은 것은 무엇일까?"]
+  ],
+  "f-vector": [
+    ["You walk 3 km east from school.", "학교에서 동쪽으로 3 km를 걸었다."],
+    ["Compare two routes from there. On one, you walk 3 km west. On the other, you walk 3 km north.", "여기서 서쪽으로 3 km를 걷는 경우와 북쪽으로 3 km를 걷는 경우를 비교해 보자."],
+    ["Either way, you walk a total of 6 km.", "걸은 거리는 모두 6 km다."],
+    ["How far from school do you end up?", "학교에서 얼마나 멀어졌을까?"]
+  ],
+  "c-matter": [
+    ["When the water in seawater evaporates, salt and other substances remain.", "바닷물에서 물을 증발시키면 소금을 비롯한 여러 물질이 남는다."],
+    ["When pure water evaporates, it turns into water vapor.", "순수한 물을 증발시키면 수증기가 된다."],
+    ["Is obtaining hydrogen and oxygen from water the same kind of process as separating water from seawater?", "그렇다면 물에서 수소와 산소를 얻는 일도 바닷물에서 물을 분리하는 일과 같을까?"]
+  ],
+  "f-logic": [
+    ["“If it rains, the game will be canceled.” The rule was followed, and the game was canceled.", "“비가 오면 경기를 취소한다.” 이 규칙을 지켰고 경기가 취소됐다."],
+    ["Can we conclude that it rained?", "그렇다면 비가 왔다고 단정할 수 있을까?"],
+    ["Conversely, if the game went ahead, can we conclude that it did not rain?", "거꾸로 경기를 열었다면 비가 오지 않았다고 말할 수 있을까?"],
+    ["For each argument, ask whether the conclusion could be false even if all the premises were true.", "두 추론에서 출발한 말이 모두 참인데도 결론이 거짓일 수 있는지 따져 보자."]
+  ],
+  "f-proof": [
+    ["We know that $3+5=8$ and $7+11=18$.", "$3+5=8$이고 $7+11=18$이다."],
+    ["Is the sum of two odd integers always even?", "홀수 둘을 더하면 이렇게 늘 짝수가 될까?"],
+    ["To cover every case, including negative odd integers, we need a reason that works for any pair.", "음의 홀수까지 빠짐없이 확인하려면 어떤 수를 골라도 통하는 이유를 찾아야 한다."]
+  ],
+  "b-life": [
+    ["A fire grows and spreads before our eyes.", "불은 눈앞에서 커지고 번진다."],
+    ["A dry seed can look unchanged for months.", "반면 말라 있는 씨앗은 몇 달을 두어도 겉모습이 그대로다."],
+    ["What would you look for to decide which is alive, a fire or a seed capable of germinating?", "무엇을 살펴야 불과 싹틀 수 있는 씨앗 중 어느 쪽이 살아 있는지 판단할 수 있을까?"]
+  ],
+  "f-set": [
+    ["A real number was squared, and the result was 4.", "어떤 실수를 제곱했더니 4가 나왔다."],
+    ["Was the original number 2 or $-2$?", "처음 수는 2였을까, $-2$였을까?"],
+    ["Can we recover a unique input for each output while keeping the formula $f(x)=x^2$ we saw earlier?", "[[f-func|#]]에서 다룬 함수 $f(x)=x^2$의 식을 그대로 두고도 거꾸로 원래 수를 하나씩 찾게 할 수 있을까?"],
+    ["Let’s list the numbers we allow as inputs and the numbers we allow as outputs.", "입력으로 받는 수와 출력으로 허용하는 수를 각각 모아 보자."]
+  ],
+  "f-induct": [
+    ["We have $1+2+3+4=10$ and $1+2+3+4+5=15$.", "$1+2+3+4=10$이고 $1+2+3+4+5=15$다."],
+    ["These sums are half of $4\\times5$ and half of $5\\times6$, respectively.", "두 합은 각각 $4\\times5$와 $5\\times6$의 절반이다."],
+    ["Is the sum of the integers from 1 through $n$ always half of $n(n+1)$?", "1부터 $n$까지 더하면 언제나 $n(n+1)$의 절반이 될까?"],
+    ["Let’s see how the sum changes when we add the next integer.", "수를 하나 더할 때 합이 어떻게 바뀌는지 살펴보자."]
+  ],
+  "f-limit": [
+    ["A ball has been rolling down a slope for 3 seconds.", "비탈을 구르는 공이 출발한 지 3초가 됐다."],
+    ["Its average speed over the next 0.1 seconds is 12.2 m/s. Over just the first 0.01 seconds of that interval, it is 12.02 m/s.", "그때부터 0.1초 동안의 평균 빠르기는 12.2 m/s, 0.01초 동안은 12.02 m/s였다."],
+    ["By shortening the interval, can we make the average speed as close to 12 m/s as we wish?", "시간 간격을 더 줄이면 평균 빠르기가 12 m/s에 원하는 만큼 가까워질까?"],
+    ["Let’s check our guess from these two readings against the formula for the distance traveled.", "기록 두 개로 짐작한 값을 공이 간 거리의 식으로 확인해 보자."]
+  ],
+  "e-sphere": [
+    ["Mount Pinatubo erupted in the Philippines in June 1991.", "1991년 6월 필리핀 피나투보 화산이 분화했다."],
+    ["Ash covered nearby rivers and rice fields. The following year, the global average temperature fell by about 0.5 °C.", "근처에서는 화산재가 강과 논을 덮었고, 이듬해에는 지구 평균 기온이 약 0.5 °C 내려갔다."],
+    ["How could one eruption reshape a nearby riverbed and also affect temperatures far away?", "한 화산의 분화가 어떻게 가까운 강바닥도 바꾸고 멀리 떨어진 곳의 기온에도 영향을 미쳤을까?"]
+  ],
+  "f-deriv": [
+    ["A car moves along a straight road. Its position in meters after $t$ seconds is $s=t^3$.", "직선을 따라 움직이는 차의 위치가 출발 후 $t$초에 $s=t^3$ m라고 하자."],
+    ["Between 1 second and 2 seconds, it travels 7 m.", "1초와 2초 사이에는 7 m를 갔다."],
+    ["Was its speed exactly 7 m/s at the instant the clock read 1 second?", "출발한 지 꼭 1초가 되는 순간에도 차의 속력은 7 m/s였을까?"],
+    ["As we did when studying limits, let’s bring the two instants closer together.", "[[f-limit|#]]에서처럼 두 시각의 간격을 좁혀 보자."]
+  ],
+  "f-chain": [
+    ["A weather balloon rises 0.3 km every minute.", "기상 관측 기구가 1분에 0.3 km씩 올라간다."],
+    ["If the temperature drops by 6.5 °C for every kilometer of altitude gained, how much does the temperature around the balloon change in a minute?", "높이가 1 km 늘 때마다 기온이 6.5 ℃씩 내려간다면 기구 주변의 기온은 1분에 얼마나 변할까?"],
+    ["What if the ascent rate or the temperature change per kilometer varies? How can we find the rate of change at a particular instant?", "기구가 오르는 빠르기나 높이에 따른 기온 변화가 일정하지 않다면 한순간의 변화율은 어떻게 구할까?"]
+  ],
   "p-rotation": [
     ["A figure skater spins faster as she pulls her arms in.", "얼음 위에서 돌던 스케이터가 팔을 오므리자 더 빨리 돈다."],
     ["Why does she speed up even when nothing outside her body gives her an extra twist?", "밖에서 돌려 주는 힘이 없어도 왜 빨라질까?"],
@@ -63,5 +144,53 @@
     ["A solid block of iron with a mass of 50,000 metric tons sinks in seawater.", "철 5만 톤을 한 덩어리로 뭉쳐 바다에 넣으면 가라앉는다."],
     ["How can the same amount of iron float when it is shaped into a hollow ship?", "같은 철로 속이 빈 배를 만들면 어떻게 물에 뜰 수 있을까?"],
     ["What is the mass of the seawater displaced by the floating ship?", "배가 떠 있을 때 밀어낸 바닷물의 질량은 얼마일까?"]
+  ],
+  "c-gas": [
+    ["You take a sealed bag of chips containing 0.500 L of air from sea level up a mountain.", "바닷가에서 공기 0.500 L가 든 과자 봉지를 들고 산에 올랐다."],
+    ["The atmospheric pressure drops from 1.00 atm to 0.800 atm, and the temperature drops from 27 °C to 7 °C.", "기압은 1.00 atm에서 0.800 atm으로 낮아지고 기온도 27 °C에서 7 °C로 떨어졌다."],
+    ["If no air escapes and the bag can expand freely, will it swell or shrink?", "공기가 새지 않고 봉지가 자유롭게 늘어난다면 부풀까, 오그라들까?"]
+  ],
+  "f-polar": [
+    ["A small light is mounted 10 m from the center of a Ferris wheel.", "관람차의 중심에서 10 m 떨어진 곳에 작은 등이 달려 있다."],
+    ["Viewed from the front, the light starts at the rightmost point and moves counterclockwise at constant speed.", "정면에서 보니 불빛이 맨 오른쪽에서 출발해 반시계 방향으로 일정한 속력으로 돈다."],
+    ["One revolution takes a minute.", "한 바퀴 도는 데 1분이 걸린다."],
+    ["The light traces a circle.", "불빛이 지나간 자리에 원 하나가 남았다."],
+    ["From the circle alone, could you tell where the light was 10 seconds after it started and which way it was moving?", "이 원만 보고도 출발한 지 10초 뒤에 불빛이 어디에 있었는지, 어느 쪽으로 움직였는지 알 수 있을까?"]
+  ],
+  "p-thermo": [
+    ["Place some ice at 0 °C in a room at 20 °C.", "20 °C인 방 안에 0 °C인 얼음을 놓았다."],
+    ["Heat flows from the room to the ice, and the ice melts.", "방에서 얼음으로 열이 옮겨 가면 얼음이 녹는다."],
+    ["If the same amount of heat flowed in reverse, the total energy would be unchanged. Why doesn’t that happen spontaneously?", "반대로 얼음에서 방으로 같은 양의 열이 옮겨 가도 에너지 총량은 같을 텐데, 왜 그런 일은 저절로 일어나지 않을까?"]
+  ],
+  "c-thermochem": [
+    ["As ammonium nitrate dissolves in water inside a cold pack, the pack absorbs heat from your hand.", "질산 암모늄이 물에 녹는 냉각 팩은 손에서 열을 빼앗는다."],
+    ["Ice in a warm room also absorbs heat as it melts.", "얼음도 따뜻한 방에서 열을 흡수하며 녹는다."],
+    ["Besides the amount of heat absorbed, what must we know to decide whether a change can occur spontaneously?", "열을 받아야 하는 변화가 저절로 일어날 수 있는지 판단하려면 열량 외에 무엇을 알아야 할까?"]
+  ],
+  "f-conic": [
+    ["Place two pins 6 cm apart on a sheet of paper. Tie one end of a 10 cm string to each pin.", "종이에 핀 두 개를 6 cm 떨어뜨려 꽂고 길이 10 cm인 실의 양 끝을 핀에 하나씩 묶는다."],
+    ["What shape does the tip of a pencil trace as you move it while keeping the string taut?", "연필 끝으로 실을 팽팽하게 당긴 채 움직이면 어떤 모양이 그려질까?"],
+    ["Imagine the Sun at the pin on the right.", "오른쪽 핀을 태양의 자리라고 생각해 보자."],
+    ["How close does the pencil come to that pin, and how far away does it get?", "연필이 그 핀에 가장 가까울 때와 가장 멀 때의 거리는 각각 얼마일까?"]
+  ],
+  "c-shape": [
+    ["A water molecule and a methane molecule have similar masses.", "물과 메테인은 분자의 질량이 비슷하다."],
+    ["Yet at 1 atm, methane boils at −161.5 °C and water at 100 °C.", "그런데 1 atm에서 메테인은 −161.5 °C에 끓고 물은 100 °C에야 끓는다."],
+    ["What attractions must be overcome to turn liquid water into vapor? Why do they make such a difference to the boiling point?", "물을 수증기로 만들 때 어떤 입자 사이의 끌림을 이겨 내야 하기에 차이가 이렇게 클까?"]
+  ],
+  "b-molecule": [
+    ["Both the starch in rice and the cellulose in plant cell walls are long chains of glucose units.", "밥의 녹말도 식물 세포벽의 셀룰로스도 포도당이 길게 이어진 분자다."],
+    ["Why can we digest starch but not cellulose?", "그런데 사람은 왜 녹말은 소화하면서 셀룰로스는 소화하지 못할까?"]
+  ],
+  "f-vfunc": [
+    ["A bicycle travels at 5 m/s on a level road.", "자전거가 평평한 길에서 초속 5 m로 달린다."],
+    ["The road curves to the left, but the speedometer reading stays the same.", "속력계의 눈금은 그대로인데 길이 왼쪽으로 휜다."],
+    ["Is the bicycle accelerating?", "이때도 가속도가 있을까?"],
+    ["At the same speed, is the acceleration greater on a bend of radius 25 m or one of radius 10 m?", "반지름이 25 m인 굽이와 10 m인 굽이에서 어느 쪽의 가속도가 더 클까?"]
+  ],
+  "p-gravity": [
+    ["A puck tied to a string moves in a circle on frictionless ice. Which way will it go if the string breaks?", "마찰 없는 얼음판에서 줄에 매여 원을 그리던 퍽은 줄이 끊어지면 어느 쪽으로 갈까?"],
+    ["What would happen to the Moon in its orbit around Earth if gravity suddenly vanished?", "지구 둘레를 도는 달도 중력이 갑자기 사라지면 어떻게 움직일까?"],
+    ["Ignore all other forces.", "다른 힘은 무시하자."]
   ]
 }

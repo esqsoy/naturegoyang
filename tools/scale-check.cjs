@@ -41,6 +41,6 @@ assert(['localhost','127.0.0.1'].includes(new URL(url).hostname)&&url.endsWith('
    }
    return {charts,states,errors};
   });
-  console.log(JSON.stringify(results));assert(results.charts>=46);assert.deepEqual(results.errors,[]);
+  console.log(JSON.stringify(results));assert(results.charts>=72);assert.deepEqual(results.errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

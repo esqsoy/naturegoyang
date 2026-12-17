@@ -26,7 +26,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.reload();assert.equal(await l('[data-lang=en]').getAttribute('aria-pressed'),'true');
    const summary=await p.evaluate(()=>{
     const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
-    const tally={pairs:0,prompts:0,settings:0,graphs:0,samples:0};
+    const tally={pairs:0,prompts:0,settings:0,graphs:0,samples:0,body:0};
     const check=where=>{
      if(q('code.tex,.katex-error,.g-err')||document.documentElement.scrollWidth>innerWidth+1)throw Error(where+' 수식 또는 너비');
     };
@@ -59,9 +59,32 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(qa('.parallel-ko').some(n=>!n.offsetHeight))throw Error(id+' 번역 열기');
      mode('ko');
      if(q('.rd-body > .md').innerHTML!==original)throw Error(id+' 본문 복원');
-     if(!['f-techn','f-improp','f-ode'].includes(id))continue;
+     if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
+     const seen=new Set();
      for(const [j,c] of cs.entries()){
-      R.i=j;R.revealed=true;paintLesson();check(id+'/'+j);
+      R.i=j;
+      if(parallelBody[id]&&j===cs.findIndex(x=>x.type==='check')){
+       R.revealed=false;paintLesson();mode('both');
+       if(!q('.cb-q .parallel-en')||q('.cb-a')||!q('#chk-form'))throw Error(id+' 풀이 미리 노출');
+       q('#chk-typed').value='test';
+       mode('en');mode('both');
+       if(q('#chk-typed').value!=='test')throw Error(id+' 입력 사라짐');
+       q('#chk-form').requestSubmit();
+       if(!q('.cb-a .parallel-en'))throw Error(id+' 풀이 번역 누락');
+      }else{R.revealed=true;paintLesson()}
+      check(id+'/'+j);
+      if(parallelBody[id]&&c.sec==='원리'&&q('.parallel-mode')){
+       mode('both');check(id+'/'+j);
+       for(const node of qa('[data-pair-index]')){
+        const index=+node.dataset.pairIndex;
+        if(node.querySelectorAll('.parallel-en').length!==parallelBody[id][index].length)throw Error(id+' 문장 수');
+        seen.add(index);
+       }
+       mode('en');
+       if(qa('.parallel-ko').some(n=>n.offsetHeight))throw Error(id+' 본문 번역 가리기');
+       mode('ko');if(q('[data-pair-index]'))throw Error(id+' 본문 복원');
+       mode('both');
+      }
       for(const graph of qa('figure.graph[data-g]')){
        tally.graphs++;
        const verify=()=>{
@@ -78,11 +101,17 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        }
       }
      }
+     if(parallelBody[id]){
+      const missing=parallelBody[id].map((v,i)=>i).filter(i=>!seen.has(i));
+      if(missing.length)throw Error(id+' 본문 누락 '+missing);
+      tally.body+=seen.size;
+     }
     }
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.prompts,28);assert.equal(summary.settings,46);assert(summary.graphs>=24);
+   assert.equal(summary.pairs,128);assert.equal(summary.body,38);
+   assert.equal(summary.prompts,109);assert.equal(summary.settings,266);assert(summary.graphs>=62);
    await p.close();
   }
  }finally{await b.close()}

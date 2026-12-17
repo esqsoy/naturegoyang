@@ -14,7 +14,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
    const fits=async()=>assert(await l('.pane-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await p.goto(base+'study.html');
    await click('.course-open');assert.equal(await l('.catalog button').count(),126);
-   assert.equal(await l('.catalog button:enabled').count(),105);await fits();
+   assert.equal(await l('.catalog button:enabled').count(),108);await fits();
    await l('.find-unit').fill('측정과 단위');await click('.catalog button');
    await l('#rulelab').waitFor();
    await use('cards');await click('#reveal-form button');await click('[data-g="1"]');
