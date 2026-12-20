@@ -55,7 +55,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    });
    console.log(width,JSON.stringify(summary));
    assert.deepEqual(summary.wide,[]);
-   assert.equal(summary.pairs,344);
+   assert.equal(summary.pairs,345);
    await use('quiz');await use('start');
    for(const [ok,answers] of [[false,['0.000179','37001','0.126','9.01','2.51','2.001','6.01','7.01']],
                                [true,['1.8 × 10^(-4)','37,000','1/8','9.00','5 / 2','+2','6개','7']]]){

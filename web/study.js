@@ -101,6 +101,37 @@ function rememberPage(){
 const originalPaint=paintLesson;
 paintLesson=function(){originalPaint();if(UI.study?.reader){rememberPage();enableBack()}};
 finishReading=function(sv){const id=nextUnit(sv.id);if(id)showUnit(id,true)};
+// 스페이스는 고정 하단에 가려진 본문부터 보여 주고, 다 읽으면 ‘다음’을 한 번 누른다.
+// 공통 앱보다 먼저 처리하되 입력 중이거나 다른 조작에 초점이 있으면 원래 동작을 남긴다.
+document.addEventListener('keydown',e=>{
+  if(e.key!==' '||e.defaultPrevented||e.isComposing||e.keyCode===229||
+     e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  if(UI.view!=='study'||UI.study?.step!=='lesson'||UI.study.reader?.toc||
+     UI.study.reader?.whole||document.querySelector('dialog[open]'))return;
+  const next=document.querySelector('.rd-next'),body=document.querySelector('.reader .rd-body');
+  if(!next||!body||!next.getClientRects().length)return;
+  if(e.target!==document.body&&e.target!==document.documentElement&&e.target!==next)return;
+  e.preventDefault();
+  if(e.repeat)return;
+  const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+12;
+  const bottom=Math.min(innerHeight,next.closest('.rd-navbar').getBoundingClientRect().top)-12;
+  const remaining=body.getBoundingClientRect().bottom-bottom;
+  if(remaining>2){
+    // 새 화면 첫 줄을 놓치지 않도록 앞 화면의 끝을 조금 남긴다.
+    const y=scrollY;
+    window.scrollBy({top:(remaining<=bottom-top-10?remaining:Math.max(64,bottom-top-58)),behavior:'instant'});
+    if(scrollY>y)return;
+  }
+  if(!next.disabled){
+    const scene=next.dataset.move==='figure'?body.querySelector('.see'):null;
+    next.click();
+    if(scene?.isConnected)window.scrollBy({top:scene.getBoundingClientRect().top-top,behavior:'instant'});
+  }
+},true);
+// 마우스로 언어·그림을 고른 다음에도 스페이스가 같은 선택을 반복하지 않도록 한다.
+document.addEventListener('click',e=>{
+  if(e.detail>0&&e.target.matches('.parallel-mode button,.see-step,.see-cover')&&e.target===document.activeElement)e.target.blur();
+});
 const originalNext=rdNext;
 rdNext=function(){
   const advance=document.querySelector('.rd-next')?.advance;
@@ -208,6 +239,10 @@ function jumpToScene(){
   journey.reset(id);
   studyRecords.set('p/'+id,i);places[id]={i};showUnit(id);
   history.replaceState(null,'',location.pathname+location.search);
+  if(figure&&document.querySelector('.see-actions[hidden]'))requestAnimationFrame(()=>{
+    const scene=document.querySelector('.see');
+    if(scene?.dataset.visual===figure)scene.scrollIntoView({block:'start',behavior:'instant'});
+  });
   if(studyPages[id].includes(photo))requestAnimationFrame(()=>{
     const target=document.querySelector('.rd-body img[src="img/'+key+'.jpg"]');
     if(target){

@@ -137,6 +137,11 @@
       btn.setAttribute('aria-label',(i+1)+'단계 '+name);
       actions.append(btn);return btn;
     });
+    // 수직선과 수의 포함 관계는 뒤 단계를 미리 나열하지 않고 한 장면씩 읽는다.
+    if(scene.anchor==='natural-numbers'||scene.anchor==='number-line'){
+      actions.hidden=true;
+      title.setAttribute('aria-live','polite');
+    }
     panel.append(meta,actions,question);
     const lead=make('div','see-lead'),parts=[];
     if(intro){
@@ -197,7 +202,7 @@
       if(i<0||i>=steps.length)return;
       const old=state.i;
       state.i=i;draw(old);panel.stages.onmove?.(i);
-      const r=panel.getBoundingClientRect(),y=actions.getBoundingClientRect().top;
+      const r=panel.getBoundingClientRect(),y=(actions.hidden?meta:actions).getBoundingClientRect().top;
       if(r.top<54||r.bottom>innerHeight-54){
         window.scrollBy({top:Math.max(r.top-62,Math.min(y-62,r.bottom-innerHeight+66)),behavior:'instant'});
       }
@@ -228,6 +233,7 @@
         paint(f);return;
       }
       prior=i;
+      if(actions.hidden)title.textContent=scene.steps[i]+' · '+(i+1)+' / '+steps.length;
       steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       passage();
       cover.textContent=hidden?'그림 보기':'그림 가리기';
@@ -254,7 +260,7 @@
         paint(f);
         if(old!==undefined&&old!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.animate?.(figure,old,i);
       }
-      panel.dataset.caption=scene.title+' · '+steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);
+      panel.dataset.caption=scene.title+' · '+scene.steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);
     }
     panel.stages={
       size:steps.length,move,

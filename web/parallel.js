@@ -20,7 +20,7 @@ const parallelReader=(()=>{
     'f-algebra/음수를 곱하면':["The numbers go up by 3. Predict the next two.", "Subtracting 1 on top subtracts −3 on the bottom. Can you explain why with the distributive law?"],
     'f-algebra':['The green packet holds 100 pencils. Two loose pencils lie beside it.','700 counts only the pencils we took out. Look inside the boxes.','Two are left in each box. Seven pairs make 14 pencils.','7 × (100 + 2) = 7 × 100 + 7 × 2. Multiply both 100 and 2 by the number of boxes.'],
     'f-algebra/수직선과 실수':['Each equal step to the right adds 1.','Half a step from 0 toward 1 takes us to 1/2.','From 2, take seven steps of 0.1 to the right to reach 2.7.'],
-    'f-algebra/자연수, 정수, 유리수, 무리수':['The number 2 is a natural number, an integer, a rational number and a real number.','We start counting at 1. Some books include 0 among the natural numbers.','Irrational numbers lie here. The areas tell us nothing about how many numbers each set contains.']
+    'f-algebra/자연수, 정수, 유리수, 무리수':["One, two. The numbers 1 and 2 that you used to count the pencils are natural numbers.", "The 2 stays where it is. Include zero and the negative integers to get all the integers.", "The number 2 is both an integer and a rational number. One half is rational but is not an integer."]
   };
   const asks={
     'f-algebra/유리수를 소수로 나타내면':["One bar stands for 1. How many full bars fit into 2.7?", "Now one square stands for 1. How would you shade 0.25?"],
@@ -30,7 +30,7 @@ const parallelReader=(()=>{
     'f-algebra/뺄셈과 나눗셈':["Where do you land if you go three steps left from 3?", "Divide the six pieces into two equal groups."],
     'f-algebra/음수를 곱하면':["The numbers on top go down by 1 at each step. What happens in the bottom row?", "What comes next if the pattern continues?"],
     'f-algebra/수직선과 실수':['From 0, take one step to the right. Where are you?','Mark the point halfway between 0 and 1.','Divide the interval from 2 to 3 into ten equal parts. Where is 2.7?'],
-    'f-algebra/자연수, 정수, 유리수, 무리수':['Find every box that contains the natural number 2.','Do we include 0 among the natural numbers?','Which real numbers lie outside the set of rational numbers?'],
+    'f-algebra/자연수, 정수, 유리수, 무리수':["Count the pencils left in the box one by one.", "Draw a larger box around the natural numbers.", "Look at the fraction 1/2 outside the box of integers."],
     'f-ratio':['Take the distance you walk in 5 minutes as one unit.','How far will you get if you walk for another 5 minutes at the same speed?','What shape do two tiles make when you place them side by side?','How many more tiles do you need to double the height as well?'],
     'f-func':['What do you get when you square 3?','Check whether the lower arrow also leads to 9.','Which of the two arrows should we keep?'],
     'f-sci':['First, find the mark labeled 1 m.','How many steps take us from the diameter of an atom to 1 m?','How many more steps take us from 1 m to the diameter of the galaxy?'],

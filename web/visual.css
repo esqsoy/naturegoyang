@@ -4,6 +4,8 @@
 .see button{cursor:pointer;font:600 14px/1.4 var(--font-ui);transition:background .15s}
 .see button{border:0;border-radius:9px}
 .see-cover{background:transparent;color:var(--ink-2);padding:10px 2px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.see:has(.see-actions[hidden]){scroll-margin-top:76px}
+.see-actions[hidden]{display:none}
 .see-actions{display:flex;align-items:stretch;gap:3px;background:var(--surface-2);border-radius:11px;padding:3px;margin:3px 0 12px}
 .see-step{flex:1 1 0;min-height:42px;color:var(--ink-2);padding:3px;background:transparent;overflow-wrap:anywhere}
 .see .see-step{transition:none}

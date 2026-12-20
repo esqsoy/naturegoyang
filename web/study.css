@@ -9,6 +9,10 @@ body{margin:0}
 @media(max-width:600px){.study-head .eyebrow{display:none}.ex-content .rd-sub{font-size:18px;text-wrap:pretty}.study-head h1{font-size:21px}.study-head .study-q{font-size:16px}.ex-content .shelf{margin-bottom:10px;min-height:38px}.ex-content #rulelab{margin-block:12px}.topbar-in{padding-block:6px}}
 .rd-top [data-act=rd-whole],.rd-body [data-act=bk-obj],.pv-bk{display:none}
 .rd-body{min-width:0;overflow-wrap:anywhere}
+/* 첫 수의 분류 그림은 작은 화면에서도 기호를 구별할 수 있게 한다. */
+@media(max-width:720px){
+ .view-study[data-unit="f-algebra"] svg[aria-label^="2를 둘러싼"] .g-lb{font-size:23px}
+}
 /* 좁은 화면에서 삼각형의 변과 각 이름이 함께 축소되지 않게 한다. */
 @media(max-width:720px){
  .view-study:is([data-unit="f-trig"],[data-unit="f-vector"]) .g-svg .g-lb{font-size:21px}
