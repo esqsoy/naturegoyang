@@ -14,8 +14,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await l('#rulelab').waitFor();
    await p.goto(base+'study.html?lang=both#f-measure');
    await l('.see[data-visual="f-measure"]').waitFor();
-   for(const step of await l('.see-step').all()){
-    await step.click();
+   const count=await l('.see').evaluate(n=>n.stages.size);
+   for(let stage=0;stage<count;stage++){
+    if(stage)await l('.rd-next').click();
     for(const s of ['.see-note','.see-prompt'])assert(await l(s+' .parallel-question').isVisible(),s);
    }
    const result=await p.evaluate(()=>{

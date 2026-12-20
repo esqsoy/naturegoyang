@@ -1,4 +1,4 @@
-// 실제로 다음만 눌러서 읽은 내용과 원고를 비교한다. 마지막 그림에서 앞뒤로도 움직인다.
+// 다음이나 스페이스로 순서대로 읽은 내용과 원고를 비교한다. 마지막 그림에서 앞뒤로도 움직인다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith('/'));
@@ -9,7 +9,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const p=await b.newPage({viewport:{width,height:810},isMobile:width<980,hasTouch:width<980});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(base+'study.html?lang=ko#f-algebra');
-   const q=s=>p.locator(s),step=()=>q('.see-step[aria-pressed=true]').innerText();
+   const q=s=>p.locator(s),step=()=>q('.see-stage-name').innerText();
    assert.equal(await step(),'처음');
    await q('.rd-next').click();assert.equal(await step(),'꺼내기');
    await q('[data-lang=both]').click();
@@ -20,7 +20,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await q('.rd-next').click();assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    await q('.rd-prev').click();assert.equal(await step(),'전체');
    await q('.rd-prev').click();assert.equal(await step(),'남은 수');
-   await q('.see-step').last().focus();await p.keyboard.press('ArrowRight');
+   await q('.see-cover').focus();await p.keyboard.press('ArrowRight');
    assert.equal(await step(),'전체');
    await p.keyboard.press('ArrowRight');assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    const summary=await p.evaluate(()=>{
@@ -50,7 +50,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       for(let i=0;i<scene.steps.length;i++){
        frames++;
        const at=key+'/'+i;
-       verify(q('.see-step[aria-pressed=true]').innerText===scene.steps[i],at+' 단계');
+       verify(!q('.see-actions,.see-step')&&q('.see-stage-name').innerText===scene.steps[i]&&q('.see-count').innerText.trim()==='· '+(i+1)+' / '+scene.steps.length,at+' 단계');
        verify(q('.rd-next').textContent==='다음'&&!q('.see-go'),at+' 두 갈래');
        if(intro){
         for(const n of lead.querySelector('.md').children){
@@ -75,7 +75,15 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        }
        verify(!q('.katex-error,code.tex,.g-err')&&document.documentElement.scrollWidth<=innerWidth+1,at+' 너비');
        mode('ko');
-       q('.rd-next').click();
+       if(innerWidth===390||innerWidth===1150){
+        // 긴 쪽은 남은 글부터 읽는다. 한 번에 두 단계를 지나쳐도 다음 반복에서 걸린다.
+        for(let k=0;R.i===j&&panel.stages.current===i;k++){
+         verify(k<40,at+' 스페이스 멈춤');
+         const y=scrollY;
+         document.body.dispatchEvent(new KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true}));
+         verify(R.i!==j||panel.stages.current!==i||scrollY>y,at+' 스페이스 진행');
+        }
+       }else q('.rd-next').click();
       }
       verify(found===expected,key+' 원문 '+found.slice(0,42)+' / '+expected.slice(0,42));
       if(intro){
@@ -88,7 +96,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       }
       verify(R.i===j+1,key+' 본문을 다시 넘겨야 함');
       q('.rd-prev').click();
-      verify(q('.see-step:last-child[aria-pressed=true]'),key+' 이전 장 복귀');
+      verify(q('.see').stages.current===scene.steps.length-1,key+' 이전 장 복귀');
      }
     }
     return {stories,frames,paragraphs};

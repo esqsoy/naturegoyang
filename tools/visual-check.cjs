@@ -30,12 +30,11 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
       const panel=q('.see');
       if(!panel||panel.dataset.visual!==key)throw Error(key+' missing');
       if(key===id&&!panel.querySelector('.see-lead .md')?.offsetHeight)bugs.push('본문 가림 '+id);
-      const steps=[...panel.querySelectorAll('.see-step')];
-      for(const [i,step] of steps.entries()){
-       step.click();
+      for(let i=0;i<panel.stages.size;i++){
+       panel.stages.move(i);
        const svg=q('.see-figure svg'),f=ngVisual.scenes.get(key).frame(i);
        if(!(svg?.getAttribute('aria-label')&&q('.see-note').textContent===f.note&&q('.see-prompt').textContent===f.ask))bugs.push(key+' 누락');
-       if(q('.see-step[aria-pressed=true]')!==step||document.documentElement.scrollWidth>innerWidth+1)bugs.push(key+' overflow');
+       if(panel.stages.current!==i||document.documentElement.scrollWidth>innerWidth+1)bugs.push(key+' overflow');
        const bounds=svg.getBoundingClientRect();
        for(const el of svg.querySelectorAll('text')){
         const a=el.getBoundingClientRect();
@@ -66,8 +65,8 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
        states++;
       }
       if(q('.see-go')||q('.rd-next').dataset.move!=='passage')bugs.push('마지막 그림 뒤 경로 '+key);
-      steps[0].click();
-      if(steps[0].getAttribute('aria-pressed')!=='true')bugs.push('처음 그림으로 '+key);
+      panel.stages.move(0);
+      if(panel.stages.current!==0)bugs.push('처음 그림으로 '+key);
      }
     }
     const unmounted=[...ngVisual.scenes.keys()].filter(k=>!seen.has(k));
@@ -101,7 +100,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     UI.study.reader.i=readChunks(UI.study).findIndex(c=>c.sec==='핵심 질문');paintLesson();
    });
    await page.waitForFunction(()=>ngVisual.cliff===false);
-   await sel('.see-step').nth(2).click();
+   for(let j=0;j<2;j++)await sel('.rd-next').click();
    assert.equal(await sel('.see-figure image').count(),0);
    assert(await sel('.see-figure path').count()>=2);
    assert.match(await sel('.see-figure').innerText(),/화강암 조각/);

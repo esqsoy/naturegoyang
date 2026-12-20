@@ -242,7 +242,7 @@ function sweep(el,key){
     const row=await p.evaluate(()=>[UI.study.id+':'+UI.study.reader.i,openingKey(UI.study),
       document.documentElement.scrollWidth<=innerWidth,!document.querySelector('.katex-error,code.tex,.g-err'),
       document.querySelector('.rd-next').disabled,document.querySelector('.rd-next').dataset.move,
-      document.querySelector('.see-step[aria-pressed=true]')?.getAttribute('aria-label')||'']);
+      document.querySelector('.see-stage')?.getAttribute('aria-label')||'']);
     const key=[row[0],row[5],row[6]].join('/');
     assert(!states.has(key)&&row[2]&&row[3],JSON.stringify(row));states.add(key);
     moves[row[5]]=(moves[row[5]]||0)+1;
@@ -256,7 +256,7 @@ function sweep(el,key){
    console.log('path',states.size,JSON.stringify(moves));
    assert.deepEqual(seen,expected);
    assert(!moves.read&&!moves.prose);
-   for(const [kind,count] of Object.entries({figure:224,passage:112,check:574,checked:574,question:116,arrived:116,review:113,recalled:113}))
+   for(const [kind,count] of Object.entries({figure:224,passage:112,check:592,checked:592,question:116,arrived:116,review:113,recalled:113}))
     assert.equal(moves[kind],count,kind);
    assert(await l('.rd-next').isDisabled());
    assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);

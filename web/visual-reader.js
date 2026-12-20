@@ -70,7 +70,7 @@
     if(!scene)return;
     const state=positions.get(key)||{i:0,hidden:false};
     positions.set(key,state);
-    const panel=make('section','see'),actions=make('div','see-actions');
+    const panel=make('section','see');
     panel.dataset.visual=key;
     panel.setAttribute('aria-label',scene.title);
     const button=(cls,label,act)=>{
@@ -132,17 +132,11 @@
       }else grip.remove();
     }
     question.append(prompt,pair,tune,note);
-    const steps=scene.steps.map((name,i)=>{
-      const btn=button('see-step',name,()=>move(i));
-      btn.setAttribute('aria-label',(i+1)+'단계 '+name);
-      actions.append(btn);return btn;
-    });
-    // 수직선과 수의 포함 관계는 뒤 단계를 미리 나열하지 않고 한 장면씩 읽는다.
-    if(scene.anchor==='natural-numbers'||scene.anchor==='number-line'){
-      actions.hidden=true;
-      title.setAttribute('aria-live','polite');
-    }
-    panel.append(meta,actions,question);
+    const steps=scene.steps,name=make('span','see-stage-name'),counter=make('span','see-count');
+    title.className='see-stage';
+    title.setAttribute('aria-live','polite');
+    title.replaceChildren(name,counter);
+    panel.append(meta,question);
     const lead=make('div','see-lead'),parts=[];
     if(intro){
       copy.before(panel);
@@ -202,7 +196,7 @@
       if(i<0||i>=steps.length)return;
       const old=state.i;
       state.i=i;draw(old);panel.stages.onmove?.(i);
-      const r=panel.getBoundingClientRect(),y=(actions.hidden?meta:actions).getBoundingClientRect().top;
+      const r=panel.getBoundingClientRect(),y=meta.getBoundingClientRect().top;
       if(r.top<54||r.bottom>innerHeight-54){
         window.scrollBy({top:Math.max(r.top-62,Math.min(y-62,r.bottom-innerHeight+66)),behavior:'instant'});
       }
@@ -216,7 +210,7 @@
         return;
       }
       move(next);
-      steps[state.i].focus({preventScroll:true});
+      cover.focus({preventScroll:true});
     });
     function draw(old){
       const i=state.i,f=scene.frame(i,state.settings?.[i]),hidden=state.hidden;
@@ -233,8 +227,9 @@
         paint(f);return;
       }
       prior=i;
-      if(actions.hidden)title.textContent=scene.steps[i]+' · '+(i+1)+' / '+steps.length;
-      steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+      name.textContent=steps[i];
+      counter.textContent=' · '+(i+1)+' / '+steps.length;
+      title.setAttribute('aria-label',(i+1)+'단계 '+steps[i]);
       passage();
       cover.textContent=hidden?'그림 보기':'그림 가리기';
       cover.setAttribute('aria-expanded',String(!hidden));
@@ -263,7 +258,7 @@
       panel.dataset.caption=scene.title+' · '+scene.steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);
     }
     panel.stages={
-      size:steps.length,move,
+      size:steps.length,move,get current(){return state.i},refresh(){draw()},
       translate(){
         passage();
         const f=scene.frame(state.i,state.settings?.[state.i]);

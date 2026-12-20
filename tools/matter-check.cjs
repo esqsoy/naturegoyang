@@ -9,7 +9,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const page=await browser.newPage({viewport:{width,height:844},isMobile:width<980,hasTouch:width<980});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'study.html?lang=both#c-matter');
-   await page.waitForSelector('.see-step');
+   await page.waitForSelector('.see-stage');
    const result=await page.evaluate(async()=>{
     const sv=UI.study,cs=readChunks(sv);
     const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
@@ -18,8 +18,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     const nextFrame=()=>new Promise(r=>requestAnimationFrame(r));
     const graphValues={},bad=new Set(),images=[];
     let count=0,checks=0;
-    for(const b of qa('.see-step')){
-     b.click();verify(q('.see-note .parallel-question')&&q('.see-prompt .parallel-question'),'도입 병기');
+    for(let stage=0;stage<q('.see').stages.size;stage++){
+     q('.see').stages.move(stage);verify(q('.see-note .parallel-question')&&q('.see-prompt .parallel-question'),'도입 병기');
     }
     const switcher=q('.see-tune input');
     for(const k of [1,0,1]){

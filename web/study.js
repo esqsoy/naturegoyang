@@ -130,7 +130,7 @@ document.addEventListener('keydown',e=>{
 },true);
 // 마우스로 언어·그림을 고른 다음에도 스페이스가 같은 선택을 반복하지 않도록 한다.
 document.addEventListener('click',e=>{
-  if(e.detail>0&&e.target.matches('.parallel-mode button,.see-step,.see-cover')&&e.target===document.activeElement)e.target.blur();
+  if(e.detail>0&&e.target.matches('.parallel-mode button,.see-cover')&&e.target===document.activeElement)e.target.blur();
 });
 const originalNext=rdNext;
 rdNext=function(){
@@ -239,7 +239,7 @@ function jumpToScene(){
   journey.reset(id);
   studyRecords.set('p/'+id,i);places[id]={i};showUnit(id);
   history.replaceState(null,'',location.pathname+location.search);
-  if(figure&&document.querySelector('.see-actions[hidden]'))requestAnimationFrame(()=>{
+  if(figure)requestAnimationFrame(()=>{
     const scene=document.querySelector('.see');
     if(scene?.dataset.visual===figure)scene.scrollIntoView({block:'start',behavior:'instant'});
   });

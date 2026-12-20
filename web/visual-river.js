@@ -18,7 +18,7 @@
    ngVisual.mamore=false;
    // 두 자료 중 하나라도 없으면 날짜가 붙은 비교 전체를 설명용 그림으로 바꾼다.
    const panel=el.closest('.see');
-   panel?.querySelector('.see-step[aria-pressed=true]')?.click();
+   panel?.stages?.refresh();
   }
  },true);
  story('e-surface/모래톱과 깎인 둑','같은 굽이의 두 얼굴',[

@@ -1,4 +1,4 @@
-// 1~9번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
+// 1~10번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith('/'));
@@ -11,13 +11,13 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.goto(base+'study.html?lang=ko#f-algebra');
    await p.locator('.rd-next').waitFor();
    const result=await p.evaluate(()=>{
-    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter'];
+    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic'];
     const pages=[],states=new Set(),moves={},reviews=[],answers=new Map();
     const text=n=>n.innerText.replace(/\s/g,'');
     for(let i=0;i<1000;i++){
      const sv=UI.study,id=sv.id,no=ids.indexOf(id),idx=sv.reader.i;
      const next=document.querySelector('.rd-next'),kind=next.dataset.move,pane=document.querySelector('.rd-body');
-     const name=id+'/'+idx+'/'+kind+'/'+pane.querySelector('.see-step[aria-pressed=true]')?.getAttribute('aria-label');
+     const name=id+'/'+idx+'/'+kind+'/'+pane.querySelector('.see-stage')?.getAttribute('aria-label');
      const check=(ok,message)=>{if(!ok)throw Error(name+' '+message)};
      check(no>=0&&!states.has(name),'되풀이 또는 범위');
      states.add(name);
@@ -42,7 +42,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        reviews.push(from);
       }
      }
-     if(id==='c-matter'&&kind==='arrived')break;
+     if(id==='f-logic'&&kind==='arrived')break;
      check(!next.disabled,'조기 종료');next.click();
     }
     const expected=ids.flatMap(id=>readChunks(previews.get(id)).map((_,i)=>id+'/'+i));
@@ -50,9 +50,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:pages.length,states:states.size,moves,reviews};
    });
    console.log(width,JSON.stringify(result));
-   assert.equal(result.pages,648);
-   assert.deepEqual(result.moves,{figure:47,passage:26,page:490,check:117,checked:117,question:9,arrived:9,review:6,recalled:6});
-   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci']);
+   assert.equal(result.pages,723);
+   assert.deepEqual(result.moves,{figure:49,passage:27,page:541,check:138,checked:138,question:10,arrived:10,review:7,recalled:7});
+   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig']);
    assert.deepEqual(errors,[]);await p.close();
   }
  }finally{await browser.close()}

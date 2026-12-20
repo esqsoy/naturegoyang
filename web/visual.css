@@ -4,13 +4,9 @@
 .see button{cursor:pointer;font:600 14px/1.4 var(--font-ui);transition:background .15s}
 .see button{border:0;border-radius:9px}
 .see-cover{background:transparent;color:var(--ink-2);padding:10px 2px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
-.see:has(.see-actions[hidden]){scroll-margin-top:76px}
-.see-actions[hidden]{display:none}
-.see-actions{display:flex;align-items:stretch;gap:3px;background:var(--surface-2);border-radius:11px;padding:3px;margin:3px 0 12px}
-.see-step{flex:1 1 0;min-height:42px;color:var(--ink-2);padding:3px;background:transparent;overflow-wrap:anywhere}
-.see .see-step{transition:none}
-.see-step[aria-pressed=true]{color:#fff;background:#146958}
-.see-step[aria-pressed=false]:hover{background:var(--surface)}
+.see{scroll-margin-top:76px}
+.see-stage{min-width:0;overflow-wrap:anywhere}
+.see-count{color:var(--ink-2);font-size:14px;white-space:nowrap;font-weight:500}
 .see button:focus-visible{outline:3px solid #cf762a;outline-offset:2px}
 .reader .see .see-prompt,.reader .see .see-note{margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;font:inherit}
 .reader .see .see-prompt{font-size:calc(17px * var(--fs,1));font-weight:650;min-height:3.1em}
@@ -44,8 +40,6 @@
  .reader .see .see-note{min-height:0}
  .reader .see{margin-bottom:12px}
  .see-figure{margin:6px auto 8px}
- .see-actions{margin-bottom:8px}
- .see-step{padding:2px 1px}
 }
 @media(prefers-reduced-motion:reduce){.see button{transition:none}}
 .see-tune:not([hidden]){display:flex;flex-direction:column;align-items:stretch;max-width:490px;margin:4px auto 10px;padding:9px 15px 0;border-radius:12px;background:var(--surface-2);font:600 15px/1.5 var(--font-ui);color:var(--ink);font-variant-numeric:tabular-nums}
@@ -60,3 +54,8 @@
 .reader .see-lead .md>p[hidden]{display:none}
 .reader .see-passage>:first-child{margin-top:0}
 .reader .see-lead .parallel-pair{margin-bottom:.75em}
+/* 10번의 가지와 원 그림은 560 단위 도화지에서 그린다. */
+@media(max-width:540px){
+ [data-unit="f-logic"] figure.graph svg:not(:has(.g-tk)) .g-lb{font-size:clamp(18px,calc(36px - 3vw),26px)}
+ [data-unit="f-logic"] figure.graph svg:has(.g-tk):not(:has(.g-grid)) .g-lb{font-size:21px}
+}

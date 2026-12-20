@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-logic':["Playing in the rain breaks the rule. The rule says nothing about dry days.", "Both cancellations follow the rule. A cancellation alone does not tell us whether it rained.", "Rain would have required a cancellation. If the game went ahead and the rule was followed, it did not rain."],
     'c-matter':["Before looking at the results, picture what will be left in each dish.", "Water escaped as vapor from both dishes. Salt and other solids stayed behind on the left.", "Count two hydrogen atoms (H) and one oxygen atom (O) in each group on both sides.", "Switch between the two outcomes. Count four H atoms and two O atoms on each side. Which atoms are joined together?"],
     'f-vector':["Right is east. The yellow dot shows your position.", "You walked 6 km but returned to school, so you are 0 km from the start.", "You walked 3 km east and 3 km north. Picture these legs as the sides of a right triangle.", "Turning north gives a straight-line distance of \u221a(3\u00b2 + 3\u00b2) = 3\u221a2 km. As you turn the second leg toward the west, the dot moves closer to school. You still walk 6 km."],
     'f-trig':['The 2 m runs along the slope. Measure the height straight down from the tip to the floor.', 'Both ramps rise at 30°. The full 4 m includes the part that overlaps the shorter ramp.', 'The shorter ramp rises 1 m and the longer one rises 2 m. Doubling the ramp length doubles the rise.', 'Both 1 ÷ 2 and 2 ÷ 4 give 1/2. At 30° the rise is half the ramp length.'],
@@ -102,7 +103,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-func','f-sci','f-trig','f-vector','c-matter'].includes(sv.id);
+      const complete=['f-func','f-sci','f-trig','f-vector','c-matter','f-logic'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.

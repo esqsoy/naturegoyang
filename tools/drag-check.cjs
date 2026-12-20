@@ -23,7 +23,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const range=l('.see-tune input');
    for(const [id,k,dx,dy] of [['f-linmap',-2,0,-76],['f-inner',8,-38.4,19.2],['f-eigen',10,0,-17],['e-surface',80,102,0]]){
     await jump(id,id==='e-surface'?'두 시기에 본 물길':'');
-    await l('.see-step').nth(id==='e-surface'?2:1).click();
+    for(let j=0;j<(id==='e-surface'?2:1);j++)await l('.rd-next').click();
     await l('.parallel-reveal').click();
     await l('.see-figure').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
     const box=await l('.see-grip').boundingBox(),scale=(await l('.see-figure').boundingBox()).width/340;
@@ -82,10 +82,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    for(const [slug,part] of [['river-bend','모래톱과 깎인 둑'],['mamore','두 시기에 본 물길']]){
     await page.goto(base+'study.html?lang=both#'+slug);
     await l('[data-visual="e-surface/'+part+'"]').waitFor();
-    assert.equal(await l('.see-step').first().getAttribute('aria-pressed'),'true');
+    assert.equal(await l('.see').evaluate(n=>n.stages.current),0);
     await l('.rd-next').click();
     await l('.rd-next').click();
-    assert.equal(await l('.see-step').last().getAttribute('aria-pressed'),'true');
+    assert(await l('.see').evaluate(n=>n.stages.current===n.stages.size-1));
     if(await page.evaluate(()=>ngVisual.mamore)){
      const sources=await l('.see-figure image').evaluateAll(list=>list.map(n=>n.getAttribute('href')));
      assert.equal(sources.length,slug==='mamore'?2:1);
@@ -98,7 +98,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    if(await page.evaluate(()=>ngVisual.mamore)){
     await page.route('**/img/mamore14.jpg',r=>r.abort());
     await page.reload();await jump('e-surface','두 시기에 본 물길');
-    await l('.see-step').nth(2).click();
+    for(let j=0;j<2;j++)await l('.rd-next').click();
     await page.waitForFunction(()=>ngVisual.mamore===false);
     assert.match(await l('.see-figure').innerText(),/모식도/);
     assert.equal(await l('.see-figure image').count(),0);

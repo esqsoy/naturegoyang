@@ -11,7 +11,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const open=async anchor=>{
     await p.goto(base+'study.html?lang=both#'+anchor);
-    await p.waitForSelector('.see-actions[hidden]',{state:'attached'});
+    await p.waitForSelector('.see-stage');
     await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(120);
    };
    const read=()=>p.evaluate(()=>{

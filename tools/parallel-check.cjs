@@ -10,8 +10,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(5000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const l=s=>p.locator(s);
-   // 이전 문제를 풀어 본 빈 연습 기록에서 5~9번 연결 장의 복습 문장도 검사한다.
-   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-measure':{tried:true},'f-method':{tried:true},'f-ratio':{tried:true},'f-func':{tried:true},'f-sci':{tried:true}})));
+   // 이전 문제를 풀어 본 빈 연습 기록에서 5~10번 연결 장의 복습 문장도 검사한다.
+   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-measure':{tried:true},'f-method':{tried:true},'f-ratio':{tried:true},'f-func':{tried:true},'f-sci':{tried:true},'f-trig':{tried:true}})));
    await p.goto(base+'study.html?lang=both#f-techn');
    assert(await l('.parallel-question').isVisible());
    await l('.rd-next').click();
@@ -119,8 +119,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      mode('both');check(id);
      if(qa('.parallel-en').length!==pairs.length||qa('.parallel-ko').length!==pairs.length)throw Error(id+' 번역 누락');
      tally.pairs+=pairs.length;
-     for(const btn of qa('.see-step')){
-      btn.click();
+     for(let stage=0;stage<q('.see').stages.size;stage++){
+      q('.see').stages.move(stage);
       if(!q('.parallel-question')?.textContent||!/[가-힣]/.test(q('.see-prompt').textContent))throw Error(id+' 그림 질문');
       tally.prompts++;labels(id+'/'+tally.prompts);
       const range=q('.see-tune:not([hidden]) input');
@@ -141,7 +141,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(q('.see-lead .md').textContent!==original)throw Error(id+' 본문 복원');
      if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
      const seen=new Set();
-     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1,'f-func':12,'f-sci':16,'f-trig':20,'f-vector':10,'c-matter':14})[id]??0]:-1;
+     const through=parallelBody[id]?cs.map((x,j)=>x.type==='check'?j:-1).filter(j=>j>=0)[({'f-algebra':3,'f-method':1,'f-ratio':1,'f-func':12,'f-sci':16,'f-trig':20,'f-vector':10,'c-matter':14,'f-logic':20})[id]??0]:-1;
      if(through===undefined)throw Error(id+' 점검 범위');
      for(const [j,c] of cs.entries()){
       R.i=j;
@@ -159,8 +159,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        if(q('.parallel-mode'))mode('both');
        const leftover=qa('.rd-body .md p,.rd-body figure.graph figcaption').find(n=>!n.closest('[data-pair-index],.recap > .eyebrow,.see')&&/[가-힣]/.test(n.textContent));
        if(id==='f-algebra'&&q('.see')){
-        for(const step of qa('.see-step')){
-         step.click();
+        for(let stage=0;stage<q('.see').stages.size;stage++){
+         q('.see').stages.move(stage);
          for(const part of ['.see-prompt','.see-note']){
           if(!q(part+' .parallel-question')||!/[가-힣]/.test(q(part).textContent))throw Error(id+'/'+j+' 그림 병기 '+part);
          }
@@ -168,7 +168,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        }
        if(leftover)throw Error(id+'/'+j+' 대조하지 않은 원문 '+leftover.textContent.slice(0,24));
       }
-      if(parallelBody[id]&&(c.sec==='원리'||(['f-func','f-sci','f-trig','f-vector','c-matter'].includes(id)&&j>through))&&q('.parallel-mode')){
+      if(parallelBody[id]&&(c.sec==='원리'||(['f-func','f-sci','f-trig','f-vector','c-matter','f-logic'].includes(id)&&j>through))&&q('.parallel-mode')){
        mode('both');check(id+'/'+j);
        for(const node of qa('[data-pair-index]')){
         const index=+node.dataset.pairIndex;
@@ -205,7 +205,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,322);assert.equal(summary.body,1524);
+   assert.equal(summary.pairs,322);assert.equal(summary.body,1783);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,699);assert(summary.graphs>=188);
    await p.close();
   }

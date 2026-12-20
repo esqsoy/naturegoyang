@@ -9,14 +9,14 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const p=await browser.newPage({viewport:{width,height:844},hasTouch:width<980,isMobile:width<980});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(base+'study.html?lang=both#f-vector');
-   await p.locator('.see-step').first().waitFor({timeout:6000});
+   await p.locator('.see-stage').first().waitFor({timeout:6000});
    const result=await p.evaluate(()=>{
     const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
     const verify=(v,msg)=>{if(!v)throw Error(UI.study.reader.i+' '+msg)};
     const set=(input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))};
     const near=(a,b)=>Math.abs(a-b)<.02;
-    for(const step of qa('.see-step')){
-     step.click();
+    for(let stage=0;stage<q('.see').stages.size;stage++){
+     q('.see').stages.move(stage);
      verify(q('.see-prompt .parallel-question')&&q('.see-note .parallel-question'),'도입 병기');
     }
     const dial=q('.see-tune input');

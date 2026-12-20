@@ -19,7 +19,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    },[id,sec]);
    await p.goto(base+'study.html#f-algebra');
    await next();await p.reload();
-   const index=()=>l('.see-step[aria-pressed=true]').getAttribute('aria-label');
+   const index=()=>l('.see-stage').getAttribute('aria-label');
    assert.match(await index(),/^2단계/);
    await l('.rd-prev').click();assert.match(await index(),/^1단계/);
    await select('f-ratio','연결');
