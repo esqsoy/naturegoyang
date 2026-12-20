@@ -7,7 +7,7 @@
   const openings={
     'f-algebra':[2,5,5], 'f-measure':[3,4], 'f-method':[2,3],
     'f-ratio':[1,1,2], 'f-func':[1,2], 'f-sci':[3,3], 'f-trig':[2,3,3],
-    'f-vector':[1,2,3], 'c-matter':[1,1,2], 'f-logic':[1,2],
+    'f-vector':[1,2,3], 'c-matter':[1,2,3], 'f-logic':[1,2],
     'f-proof':[1,2], 'b-life':[1,2], 'f-set':[1,2,3], 'f-induct':[1,2,2],
     'f-limit':[2,2,3], 'e-sphere':[1,2,2], 'f-deriv':[1,2,3],
     'f-chain':[1,2], 'f-curve':[1,3], 'f-optim':[1,2], 'f-rate':[2,3],

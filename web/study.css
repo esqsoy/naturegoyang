@@ -94,3 +94,15 @@ html:has(#tools-pane[open]){overflow:hidden}
 .see .parallel-reveal{background:transparent;border:0;min-height:42px;color:var(--ink-2);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 
 .parallel-hint:not([open]) .parallel-ko{display:none}
+
+.view-study[data-unit="c-matter"] .element-groups{overflow-x:auto}
+.view-study[data-unit="c-matter"] .element-groups svg{min-width:620px}
+.view-study[data-unit="c-matter"] .element-groups .g-readout{position:sticky;left:0}
+@media(max-width:720px){
+ .view-study[data-unit="c-matter"] .g-svg:not(.element-groups) .g-lb{font-size:21px}
+ .view-study[data-unit="c-matter"] .g-svg .g-tk{font-size:17px}
+}
+@media(max-width:360px){
+ .view-study[data-unit="c-matter"] .g-svg:not(.element-groups) .g-lb{font-size:25px}
+ .view-study[data-unit="c-matter"] .g-svg .g-tk{font-size:19px}
+}

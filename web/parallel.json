@@ -50,9 +50,10 @@
     ["How far from school do you end up?", "학교에서 얼마나 멀어졌을까?"]
   ],
   "c-matter": [
-    ["When the water in seawater evaporates, salt and other substances remain.", "바닷물에서 물을 증발시키면 소금을 비롯한 여러 물질이 남는다."],
-    ["When pure water evaporates, it turns into water vapor.", "순수한 물을 증발시키면 수증기가 된다."],
-    ["Is obtaining hydrogen and oxygen from water the same kind of process as separating water from seawater?", "그렇다면 물에서 수소와 산소를 얻는 일도 바닷물에서 물을 분리하는 일과 같을까?"]
+    ["On the boat, you fill the left dish with seawater and the right with pure water. Both look clear.", "배 위에서 왼쪽 그릇에는 바닷물을, 오른쪽 그릇에는 순수한 물을 담았다. 둘 다 맑다."],
+    ["After all the water evaporates, only the left dish has grains in it.", "물이 다 증발하고 나니 왼쪽 그릇에만 알갱이가 남았다."],
+    ["Each circle in the model represents one atom. A group of three is a water molecule.", "모형에서 동그라미 하나는 원자 하나다. 셋이 붙은 한 묶음이 물 분자다."],
+    ["Is decomposing water into hydrogen and oxygen the same kind of change as separating water from seawater?", "물에서 수소와 산소를 얻는 일도 바닷물에서 물을 분리하는 일과 같을까?"]
   ],
   "f-logic": [
     ["“If it rains, the game will be canceled.” The rule was followed, and the game was canceled.", "“비가 오면 경기를 취소한다.” 이 규칙을 지켰고 경기가 취소됐다."],

@@ -63,6 +63,22 @@ function revisit(sv,chunks){
   question.innerHTML='<summary>처음 질문 다시 보기</summary>'+md(start.body);
   recap.prepend(question);
 }
+// 전체 주기율표는 기호를 읽을 수 있는 너비로 두고 선택한 족을 따라간다.
+function followGroup(){
+  const slider=document.querySelector('.rd-body .graph input[data-gv="g"]');
+  if(!slider)return;
+  const frame=slider.closest('figure').querySelector('.g-svg');
+  frame.classList.add('element-groups');
+  function center(){
+    const band=frame.querySelector('svg .g-fill');
+    if(!band||!frame.clientWidth)return;
+    const a=band.getBoundingClientRect(),b=frame.getBoundingClientRect();
+    frame.scrollLeft+=a.left+a.width/2-b.left-b.width/2;
+  }
+  // 그림을 다시 그리는 공통 input 처리 뒤에 새 띠를 찾는다.
+  slider.addEventListener('input',()=>requestAnimationFrame(center));
+  center();
+}
 let savePosition=true,returningToPage=false;
 function rememberPage(){
   const sv=UI.study,R=sv.reader;
@@ -70,6 +86,7 @@ function rememberPage(){
   if(!R.toc){
     document.querySelectorAll('.rd-body .rd-obj').forEach(n=>n.remove());
     revisit(sv,chunks);
+    if(sv.id==='c-matter')followGroup();
     if(!chunks[R.i].road&&chunks[R.i].sec!=='연결')parallelReader.mount(sv,chunks[R.i]);
     ngVisual.mount(sv.id,chunks[R.i]);
   }else unitIndex(sv,chunks);
