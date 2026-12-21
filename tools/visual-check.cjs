@@ -86,7 +86,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
    assert(await hasInk());assert(await sel('.see-figure svg').isVisible());
    await sel('.see-cover').click();await sel('.see-pen button').first().click();assert(!await hasInk());
    await sel('.see-cover').click();
-   await sel('[data-act=rd-toc]').first().click();
+   await sel('.rd-more').click();await sel('[data-act=rd-toc]').first().click();
    await sel('.idx-terms summary').click();
    const word=sel('.idx-terms button').filter({hasText:'분배 법칙'}).first();
    const dest=Number(await word.getAttribute('data-i'));

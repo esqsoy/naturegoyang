@@ -22,16 +22,15 @@ const studyTools=(()=>{
  });
  function nav(){
    const n=NODE[unit()],u=n.id;
-   courseButton.textContent='전체 과정 · '+n.no+'번';
+   courseButton.textContent='전체 과정';
    document.querySelector('#main .stepper')?.remove();
    info.innerHTML='<nav class="study-modes" aria-label="학습 도구">'+
-      btn('읽기','read')+btn('암기 카드','cards')+btn('확인 문제','quiz')+btn('교재','books')+'</nav>';
-   info.querySelector('[data-use=read]').onclick=()=>scrollToReader();
+      btn('암기 카드','cards')+btn('확인 문제','quiz')+btn('교재','books')+'</nav>';
    info.querySelector('[data-use=cards]').onclick=()=>cards(false);
    info.querySelector('[data-use=quiz]').onclick=()=>quizHome();
    info.querySelector('[data-use=books]').onclick=()=>books();
    const count=dueCards().length;
-   recordButton.textContent=count?'복습 '+count:'내 기록';
+   recordButton.textContent=count?'내 기록 · 복습 '+count:'내 기록';
  }
  function go(u,page){
    if(dlg.open)dlg.close();

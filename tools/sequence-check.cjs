@@ -12,7 +12,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const q=s=>p.locator(s),step=()=>q('.see-stage-name').innerText();
    assert.equal(await step(),'처음');
    await q('.rd-next').click();assert.equal(await step(),'꺼내기');
-   await q('[data-lang=both]').click();
+   await q('.rd-more').click();await q('[data-lang=both]').click();
    assert.equal(await q('.see-lead .parallel-pair:visible').count(),3);
    await q('.rd-next').click();await p.reload();
    assert.equal(await step(),'남은 수');

@@ -10,7 +10,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(6000);
    const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
-   const l=s=>p.locator(s),use=id=>l('[data-use="'+id+'"]').click();
+   const l=s=>p.locator(s),use=async id=>{
+    if(id==='quiz')await l('.rd-more').click();
+    await l('[data-use="'+id+'"]').click();
+   };
    for(const [anchor,title] of Object.entries({decimals:'유리수를 소수로 나타내면',repeating:'순환소수를 분수로 고치기',distribute:'분배 법칙',signs:'음수를 곱하면',balance:'등식의 성질과 이항'})){
     await p.goto(base+'study.html?lang=both#'+anchor);
     await l('.see[data-visual="f-algebra/'+title+'"]').waitFor();

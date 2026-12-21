@@ -93,11 +93,13 @@ function rememberPage(){
   journey.draw(sv,chunks,returningToPage);
   // 마무리와 이전 단원의 회상은 journey가 만든 뒤 본문과 같은 방식으로 읽는다.
   if(!R.toc&&(chunks[R.i].road||chunks[R.i].sec==='연결'))parallelReader.mount(sv,chunks[R.i]);
+  readingUI.mount(sv,chunks);
   if(savePosition&&(places.last!==sv.id||places[sv.id]?.i!==R.i))studyRecords.set('p/'+sv.id,R.i);
   places.last=sv.id;
   places[sv.id]={i:R.i};
   try{localStorage.setItem(placeKey,JSON.stringify(places))}catch{}
 }
+scrollToReader=()=>window.scrollTo({top:0,behavior:'instant'});
 const originalPaint=paintLesson;
 paintLesson=function(){originalPaint();if(UI.study?.reader){rememberPage();enableBack()}};
 finishReading=function(sv){const id=nextUnit(sv.id);if(id)showUnit(id,true)};
@@ -113,6 +115,8 @@ document.addEventListener('keydown',e=>{
   if(e.target!==document.body&&e.target!==document.documentElement&&e.target!==next)return;
   e.preventDefault();
   if(e.repeat)return;
+  if(e.target===next)next.blur();
+  document.body.classList.add('reading-keys');
   const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+12;
   const bottom=Math.min(innerHeight,next.closest('.rd-navbar').getBoundingClientRect().top)-12;
   const remaining=body.getBoundingClientRect().bottom-bottom;
@@ -172,6 +176,7 @@ function showUnit(id,first=false,last=false){
   const m=document.getElementById('main');m.className='view-study';m.dataset.unit=id;
   m.innerHTML=studyView();
   m.querySelectorAll('.study-top').forEach(n=>n.remove());
+  sv.heading=m.querySelector('.study-head');
   studyTools.nav('lesson');
   mountExamples();fitMath();
   rememberPage();enableBack();
@@ -197,7 +202,7 @@ function showUnit(id,first=false,last=false){
       if(Number.isInteger(n.page)&&n.page>=0&&n.page<readChunks(sv).length){
         const go=document.createElement('button');
         go.className='linkbtn';go.textContent='이 장 다시 보기';go.type='button';
-        go.onclick=()=>{Object.assign(sv.reader,{i:n.page,toc:false,whole:false,revealed:false,typed:''});paintLesson();scrollToReader()};
+        go.onclick=()=>{box.closest('dialog')?.close();Object.assign(sv.reader,{i:n.page,toc:false,whole:false,revealed:false,typed:''});paintLesson();scrollToReader()};
         row.append(go);
       }
       row.append(del);el.append(row);
@@ -216,8 +221,7 @@ function showUnit(id,first=false,last=false){
     if(!input.value.trim())return input.focus();
     try{await navigator.clipboard.writeText(where()+'\n'+input.value.trim());toast('질문과 장면을 복사했어.')}catch{input.select();toast('선택한 질문을 직접 복사해 줘.')}
   };
-  const back=document.createElement('button');back.className='linkbtn ex-ask';back.textContent='설명으로';
-  back.onclick=()=>{scrollToReader()};box.append(back);
+  readingUI.notes(box);
   notes();window.scrollTo(0,0);
 }
 

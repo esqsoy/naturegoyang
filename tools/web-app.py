@@ -94,7 +94,7 @@ for name in paths:
     shutil.copyfile(root/'app'/name, out/name)
 shutil.copyfile(root/'app/img/CREDITS.md', out/'img/CREDITS.md')
 visuals = ['visual'] + sorted(p.stem for p in (root/'web').glob('visual-*.js'))
-for name in ('library.js','library.css','study.css','study.js','practice.js','records.js','parallel.js','parallel-scenes.js','journey.js','journey.css','visual.css',*(v+'.js' for v in visuals)):
+for name in ('library.js','library.css','study.css','study.js','reading.css','reading.js','practice.js','records.js','parallel.js','parallel-scenes.js','journey.js','journey.css','visual.css',*(v+'.js' for v in visuals)):
     shutil.copyfile(root/'web'/name, out/name)
 app = re.sub(r'^<(?:link |script src=|meta name=).*$', '', app, flags=re.M)
 def change(old, new):
@@ -113,7 +113,7 @@ head = """<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="theme-color" content="#173e40"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="library.css"><script src="math/katex.min.js"></script>"""
 write('course.js','const parallelBody='+dump(bilingual_body)+',parallelText='+dump(parallel)+';\nconst trail='+dump(trail)+',primers='+dump(primers)+';\nconst studyPages='+dump(pages)+';\nObject.assign(CARDS,'+dump(cards)+');\nObject.assign(QUIZ_BANK,'+dump(quizzes)+');\n')
-scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'parallel','parallel-scenes','journey','study'])
-write('study.html',head+app+'<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="journey.css">'+scripts+'</html>')
+scripts = ''.join('<script src="'+s+'.js"></script>' for s in ['course','library','records','practice',*visuals,'parallel','parallel-scenes','journey','reading','study'])
+write('study.html',head+app+'<link rel="stylesheet" href="study.css"><link rel="stylesheet" href="visual.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="reading.css">'+scripts+'</html>')
 write('index.html','<!doctype html><html lang="ko"><meta charset="utf-8"><title>과학고양</title><script>location.replace("study.html"+location.search+location.hash)</script><a href="study.html">과학고양 열기</a></html>')
 print(len(pages), '단원',sum(map(len,cards.values())), '장',len(quizzes),'개 은행',sum(map(len,quizzes.values())), '문제',len(paths),'개 그림')

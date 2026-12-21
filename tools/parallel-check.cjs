@@ -19,7 +19,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await range.press('ArrowRight');
    assert.equal(await range.inputValue(),'6');
    assert.match(await l('.see-figure').innerText(),/1\.82/);
-   await l('[data-lang=en]').click();
+   await l('.rd-more').click();await l('[data-lang=en]').click();
    assert.equal(await range.inputValue(),'6');
    await l('.parallel-reveal').click();
    assert.match(await l('.see-prompt').innerText(),/가로로/);

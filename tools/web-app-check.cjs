@@ -9,7 +9,10 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
    const p=await b.newPage({viewport:{width,height:844},isMobile:width<980,hasTouch:true});
    p.setDefaultTimeout(3500);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
-   const l=s=>p.locator(s),click=async s=>l(s).click(),use=async id=>click('[data-use="'+id+'"]');
+   const l=s=>p.locator(s),click=async s=>{
+    if(['.course-open','.record-open','[data-use="cards"]','[data-use="books"]','[data-use="quiz"]'].includes(s))await l('.rd-more').click();
+    await l(s).click();
+   },use=async id=>click('[data-use="'+id+'"]');
    const close=async()=>{await click('#tools-pane header button');await p.waitForFunction(()=>!document.querySelector('#tools-pane').open&&!UI.cs)};
    const fits=async()=>assert(await l('.pane-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await p.goto(base+'study.html');

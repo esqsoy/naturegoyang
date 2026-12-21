@@ -81,7 +81,8 @@ const journey=(()=>{
       saved[id]=page;keep();
     }
     function buttons(label,forward,back,disabled=false,kind='page'){
-      next.textContent=label;next.setAttribute('aria-label',label);
+      next.textContent=kind==='arrived'&&!disabled?'다음 단원':label;
+      next.setAttribute('aria-label',label);
       next.disabled=disabled;next.dataset.move=kind;
       next.advance=forward;prev.retreat=back;
       prev.textContent='이전';

@@ -9,7 +9,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const p=await browser.newPage({viewport:{width,height:780},isMobile:width<980,hasTouch:width<980});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    p.setDefaultTimeout(6000);
-   const l=s=>p.locator(s),use=id=>l('[data-use="'+id+'"]').click();
+   const l=s=>p.locator(s),use=async id=>{
+    if(id==='quiz')await l('.rd-more').click();
+    await l('[data-use="'+id+'"]').click();
+   };
    await p.goto(base+'study.html?lang=both#f-proof');
    await l('.see').waitFor();await p.evaluate(()=>document.fonts.ready);
    const results=await p.evaluate(()=>{

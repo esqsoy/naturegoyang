@@ -10,7 +10,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    p.setDefaultTimeout(6000);
    await p.goto(base+'study.html?lang=both#f-ratio');
-   const l=s=>p.locator(s),use=id=>l('[data-use="'+id+'"]').click();
+   const l=s=>p.locator(s),use=async id=>{
+    if(id==='quiz')await l('.rd-more').click();
+    await l('[data-use="'+id+'"]').click();
+   };
    await l('.see[data-visual="f-ratio"]').waitFor();
    const count=await l('.see').evaluate(n=>n.stages.size);
    for(let stage=0;stage<count;stage++){

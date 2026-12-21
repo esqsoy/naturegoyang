@@ -43,8 +43,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await open('natural-numbers');
    assert((await read()).at.includes('자연수'));
    assert.equal(await p.locator('.see-figure svg g[transform]').count(),2);
+   await p.locator('.rd-ask').click();
    const note=p.locator('#chat-input');await note.fill('연필');await note.press('Space');
    assert.equal(await note.inputValue(),'연필 ');
+   if(width<=980)await p.locator('#reading-notes header button').click();
    assert((await read()).at.includes('자연수'));
    await p.locator('.rd-next').click();assert((await read()).at.includes('정수'));
    await p.locator('.rd-prev').click();assert((await read()).at.includes('자연수'));

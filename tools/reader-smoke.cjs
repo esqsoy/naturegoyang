@@ -179,9 +179,11 @@ function sweep(el,key){
     await l('#time-slider').press('ArrowRight');assert.equal(await scene(),'time');await l('#time-slider').press('ArrowLeft');
     assert.equal(await l('#time-lab .balls g').first().getAttribute('transform'),'translate(164 0)');
     if(process.env.SHOTS&&width===390)await l('#time-lab').screenshot({path:'compare.png'});
-    await l('#chat-input').fill('다시 생각할 질문');await p.getByText('여기에 메모',{exact:true}).click();
+    await click('.rd-ask');await l('#chat-input').fill('다시 생각할 질문');await p.getByText('여기에 메모',{exact:true}).click();
     assert.match(await l('#fix-notes').innerText(),/A 4 cm/);
+    if(width<=980)await click('#reading-notes header button');
     await click('.rd-next');assert.equal(await l('[data-scene]').count(),0);
+    await click('.rd-ask');
     await p.getByText('이 장 다시 보기',{exact:true}).click();assert.equal(await scene(),'time');
    }
    const states={zoom:10,angle:402,hyperbola:162}[key];
