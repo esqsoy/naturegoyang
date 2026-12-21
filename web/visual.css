@@ -54,8 +54,8 @@
 .reader .see-lead .md>p[hidden]{display:none}
 .reader .see-passage>:first-child{margin-top:0}
 .reader .see-lead .parallel-pair{margin-bottom:.75em}
-/* 10번의 가지와 원 그림은 560 단위 도화지에서 그린다. */
+/* 10·11번의 가지와 원 그림은 560 단위 도화지에서 그린다. */
 @media(max-width:540px){
- [data-unit="f-logic"] figure.graph svg:not(:has(.g-tk)) .g-lb{font-size:clamp(18px,calc(36px - 3vw),26px)}
+ :is([data-unit="f-logic"],[data-unit="f-proof"]) figure.graph svg:not(:has(.g-tk)) .g-lb{font-size:clamp(18px,calc(36px - 3vw),26px)}
  [data-unit="f-logic"] figure.graph svg:has(.g-tk):not(:has(.g-grid)) .g-lb{font-size:21px}
 }

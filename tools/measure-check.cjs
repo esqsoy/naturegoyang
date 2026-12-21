@@ -40,7 +40,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      const num=c.body?.match(/^#### 예제 (\d+)\./)?.[1];
      if(num)examples.push(Number(num));
      const mode=b.querySelector('[data-lang=both]');
-     if(!!mode!==([0,3,4,5].includes(i)))throw Error('병기 '+(i+1));
+     if(!mode)throw Error('병기 '+(i+1));
      for(const lang of mode?['ko','both']:['ko']){
       b.querySelector('[data-lang='+lang+']')?.click();
       const bad=b.querySelector('.katex-error,code.tex,.k-wide,.g-err')||

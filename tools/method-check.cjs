@@ -76,7 +76,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      const ex=c.body?.match(/^#### 예제 (\d+)\./)?.[1];
      if(ex)examples.push(+ex);
      const lang=pane.querySelector('[data-lang=both]');
-     requireState(!!lang===(i<=10&&c.type!=='scene'),'병기 '+(i+1));
+     requireState(!!lang,'병기 '+(i+1));
      for(const mode of lang?['ko','both']:['ko']){
       pane.querySelector('[data-lang='+mode+']')?.click();
       const bad=pane.querySelector('.katex-error,code.tex,.k-wide,.g-err')||

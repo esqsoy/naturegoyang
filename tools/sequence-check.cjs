@@ -43,7 +43,16 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       const lead=panel.querySelector('.see-lead');
       const raw=document.createElement('div');
       raw.innerHTML=md(c.body);
-      const text=el=>clean(el.textContent);
+      // 두 언어의 설명을 링크 밖으로 옮기면 ‘새 창’ 표지의 위치만 바뀐다.
+      const text=el=>{
+       if(!el.querySelector('.g-lk-go'))return clean(el.textContent);
+       const copy=el.cloneNode(true);
+       for(const go of copy.querySelectorAll('.g-lk-go')){
+        verify(go.closest('a[target="_blank"]')&&clean(go.textContent)==='새창↗',key+' 새 창');
+        go.remove();
+       }
+       return clean(copy.textContent);
+      };
       const children=el=>[...el.children].filter(n=>!n.matches('h3,h4,.fnotes'));
       const expected=intro?text(raw):children(raw).map(text).join('');
       let found='',en=[];

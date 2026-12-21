@@ -110,3 +110,7 @@ html:has(#tools-pane[open]){overflow:hidden}
  .view-study[data-unit="c-matter"] .g-svg:not(.element-groups) .g-lb{font-size:25px}
  .view-study[data-unit="c-matter"] .g-svg .g-tk{font-size:19px}
 }
+
+.reader .tbl .parallel-pair{margin:0;min-width:4em}
+.reader .tbl .parallel-pair .parallel-en,.reader .tbl .parallel-pair .parallel-ko{font-size:calc(15px * var(--fs,1));line-height:1.45}
+.reader .tbl .parallel-pair .parallel-en{overflow-wrap:anywhere}

@@ -2,8 +2,18 @@
 const parallelReader=(()=>{
   const key='ng.parallel.1';
   // Keep the page's footnote numbers in both languages, including the notes themselves.
-  const inline=s=>inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
+  const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-proof':["Each group leaves one dot, both for 3 and 5 and for 7 and 11. What happens if we combine the colors?", "3 + 5 = 8 and 7 + 11 = 18. Do two examples cover every pair of odd integers?", "The integers k and ℓ can be negative. The sum is always twice an integer, so it is even."],
+    'f-algebra/거듭제곱근':["The equation x² = 9 has two solutions, 3 and −3.", "The radical sign √ selects the nonnegative square root. So √9 is 3."],
+    'f-algebra/분수 지수':["Look at the green area. What number times itself gives 2?", "The area grows by a factor of about 1.41 every 30 minutes. The area after an hour alone doesn’t determine the intermediate value."],
+    'f-algebra/과학적 표기법':["Each multiplication by 10 moves the decimal point one place to the right.", "We divided by 10 four times. Three zeros follow the decimal point."],
+    'f-algebra/과학적 표기법으로 셈하기':["Reorder the factors to group the coefficients together and the powers of 10 together.", "To multiply powers with the same base, add the exponents. Here 3 + 5 = 8."],
+    'f-algebra/예제 1. 과학적 표기법으로 분자 수 세기':["Even one drop contains many molecules. Each dot represents many of them.", "One drop has about 1/360 of the total mass and about 1/360 of the molecules."],
+    'f-algebra/거듭제곱과 지수 법칙':["10¹ equals 10.", "10² equals 10 × 10.", "There are two multiplication signs. The exponent 3 counts the factors of 10."],
+    'f-algebra/0과 음수 지수':["Reducing the exponent from 2 to 1 takes us from 100 to 10.", "Divide 10 by 10 again to get 1. That’s why 10⁰ equals 1.", "Dividing 1 by 10 gives 0.1. The exponent is negative, but the value is positive."],
+    'f-algebra/등식의 성질과 이항':["All the weights are identical. Take three orange weights off each side.", "Subtracting equal amounts preserves equality. One box weighs as much as four weights."],
+    'f-method/아이스크림 판매량과 물놀이 사고':["Two quantities rising together doesn’t establish that one caused the other.", "Heat could affect both. We need more evidence to check that explanation too."],
     'f-logic':["Playing in the rain breaks the rule. The rule says nothing about dry days.", "Both cancellations follow the rule. A cancellation alone does not tell us whether it rained.", "Rain would have required a cancellation. If the game went ahead and the rule was followed, it did not rain."],
     'c-matter':["Before looking at the results, picture what will be left in each dish.", "Water escaped as vapor from both dishes. Salt and other solids stayed behind on the left.", "Count two hydrogen atoms (H) and one oxygen atom (O) in each group on both sides.", "Switch between the two outcomes. Count four H atoms and two O atoms on each side. Which atoms are joined together?"],
     'f-vector':["Right is east. The yellow dot shows your position.", "You walked 6 km but returned to school, so you are 0 km from the start.", "You walked 3 km east and 3 km north. Picture these legs as the sides of a right triangle.", "Turning north gives a straight-line distance of \u221a(3\u00b2 + 3\u00b2) = 3\u221a2 km. As you turn the second leg toward the west, the dot moves closer to school. You still walk 6 km."],
@@ -24,6 +34,15 @@ const parallelReader=(()=>{
     'f-algebra/자연수, 정수, 유리수, 무리수':["One, two. The numbers 1 and 2 that you used to count the pencils are natural numbers.", "The 2 stays where it is. Include zero and the negative integers to get all the integers.", "The number 2 is both an integer and a rational number. One half is rational but is not an integer."]
   };
   const asks={
+    'f-algebra/거듭제곱과 지수 법칙':['What exponent gives a single factor of 10?', 'What if we multiply two 10s?', 'Does 10³ have three multiplication signs?'],
+    'f-algebra/0과 음수 지수':Array(3).fill('What do we divide by at each step to the right?'),
+    'f-algebra/거듭제곱근':['Which numbers square to 9?', 'Which of those two numbers does √9 denote?'],
+    'f-algebra/분수 지수':['Suppose the area grows by the same factor in each of two half-hour intervals.', 'How many times the original area do we have after 30 minutes?'],
+    'f-algebra/과학적 표기법':['Start at 3. Where do you end up after moving the decimal point eight places right?', 'Start at 5 and move four places left.'],
+    'f-algebra/과학적 표기법으로 셈하기':['How can we regroup (2 × 10³) × (4 × 10⁵)?', 'What do we multiply and what do we add?'],
+    'f-algebra/예제 1. 과학적 표기법으로 분자 수 세기':['A drop of water has a mass of 0.050 g. How many drops make 18 g?', 'Given the number of molecules in 18 g of water, how can we find the number in one drop?'],
+    'f-algebra/등식의 성질과 이항':['The scale balances. How many weights equal the green box?', 'How many weights remain to balance the box?'],
+    'f-method/아이스크림 판매량과 물놀이 사고':['On hot days both ice cream sales and swimming accidents increased.', 'What might influence both?'],
     'f-algebra/유리수를 소수로 나타내면':["One bar stands for 1. How many full bars fit into 2.7?", "Now one square stands for 1. How would you shade 0.25?"],
     'f-algebra/순환소수를 분수로 고치기':["Which digits repeat as a block in 0.1414…?", "Move the decimal point two places to the right. Compare the numbers.", "When you subtract the bottom number from the top one, which part cancels?"],
     'f-algebra/교환 법칙과 결합 법칙':["In 25 × 7 × 4, which two numbers would you multiply first?", "Swap 25 and 7.", "Multiply 25 and 4 first."],
@@ -93,9 +112,22 @@ const parallelReader=(()=>{
     indexes.set(id,{math:window.katex,rows});
     return rows;
   }
+  function setMode(name){
+    mode=name;
+    const url=new URL(location.href);
+    if(url.searchParams.has('lang')){
+      url.searchParams.delete('lang');
+      history.replaceState(null,'',url);
+    }
+    try{localStorage.setItem(key,name)}catch{}
+  }
   function mount(sv,c){
     const body=document.querySelector('.rd-body');
     if(!body||body.querySelector('.parallel-mode'))return;
+    if(c.type==='scene'){
+      window.sceneParallel?.mount(sv,c,body,{mode,modes,setMode});
+      return;
+    }
     const intro=c.sec==='핵심 질문'&&c.type==='text'&&parallelText[sv.id];
     const segments=[];
     if(intro){
@@ -103,20 +135,20 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-func','f-sci','f-trig','f-vector','c-matter','f-logic'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
-        const lastCheck=({'f-algebra':4,'f-method':2,'f-ratio':2})[sv.id]??1;
+        const lastCheck=1;
         const passed=readChunks(sv).slice(0,sv.reader.i).filter(x=>x.type==='check').length;
         if(passed>=lastCheck)return;
       }
       // Keep the language disclosure outside the video link.
-      if(sv.id==='f-vector')for(const why of body.querySelectorAll('.g-link a .g-lk-w')){
+      if(complete)for(const why of body.querySelectorAll('.g-link a .g-lk-w')){
         why.closest('.g-link').after(why);
       }
       const rows=indexFor(sv.id);
-      const selector='.md p,figure.graph figcaption'+(complete?',.g-lk-w,.md li:not(.mis),.md .mis-x,.md .mis-o':'');
+      const selector='.md p,figure.graph figcaption'+(complete?',.g-lk-w,.md th,.md td,.md .math-block,.md li:not(.mis),.md .mis-x,.md .mis-o':'');
       for(const node of body.querySelectorAll(selector)){
         if(node.closest('.see'))continue;
         const badge=node.querySelector(':scope > .mis-k');
@@ -135,13 +167,7 @@ const parallelReader=(()=>{
       b.type='button';b.dataset.lang=name;
       b.onclick=()=>{
         if(mode===name)return;
-        mode=name;
-        const url=new URL(location.href);
-        if(url.searchParams.has('lang')){
-          url.searchParams.delete('lang');
-          history.replaceState(null,'',url);
-        }
-        try{localStorage.setItem(key,name)}catch{}
+        setMode(name);
         render();
         const panel=body.querySelector('.see');
         panel?.stages.translate();
@@ -157,7 +183,7 @@ const parallelReader=(()=>{
           segment.node=original;
           continue;
         }
-        const tag=original.matches('figcaption,li')?original.localName:'div';
+        const tag=original.matches('figcaption,li,th,td')?original.localName:'div';
         const copy=el(tag,intro?'md parallel-copy':'parallel-segment');
         if(segment.badge){
           copy.classList.add(...original.classList);

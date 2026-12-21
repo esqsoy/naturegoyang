@@ -27,10 +27,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(!body)throw Error('missing page '+(i+1));
      for(const mode of ['ko','both']){
       const toggle=body.querySelector('[data-lang="'+mode+'"]');
-      if(mode==='both'&&!toggle)continue;
+      if(!toggle)throw Error('병기 버튼 누락 '+(i+1));
       toggle?.click();
       if(mode==='both'){
-       if(i>22)throw Error('부분 번역이 잘못 붙은 쪽 '+(i+1));
        // The recall section repeats previously translated definitions.
        summary.pairs+=[...body.querySelectorAll('.parallel-pair')].filter(n=>!n.closest('.recap')).length;
       }
@@ -55,7 +54,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    });
    console.log(width,JSON.stringify(summary));
    assert.deepEqual(summary.wide,[]);
-   assert.equal(summary.pairs,345);
+   assert.equal(summary.pages,90);assert.equal(summary.pairs,763);
    await use('quiz');await use('start');
    for(const [ok,answers] of [[false,['0.000179','37001','0.126','9.01','2.51','2.001','6.01','7.01']],
                                [true,['1.8 × 10^(-4)','37,000','1/8','9.00','5 / 2','+2','6개','7']]]){
