@@ -4,6 +4,9 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'b-life':['This seed can sprout, even though there is no visible change yet.','The flame grows as fuel burns. How fast something grows is not enough to tell us whether it is alive.','The seed contains living cells. We also look for other features of life, such as metabolism.'],
+    'b-life/예제 1. 딱정벌레의 색이 달라졌을까?':['There are ten beetles in all.','The lower row shows descendants of the beetles in the upper row.','The beetles in each row are grouped by color.'],
+    'b-life/예제 2. 연못에 그은 세 개의 선':['We grouped the crucian carp of one species in the same pond.','The green circle also encloses the blue one.','Only the brown circle includes water and light.'],
     'f-proof':["Each group leaves one dot, both for 3 and 5 and for 7 and 11. What happens if we combine the colors?", "3 + 5 = 8 and 7 + 11 = 18. Do two examples cover every pair of odd integers?", "The integers k and ℓ can be negative. The sum is always twice an integer, so it is even."],
     'f-algebra/거듭제곱근':["The equation x² = 9 has two solutions, 3 and −3.", "The radical sign √ selects the nonnegative square root. So √9 is 3."],
     'f-algebra/분수 지수':["Look at the green area. What number times itself gives 2?", "The area grows by a factor of about 1.41 every 30 minutes. The area after an hour alone doesn’t determine the intermediate value."],
@@ -135,7 +138,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.

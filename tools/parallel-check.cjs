@@ -10,8 +10,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(5000);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const l=s=>p.locator(s);
-   // 이전 문제를 풀어 본 빈 연습 기록에서 4~11번 연결 장의 복습 문장도 검사한다.
-   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-algebra':{tried:true},'f-vector':{tried:true},'f-measure':{tried:true},'f-method':{tried:true},'f-ratio':{tried:true},'f-func':{tried:true},'f-sci':{tried:true},'f-trig':{tried:true}})));
+   // 이전 문제를 풀어 본 빈 연습 기록에서 4~12번 연결 장의 복습 문장도 검사한다.
+   await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-algebra':{tried:true},'f-vector':{tried:true},'f-measure':{tried:true},'f-method':{tried:true},'f-ratio':{tried:true},'f-func':{tried:true},'f-sci':{tried:true},'f-trig':{tried:true},'c-matter':{tried:true}})));
    await p.goto(base+'study.html?lang=both#f-techn');
    assert(await l('.parallel-question').isVisible());
    await l('.rd-next').click();
@@ -141,7 +141,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      if(q('.see-lead .md').textContent!==original)throw Error(id+' 본문 복원');
      if(!parallelBody[id]&&!['f-techn','f-improp','f-ode'].includes(id))continue;
      const seen=new Set();
-     const full=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof'].includes(id);
+     const full=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life'].includes(id);
      const through=!parallelBody[id]?-1:full?cs.length-1:cs.findIndex(x=>x.type==='check');
      if(through<0&&parallelBody[id])throw Error(id+' 점검 범위');
      for(const [j,c] of cs.entries()){
@@ -214,7 +214,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,322);assert.equal(summary.body,3268);
+   assert.equal(summary.pairs,322);assert.equal(summary.body,3434);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,699);assert(summary.graphs>=188);
    await p.close();
   }
