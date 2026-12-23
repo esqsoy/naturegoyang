@@ -4,6 +4,11 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-induct':['The numbers from 1 through 4 add up to 10. What shape will two copies make?','The two staircases give five squares in every row. One staircase fills half the rectangle.','Five squares were added to one staircase. Half the new rectangle also gives 15 squares.','In row k, the two parts add up to n + 1 squares. One staircase has n(n + 1) ÷ 2 squares.'],
+    'f-induct/마지막 줄과 계단 전체':['The four rows contain 10 squares in all.','We added five orange squares at the bottom.','The index is the same, but one value counts just the new row and the other counts the whole staircase.'],
+    'f-induct/처음 세 항만 보고 다음 항을 알 수 있을까?':['Doubling 4 gives 8.','This time we add 3 to 4 to get 7.'],
+    'f-induct/가운데 항이 사라지는 합':['Each row shows one pair of parentheses.','Each neighboring pair of rows subtracts and adds the same amount.','Subtract the final 1/5 from the initial 1.'],
+    'f-induct/책 네 권을 꽂는 순서':['Choose one of four different books.','Here we placed A first.','For each choice of the first book, there are six orders for the other three.'],
     'f-set':['The upper line shows the allowed inputs. The lower line shows the allowed outputs.','Both 2 and −2 square to 4. No real number squares to a negative number.','The formula stays the same. Removing −2 from the inputs leaves only 2 when we trace 4 back.','Only zero squares to zero. Every nonnegative real number has exactly one nonnegative square root.'],
     'f-set/연못 속 붕어 한 마리와 붕어 전체':['The blue outline encloses all the crucian carp in the pond.','Everything inside the blue outline is inside the green one.','The paramecium lies outside the blue outline.'],
     'f-set/예제 1. 두 명단에 다 있는 번호':['The overlap contains 3 and 4.','The combined list has five people.','Removing the overlap leaves 1 and 2.','The number 6 lies outside both circles.'],
@@ -143,7 +148,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.

@@ -11,7 +11,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.goto(base+'study.html?lang=ko#f-algebra');
    await p.locator('.rd-next').waitFor();
    const result=await p.evaluate(()=>{
-    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life','f-set'];
+    const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life','f-set','f-induct'];
     const pages=[],states=new Set(),moves={},reviews=[],answers=new Map();
     const text=n=>n.innerText.replace(/\s/g,'');
     for(let i=0;i<2000;i++){
@@ -42,7 +42,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        reviews.push(from);
       }
      }
-     if(id==='f-set'&&kind==='arrived')break;
+     if(id==='f-induct'&&kind==='arrived')break;
      check(!next.disabled,'조기 종료');next.click();
     }
     const expected=ids.flatMap(id=>readChunks(previews.get(id)).map((_,i)=>id+'/'+i));
@@ -50,9 +50,9 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:pages.length,states:states.size,moves,reviews};
    });
    console.log(width,JSON.stringify(result));
-   assert.equal(result.pages,954);
-   assert.deepEqual(result.moves,{figure:69,passage:36,page:700,check:195,checked:195,question:13,arrived:13,review:10,recalled:10});
-   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic']);
+   assert.equal(result.pages,1032);
+   assert.deepEqual(result.moves,{figure:79,passage:41,page:751,check:215,checked:215,question:14,arrived:14,review:11,recalled:11});
+   assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof']);
    assert.deepEqual(errors,[]);await p.close();
   }
  }finally{await browser.close()}

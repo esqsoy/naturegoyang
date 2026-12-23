@@ -40,19 +40,19 @@
 .reader .see-lead .md>p[hidden]{display:none}
 .reader .see-passage>:first-child{margin-top:0}
 .reader .see-lead .parallel-pair{margin-bottom:.75em}
-/* 10~13번의 가지와 원 그림은 560 단위 도화지에서 그린다. */
+/* 10~14번의 가지와 원 그림은 560 단위 도화지에서 그린다. */
 @media(max-width:540px){
- :is([data-unit="f-logic"],[data-unit="f-proof"],[data-unit="b-life"],[data-unit="f-set"]) figure.graph svg:not(:has(.g-tk)) .g-lb{font-size:clamp(18px,calc(36px - 3vw),26px)}
+ :is([data-unit="f-logic"],[data-unit="f-proof"],[data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) figure.graph svg:not(:has(.g-tk)) .g-lb{font-size:clamp(18px,calc(36px - 3vw),26px)}
  [data-unit="f-logic"] figure.graph svg:has(.g-tk):not(:has(.g-grid)) .g-lb{font-size:21px}
 }
 
 @media(max-width:720px){
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-svg .g-tk{font-size:19px}
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-svg:has(.g-tk) .g-lb{font-size:23px}
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-sl{width:100%}
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-sl span{flex:none}
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-sl input[type=range]{flex:1;width:0;min-height:36px}
- :is([data-unit="b-life"],[data-unit="f-set"]) .g-sl output{min-width:2em}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-svg .g-tk{font-size:19px}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-svg:has(.g-tk) .g-lb{font-size:23px}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-sl{width:100%}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-sl span{flex:none}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-sl input[type=range]{flex:1;width:0;min-height:36px}
+ :is([data-unit="b-life"],[data-unit="f-set"],[data-unit="f-induct"]) .g-sl output{min-width:2em}
 }
 
 /* 13번 합성의 두 줄은 값마다 자리가 있다. 화살표의 앞뒤에 그대로 둔다. */

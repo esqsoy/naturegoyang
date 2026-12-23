@@ -78,10 +78,10 @@
     ["Let’s list the numbers we allow as inputs and the numbers we allow as outputs.", "입력으로 받는 수와 출력으로 허용하는 수를 각각 모아 보자."]
   ],
   "f-induct": [
-    ["We have $1+2+3+4=10$ and $1+2+3+4+5=15$.", "$1+2+3+4=10$이고 $1+2+3+4+5=15$다."],
-    ["These sums are half of $4\\times5$ and half of $5\\times6$, respectively.", "두 합은 각각 $4\\times5$와 $5\\times6$의 절반이다."],
-    ["Is the sum of the integers from 1 through $n$ always half of $n(n+1)$?", "1부터 $n$까지 더하면 언제나 $n(n+1)$의 절반이 될까?"],
-    ["Let’s see how the sum changes when we add the next integer.", "수를 하나 더할 때 합이 어떻게 바뀌는지 살펴보자."]
+    ["Picture the sum $1+2+3+4$ from the last lesson. Start with one square and add one more square to each new row.", "앞에서 구한 합 $1+2+3+4$를 그림으로 옮겨 보자. 첫 줄에 한 칸을 놓고, 줄마다 한 칸씩 늘려 간다."],
+    ["Two copies make a rectangle with $4\\times5$ squares.", "계단 두 벌을 맞대면 $4\\times5$칸짜리 직사각형이 된다."],
+    ["With one more row, the sum $1+2+3+4+5$ is half of $5\\times6$.", "한 줄을 더 붙이면 합 $1+2+3+4+5$는 $5\\times6$의 절반이다."],
+    ["Will the sum through $n$ always be half of $n(n+1)$?", "1부터 $n$까지 더하면 언제나 $n(n+1)$의 절반이 될까?"]
   ],
   "f-limit": [
     ["A ball has been rolling down a slope for 3 seconds.", "비탈을 구르는 공이 출발한 지 3초가 됐다."],
