@@ -20,7 +20,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await q('.rd-next').click();assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    await q('.rd-prev').click();assert.equal(await step(),'전체');
    await q('.rd-prev').click();assert.equal(await step(),'남은 수');
-   await q('.see-cover').focus();await p.keyboard.press('ArrowRight');
+   await q('.see').focus();await p.keyboard.press('ArrowRight');
    assert.equal(await step(),'전체');
    await p.keyboard.press('ArrowRight');assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    const summary=await p.evaluate(()=>{
@@ -59,6 +59,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       for(let i=0;i<scene.steps.length;i++){
        frames++;
        const at=key+'/'+i;
+       verify(!q('.see-cover,.see-sketch')&&q('.see-figure svg')?.getBoundingClientRect().height>0&&q('.see-note')?.offsetHeight,at+' 그림과 해설');
        verify(!q('.see-actions,.see-step')&&q('.see-stage-name').innerText===scene.steps[i]&&q('.see-count').innerText.trim()==='· '+(i+1)+' / '+scene.steps.length,at+' 단계');
        verify(q('.rd-next').textContent==='다음'&&!q('.see-go'),at+' 두 갈래');
        if(intro){

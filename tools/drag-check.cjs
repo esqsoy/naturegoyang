@@ -44,8 +44,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await range.press('ArrowLeft');assert.equal(+await range.inputValue(),k-1);
     await range.press('ArrowRight');assert.equal(+await range.inputValue(),k);
     const before=await l('.see-figure svg').first().getAttribute('aria-label');
-    await l('.see-cover').click();assert(!await l('.see-grip').isVisible());
-    await l('.see-cover').click();
+    assert(await l('.see-grip').isVisible());
+    await range.press('ArrowLeft');await range.press('ArrowRight');
     assert.equal(await l('.see-figure svg').first().getAttribute('aria-label'),before);
     assert.equal(+await range.inputValue(),k);
     const counts=await page.evaluate(()=>{

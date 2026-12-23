@@ -74,22 +74,17 @@
     const key=intro?id:id+'/'+heading;
     const scene=scenes.get(key);
     if(!scene)return;
-    const state=positions.get(key)||{i:0,hidden:false};
+    const state=positions.get(key)||{i:0};
     positions.set(key,state);
     const panel=make('section','see');
     panel.dataset.visual=key;
     panel.setAttribute('aria-label',scene.title);
-    const button=(cls,label,act)=>{
-      const b=make('button',cls,label);b.type='button';b.onclick=act;return b;
-    };
+    panel.tabIndex=0;
     const meta=make('div','see-meta'),title=make('strong','',scene.title);
-    const cover=button('see-cover','그림 가리기',()=>{state.hidden=!state.hidden;draw()});
-    meta.append(title,cover);
-    const papers=new Map(),pair=make('div','see-pair');
+    meta.append(title);
     const prompt=make('p','see-prompt'),figure=make('div','see-figure'),note=make('p','see-note');
     const question=make('div','see-live');
     question.setAttribute('aria-live','polite');question.setAttribute('aria-atomic','true');
-    pair.append(figure);
     const tune=make('label','see-tune'),range=make('input',''),caption=make('span','');
     range.type='range';
     tune.append(caption,range);
@@ -137,7 +132,7 @@
         if(!grip.parentNode)figure.append(grip);
       }else grip.remove();
     }
-    question.append(prompt,pair,tune,note);
+    question.append(prompt,figure,tune,note);
     const steps=scene.steps,name=make('span','see-stage-name'),counter=make('span','see-count');
     title.className='see-stage';
     title.setAttribute('aria-live','polite');
@@ -216,11 +211,11 @@
         return;
       }
       move(next);
-      cover.focus({preventScroll:true});
+      panel.focus({preventScroll:true});
     });
     function draw(old){
-      const i=state.i,f=scene.frame(i,state.settings?.[i]),hidden=state.hidden;
-      tune.hidden=hidden||!f.control;
+      const i=state.i,f=scene.frame(i,state.settings?.[i]);
+      tune.hidden=!f.control;
       if(!tune.hidden){
         const {label,value,min,max,step=1,text}=f.control;
         Object.assign(range,{min,max,step,value});
@@ -229,7 +224,7 @@
         caption.textContent=label+' · '+text;
       }
       // 조작 중에는 포인터를 잡은 요소와 펼친 번역을 그대로 둔다.
-      if(!hidden&&state.i===prior&&old===undefined&&!figure.hidden&&figure.firstChild&&grip.parentNode&&f.control?.track){
+      if(state.i===prior&&old===undefined&&figure.firstChild&&grip.parentNode&&f.control?.track){
         paint(f);return;
       }
       prior=i;
@@ -237,31 +232,13 @@
       counter.textContent=' · '+(i+1)+' / '+steps.length;
       title.setAttribute('aria-label',(i+1)+'단계 '+steps[i]);
       passage();
-      cover.textContent=hidden?'그림 보기':'그림 가리기';
-      cover.setAttribute('aria-expanded',String(!hidden));
       parallelReader.prompt(prompt,key,i,f.ask);
-      note.hidden=hidden;
-      if(hidden)note.textContent='';
-      else parallelReader.prompt(note,key,i,f.note);
+      parallelReader.prompt(note,key,i,f.note);
       figure.style.aspectRatio='340 / '+(scene.height||206);
-      figure.replaceChildren();figure.hidden=hidden;
-      pair.replaceChildren(figure);
-      if(hidden&&!papers.has(i)){
-        const sheet=ngVisual.sketch();
-        sheet.compare.onclick=()=>{state.hidden=false;draw();cover.focus({preventScroll:true})};
-        papers.set(i,sheet);
-      }
-      const paper=papers.get(i);
-      if(hidden||paper?.hasInk()){
-        pair.prepend(paper.panel);
-        paper.panel.classList.toggle('comparing',!hidden);
-        paper.panel.querySelector('p').textContent=hidden?'머릿속에 그려 보자. 직접 그린 그림은 다른 쪽으로 넘어가면 사라진다.':'내 그림과 비교해 보자. 어떤 관계가 같은가?';
-      }
-      if(!hidden){
-        paint(f);
-        if(old!==undefined&&old!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.animate?.(figure,old,i);
-      }
-      panel.dataset.caption=scene.title+' · '+scene.steps[i]+' · '+f.ask+(hidden?' (그림 가림)':' '+f.note);
+      figure.replaceChildren();
+      paint(f);
+      if(old!==undefined&&old!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)scene.animate?.(figure,old,i);
+      panel.dataset.caption=scene.title+' · '+scene.steps[i]+' · '+f.ask+' '+f.note;
     }
     panel.stages={
       size:steps.length,move,get current(){return state.i},refresh(){draw()},
@@ -269,7 +246,7 @@
         passage();
         const f=scene.frame(state.i,state.settings?.[state.i]);
         parallelReader.prompt(prompt,key,state.i,f.ask);
-        if(!note.hidden)parallelReader.prompt(note,key,state.i,f.note);
+        parallelReader.prompt(note,key,state.i,f.note);
       },
       restore(i){if(i!==state.i){state.i=i;draw()}}
     };

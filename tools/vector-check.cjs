@@ -29,8 +29,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
      verify(near(Math.hypot(x-169,155-y),120)&&near(d,expected),'경로 '+a);
      verify(q('.see-figure').textContent.includes('6 km')&&dial.getAttribute('aria-valuetext').endsWith(shown),'두 거리 '+a);
     }
-    set(dial,135);q('.see-cover').click();q('.see-cover').click();
-    verify(+dial.value===135,'가린 뒤 복원');
+    set(dial,135);q('.see').stages.refresh();
+    verify(+dial.value===135,'그림 갱신 뒤 각도');
     const sv=UI.study,cs=readChunks(sv),figs=[],checks=[];
     for(const [i,c] of cs.entries()){
      sv.reader.i=i;sv.reader.revealed=false;paintLesson();

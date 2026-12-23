@@ -23,8 +23,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    assert.equal(await range.inputValue(),'6');
    await l('.parallel-reveal').click();
    assert.match(await l('.see-prompt').innerText(),/가로로/);
-   await l('.see-cover').click();assert(!await range.isVisible());
-   await l('.see-cover').click();assert(await range.isVisible());
+   assert(await range.isVisible()&&await l('.see-figure svg').first().isVisible());
    await p.reload();assert.equal(await l('[data-lang=en]').getAttribute('aria-pressed'),'true');
    const summary=await p.evaluate(()=>{
     const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
