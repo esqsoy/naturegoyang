@@ -4,6 +4,11 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-set':['The upper line shows the allowed inputs. The lower line shows the allowed outputs.','Both 2 and −2 square to 4. No real number squares to a negative number.','The formula stays the same. Removing −2 from the inputs leaves only 2 when we trace 4 back.','Only zero squares to zero. Every nonnegative real number has exactly one nonnegative square root.'],
+    'f-set/연못 속 붕어 한 마리와 붕어 전체':['The blue outline encloses all the crucian carp in the pond.','Everything inside the blue outline is inside the green one.','The paramecium lies outside the blue outline.'],
+    'f-set/예제 1. 두 명단에 다 있는 번호':['The overlap contains 3 and 4.','The combined list has five people.','Removing the overlap leaves 1 and 2.','The number 6 lies outside both circles.'],
+    'f-set/왼쪽 끝이 0에 가까워지면':['The right endpoint stays at 2.','The entire first interval remains.','The open circle at 0 excludes zero.'],
+    'f-set/세 자리로 부분집합을 고르면':['Keep 3, 4 and 5 in that order.','The first and third bits are 1.','The two strings in each row differ only in their last bit.'],
     'b-life':['This seed can sprout, even though there is no visible change yet.','The flame grows as fuel burns. How fast something grows is not enough to tell us whether it is alive.','The seed contains living cells. We also look for other features of life, such as metabolism.'],
     'b-life/예제 1. 딱정벌레의 색이 달라졌을까?':['There are ten beetles in all.','The lower row shows descendants of the beetles in the upper row.','The beetles in each row are grouped by color.'],
     'b-life/예제 2. 연못에 그은 세 개의 선':['We grouped the crucian carp of one species in the same pond.','The green circle also encloses the blue one.','Only the brown circle includes water and light.'],
@@ -138,7 +143,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
