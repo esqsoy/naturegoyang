@@ -89,7 +89,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:cs.length,checks,examples,graphs,samples,stages};
    });
    console.log(width,results);
-   assert.deepEqual(results,{pages:101,checks:21,examples:[1,2,3,4,5],graphs:13,samples:383,stages:17});
+   assert.deepEqual(results,{pages:101,checks:21,examples:[1,2,3,4,5],graphs:13,samples:383,stages:19});
    await use('quiz');await use('start');
    for(const diff of [.001,0])for(const count of [5,64,3,4,3,63,.75]){
     await l('.answer-form input').fill(String(count+diff));await l('.answer-form button').click();

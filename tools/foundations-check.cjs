@@ -1,4 +1,4 @@
-// 1~11번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
+// 1~15번을 빈 기록에서 순서대로 넘긴다. 숨겨진 본문과 실제로 읽는 풀이를 구별한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith('/'));
@@ -51,7 +51,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    });
    console.log(width,JSON.stringify(result));
    assert.equal(result.pages,1124);
-   assert.deepEqual(result.moves,{figure:89,passage:46,page:815,check:236,checked:236,question:15,arrived:15,review:12,recalled:12});
+   assert.deepEqual(result.moves,{figure:93,passage:49,page:812,check:236,checked:236,question:15,arrived:15,review:12,recalled:12});
    assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life']);
    assert.deepEqual(errors,[]);await p.close();
   }

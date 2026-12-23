@@ -112,7 +112,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {stories,frames,paragraphs};
    });
    console.log(width,summary);
-   assert.equal(summary.stories,126);assert.equal(summary.frames,377);assert.deepEqual(errors,[]);
+   assert.equal(summary.stories,129);assert.equal(summary.frames,384);assert.deepEqual(errors,[]);
    await p.close();
   }
  }finally{await b.close()}

@@ -37,7 +37,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     else assert(a.rest<=0,a.at+' 아래 글 건너뜀 '+a.rest);
    }
    assert(n<90&&scrolls>0);
-   assert.deepEqual([...seen],['기준','절반','열 등분','자연수','정수','유리수']);
+   assert.deepEqual([...seen],['기준','절반','열 등분','자연수','정수','유리수','한 변이 1','돌리기','수직선 위의 점']);
    assert.deepEqual([...pages],[2,3,4,5]);
    assert(text.includes('0.5센티미터')&&text.includes('1센티미터의 절반')&&!text.includes('반 센티미터'));
    await open('natural-numbers');
@@ -51,7 +51,11 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.locator('.rd-next').click();assert((await read()).at.includes('정수'));
    await p.locator('.rd-prev').click();assert((await read()).at.includes('자연수'));
    await p.locator('.rd-next').click();await p.locator('.rd-next').click();
-   await p.locator('.rd-next').click();await p.locator('.rd-next').click();
+   await p.locator('.rd-next').click();
+   assert((await read()).at.includes('한 변이 1'));
+   await p.locator('.rd-next').click();assert((await read()).at.includes('돌리기'));
+   await p.locator('.rd-next').click();assert((await read()).at.includes('수직선 위의 점'));
+   await p.locator('.rd-next').click();
    const answer=p.locator('#chk-typed');await answer.fill('생각');await answer.press('Space');
    assert.equal(await answer.inputValue(),'생각 ');assert.equal(await p.locator('.cb-a').count(),0);
    assert.deepEqual(errors,[]);console.log(width,{presses:n,scrolls});await p.close();

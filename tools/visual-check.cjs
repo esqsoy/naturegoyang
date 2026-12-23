@@ -40,6 +40,24 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
         const a=el.getBoundingClientRect();
         if(a.left<bounds.left-1||a.right>bounds.right+1||a.top<bounds.top-1||a.bottom>bounds.bottom+1)bugs.push([key,i,el.textContent]);
        }
+       // 같은 대상을 돌리거나 축을 바꾸었을 때 보존할 양도 좌표로 대조한다.
+       if(key==='f-algebra/대각선을 수직선에 옮기면'){
+        const d=svg.querySelector('[data-leg="diagonal"]'),x=d.x2.baseVal.value-50,y=152-d.y2.baseVal.value;
+        const close=(a,b)=>Math.abs(a-b)<.001;
+        if(d.x1.baseVal.value!==50||d.y1.baseVal.value!==152||!close(Math.hypot(x,y),116*Math.SQRT2)||
+           !close(Math.atan2(y,x),[Math.PI/4,Math.PI/8,0][i]))bugs.push(key+' 길이 또는 회전각 '+i);
+       }
+       if(key==='f-ratio/가로 눈금에 어떤 수를 적을까?'){
+        for(const x of [1,2,3]){
+         const dot=svg.querySelector('[data-square="'+x+'"]');
+         if((dot.cx.baseVal.value-165)/15!==(i?x*x:x)||(166-dot.cy.baseVal.value)/15!==x*x)
+          bugs.push(key+' 좌표 '+i+'/'+x);
+        }
+       }
+       if(key==='f-set/반대쪽 가지를 남겨도 될까?'){
+        const dot=svg.querySelector('[data-input]'),x=(dot.cx.baseVal.value-170)/50,y=(160-dot.cy.baseVal.value)/31;
+        if(x!==(i?-2:2)||y!==4||x*x!==y)bugs.push(key+' 가지 '+i);
+       }
        if(key==='f-algebra'){
         const boxes=svg.querySelectorAll('[data-box]');
         if(boxes.length!==7||[...boxes].some(box=>box.querySelectorAll('.packet').length!==1||box.querySelectorAll('[data-pencil]').length!==2))bugs.push('상자 또는 연필 수');
@@ -74,7 +92,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,89);assert.equal(results.stories,126);assert.equal(results.states,377);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,89);assert.equal(results.stories,129);assert.equal(results.states,384);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    assert.equal(await sel('.see-cover,.see-sketch,.see-pen').count(),0);
    assert(await sel('.see-figure svg').isVisible());
    await sel('.rd-more').click();await sel('[data-act=rd-toc]').first().click();
