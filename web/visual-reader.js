@@ -9,7 +9,7 @@
     'f-ratio':[1,1,2], 'f-func':[1,2], 'f-sci':[3,3], 'f-trig':[2,3,3],
     'f-vector':[1,2,3], 'c-matter':[1,2,3], 'f-logic':[1,2],
     'f-proof':[1,2], 'b-life':[1,2], 'f-set':[1,2,3], 'f-induct':[1,2,3],
-    'f-limit':[2,2,3], 'e-sphere':[1,2,2], 'f-deriv':[1,2,3],
+    'f-limit':[1,2,3], 'e-sphere':[1,2,2], 'f-deriv':[1,2,3],
     'f-chain':[1,2], 'f-curve':[1,3], 'f-optim':[1,2], 'f-rate':[2,3],
     'f-vdiff':[1,2], 'p-motion':[2,3], 'p-force':[2,4], 'p-energy':[1,2],
     'c-particle':[1,2], 'f-count':[2,3], 'f-infer':[1,2], 'e-rock':[1,2],
@@ -30,6 +30,10 @@
     'f-inner':[2,4], 'f-eigen':[3,4]
   };
   const sections={
+    'f-limit/공이 지나간 두 지점':[1,2],
+    'f-limit/한 점에만 손을 대면':[1,2],
+    'f-limit/한 수에 가까워지지 않는 세 가지 모습':[2,3],
+    'f-limit/진동이 계속돼도 극한이 있는 경우':[2],
     'f-induct/마지막 줄과 계단 전체':[1,2],
     'f-induct/처음 세 항만 보고 다음 항을 알 수 있을까?':[1],
     'f-induct/가운데 항이 사라지는 합':[2,3],

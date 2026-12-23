@@ -84,10 +84,10 @@
     ["Will the sum through $n$ always be half of $n(n+1)$?", "1부터 $n$까지 더하면 언제나 $n(n+1)$의 절반이 될까?"]
   ],
   "f-limit": [
-    ["A ball has been rolling down a slope for 3 seconds.", "비탈을 구르는 공이 출발한 지 3초가 됐다."],
-    ["Its average speed over the next 0.1 seconds is 12.2 m/s. Over just the first 0.01 seconds of that interval, it is 12.02 m/s.", "그때부터 0.1초 동안의 평균 빠르기는 12.2 m/s, 0.01초 동안은 12.02 m/s였다."],
-    ["By shortening the interval, can we make the average speed as close to 12 m/s as we wish?", "시간 간격을 더 줄이면 평균 빠르기가 12 m/s에 원하는 만큼 가까워질까?"],
-    ["Let’s check our guess from these two readings against the formula for the distance traveled.", "기록 두 개로 짐작한 값을 공이 간 거리의 식으로 확인해 보자."]
+    ["A ball has been rolling down a slope for 3 seconds. Watch it for another 0.1 seconds.", "비탈을 구르는 공이 출발한 지 3초가 됐다. 지금부터 0.1초 동안 공을 지켜보자."],
+    ["Start at the same instant, but stop after just 0.01 seconds.", "이번에도 3초부터 재되, 0.01초만 지켜보자."],
+    ["What if we shorten the interval by a factor of ten again?", "지켜보는 시간을 다시 10분의 1로 줄이면 어떻게 될까?"],
+    ["Can we make the average speed as close to 12 m/s as we wish? Let’s check using the distance formula.", "평균 빠르기를 12 m/s에 원하는 만큼 가깝게 할 수 있을까? 공이 간 거리를 나타내는 식으로 확인해 보자."]
   ],
   "e-sphere": [
     ["Mount Pinatubo erupted in the Philippines in June 1991.", "1991년 6월 필리핀 피나투보 화산이 분화했다."],

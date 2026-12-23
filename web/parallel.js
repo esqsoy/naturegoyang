@@ -4,6 +4,11 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-limit':['The ball travels 1.22 m. Dividing by 0.1 seconds gives 12.2 m/s. The bar shows the excess over 12.','The dot marks the center of the ball at 3 seconds. Another 0.1202 m gives an average of 12.02 m/s.','The average is 12.002 m/s. Can three readings alone tell us the next value?','For h seconds after the 3-second mark, the difference from 12 is 2h. Setting h to zero would mean dividing by zero.'],
+    'f-limit/공이 지나간 두 지점':['Read 3 seconds on the horizontal axis and 18 m on the vertical axis.','The heights differ by 6.5 m.','Divide the change in distance by the change in time.'],
+    'f-limit/한 점에만 손을 대면':['The point on the line is (2, 3).','The open circle marks the missing point.','Everywhere except at 2, the graph follows the same line.'],
+    'f-limit/한 수에 가까워지지 않는 세 가지 모습':['The value is −1 to the left of zero and 1 to the right.','Near zero the graph rises beyond the top of the picture.','Oscillations continue in the omitted central region.'],
+    'f-limit/진동이 계속돼도 극한이 있는 경우':['The blue curve lies between the two green parabolas.','Halving the horizontal distance reduces the height of the upper bound to a quarter.'],
     'f-induct':['The numbers from 1 through 4 add up to 10. What shape will two copies make?','The two staircases give five squares in every row. One staircase fills half the rectangle.','Five squares were added to one staircase. Half the new rectangle also gives 15 squares.','In row k, the two parts add up to n + 1 squares. One staircase has n(n + 1) ÷ 2 squares.'],
     'f-induct/마지막 줄과 계단 전체':['The four rows contain 10 squares in all.','We added five orange squares at the bottom.','The index is the same, but one value counts just the new row and the other counts the whole staircase.'],
     'f-induct/처음 세 항만 보고 다음 항을 알 수 있을까?':['Doubling 4 gives 8.','This time we add 3 to 4 to get 7.'],
@@ -148,7 +153,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct','f-limit'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
