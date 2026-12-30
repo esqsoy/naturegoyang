@@ -92,7 +92,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,89);assert.equal(results.stories,136);assert.equal(results.states,400);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,89);assert.equal(results.stories,144);assert.equal(results.states,419);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    assert.equal(await sel('.see-cover,.see-sketch,.see-pen').count(),0);
    assert(await sel('.see-figure svg').isVisible());
    await sel('.rd-more').click();await sel('[data-act=rd-toc]').first().click();

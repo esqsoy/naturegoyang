@@ -96,10 +96,10 @@
     ["How could one eruption change both the height of a nearby riverbed and the average temperature of the whole planet?", "한 번의 분화가 어떻게 가까운 강바닥의 높이와 지구 전체의 평균 기온을 모두 바꿀 수 있었을까?"]
   ],
   "f-deriv": [
-    ["A car moves along a straight road. Its position in meters after $t$ seconds is $s=t^3$.", "직선을 따라 움직이는 차의 위치가 출발 후 $t$초에 $s=t^3$ m라고 하자."],
-    ["Between 1 second and 2 seconds, it travels 7 m.", "1초와 2초 사이에는 7 m를 갔다."],
-    ["Was its speed exactly 7 m/s at the instant the clock read 1 second?", "출발한 지 꼭 1초가 되는 순간에도 차의 속력은 7 m/s였을까?"],
-    ["As we did when studying limits, let’s bring the two instants closer together.", "[[f-limit|#]]에서처럼 두 시각의 간격을 좁혀 보자."]
+    ["Measure a car’s position along a straight road from its starting point. After $t$ seconds its position in meters is $s=t^3$.", "직선 도로를 달리는 차의 위치를 출발점에서 재자. 출발 후 $t$초일 때 위치는 $s=t^3$ m다."],
+    ["The car travels 7 m between 1 and 2 seconds.", "1초부터 2초까지 차는 7 m를 갔다."],
+    ["Was its speed also 7 m/s at exactly 1 second?", "출발한 지 꼭 1초가 된 순간에도 속력은 7 m/s였을까?"],
+    ["Let’s shorten the interval as we did with the rolling ball in [[f-limit|#]].", "[[f-limit|#]]에서 구르는 공을 살펴본 것처럼 시간을 점점 짧게 잡아 보자."]
   ],
   "f-chain": [
     ["A weather balloon rises 0.3 km every minute.", "기상 관측 기구가 1분에 0.3 km씩 올라간다."],

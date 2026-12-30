@@ -4,6 +4,7 @@ const parallelReader=(()=>{
   // Keep the page's footnote numbers in both languages, including the notes themselves.
   const inline=s=>s.startsWith('$$')&&s.endsWith('$$')?tex(s.slice(2,-2),true):inl(s).replace(/\[\^(\d+)\]/g,'<sup class="fn-ref">$1</sup>');
   const notes={
+    'f-deriv':['We measure time t in seconds and position s in meters. The average speed over this interval is 7 m/s.','The graph rises 7 m as we move one second to the right. Do these two points alone tell us the speed at the start of the interval?','At 1.5 seconds, the car is at 3.375 m. Subtract the starting position of 1 m to find the distance traveled in half a second.','The average speed approaches 3 m/s. This is the instantaneous speed one second after the car starts.'],
     'f-algebra/대각선을 수직선에 옮기면':["Go one unit right and one unit up to reach the opposite corner.", "The segment stays the same length. The dashed arc traces the path of its tip.", "The distance from zero to this point is the length of the diagonal. It lies between one and two units."],
     'f-ratio/가로 눈금에 어떤 수를 적을까?':["The orange point is 3 units to the right and 9 units up. The other points represent the two smaller squares.", "The height stays at 9. Only the horizontal coordinate changes, from 3 to 9. Open circles show the old positions."],
     'f-set/반대쪽 가지를 남겨도 될까?':["The dashed branch is outside the domain. At height 4 the solid branch has horizontal coordinate 2.", "This time the input is −2. Both branches include the origin, so 0 still takes us back to 0."],
@@ -159,7 +160,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct','f-limit','e-sphere'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct','f-limit','e-sphere','f-deriv'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.
