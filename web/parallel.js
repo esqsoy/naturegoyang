@@ -87,7 +87,6 @@ const parallelReader=(()=>{
     'f-set':['Which real numbers have a square of 4?','Why do both arrows end at the same point?','What if we restrict both inputs and outputs to nonnegative numbers?','Zero squared is zero. Is there a unique answer in reverse?'],
     'f-induct':['How many squares are there in a staircase with four rows?','Rotate a copy half a turn and fit it against the original. How many squares are there now?','Add another row and fit the two staircases together again.','Will the same method work for any number of rows?'],
     'f-limit':['Starting at the 3-second mark, how far does the ball travel in 0.1 seconds?','What is the average speed over just 0.01 seconds starting at the same instant?','Now look at the average over 0.001 seconds.','Why does the result approach 12 as we shorten the interval h?'],
-    'e-sphere':['What changed when Mount Pinatubo erupted?','Where did the ash go when it rained?','What happened to the gas that rose high into the atmosphere?','Where does the sunlight go when it hits the sulfuric acid droplets?'],
     'f-deriv':['How far did the car travel between 1 second and 2 seconds?','What is the slope of the line through the two points?','Keep the start at 1 second and move the end back to 1.5 seconds.','What happens as the end of the interval approaches 1 second?'],
     'f-chain':['How far did the balloon rise in one minute?','Suppose the temperature drops by 6.5 °C for every kilometer of altitude gained.','How much does the temperature change as the balloon rises three divisions?'],
     'f-algebra':['How many loose pencils can you see beside the green bundle?','Point to each box with two pencils left in it.','Two pencils remain in each box. Count all the yellow pencils.','Do the pencils we took out and the ones left inside add up to the original total?'],
@@ -101,7 +100,8 @@ const parallelReader=(()=>{
     'p-fluid':['A block of iron is fully submerged. Does the seawater it displaces weigh as much as the block?','We shape the same iron into a wide, flat-bottomed ship. How has the volume that water cannot enter changed?','The ship floats at rest. What mass of seawater would fill the space below the waterline occupied by the ship?']
   };
   function prompt(node,id,i,ko){
-    const english=node.classList.contains('see-note')?notes[id]?.[i]:asks[id]?.[i]??ngVisual.scenes.get(id)?.prompts?.[i];
+    const scene=ngVisual.scenes.get(id);
+    const english=node.classList.contains('see-note')?scene?.notes?.[i]??notes[id]?.[i]:asks[id]?.[i]??scene?.prompts?.[i];
     if(mode==='ko'||!english){node.textContent=ko;return}
     const en=el('span','parallel-question',english);en.lang='en';
     node.replaceChildren(en);
@@ -159,7 +159,7 @@ const parallelReader=(()=>{
       if(!copy)return;
       segments.push({pairs:intro,node:copy,original:copy});
     }else if(parallelBody[sv.id]){
-      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct','f-limit'].includes(sv.id);
+      const complete=['f-algebra','f-measure','f-method','f-ratio','f-proof','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','b-life','f-set','f-induct','f-limit','e-sphere'].includes(sv.id);
       if(!complete){
         if(c.sec!=='원리')return;
         // A repeated sentence later on must not switch on a partial translation.

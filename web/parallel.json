@@ -90,9 +90,10 @@
     ["Can we make the average speed as close to 12 m/s as we wish? Let’s check using the distance formula.", "평균 빠르기를 12 m/s에 원하는 만큼 가깝게 할 수 있을까? 공이 간 거리를 나타내는 식으로 확인해 보자."]
   ],
   "e-sphere": [
-    ["Mount Pinatubo erupted in the Philippines in June 1991.", "1991년 6월 필리핀 피나투보 화산이 분화했다."],
-    ["Ash covered nearby rivers and rice fields. The following year, the global average temperature fell by about 0.5 °C.", "근처에서는 화산재가 강과 논을 덮었고, 이듬해에는 지구 평균 기온이 약 0.5 °C 내려갔다."],
-    ["How could one eruption reshape a nearby riverbed and also affect temperatures far away?", "한 화산의 분화가 어떻게 가까운 강바닥도 바꾸고 멀리 떨어진 곳의 기온에도 영향을 미쳤을까?"]
+    ["In June 1991, ash and gas shot out of Mount Pinatubo in the Philippines.", "1991년 6월, 필리핀 피나투보 화산에서 화산재와 가스가 솟구쳤다."],
+    ["Each time it rained, water washed ash from the slopes down into rivers.", "산비탈에 쌓인 화산재는 비가 올 때마다 강으로 쓸려 내려갔다."],
+    ["Some of the gas rose far above the rain clouds.", "한편 가스의 일부는 비구름보다 훨씬 높은 곳까지 올라갔다."],
+    ["How could one eruption change both the height of a nearby riverbed and the average temperature of the whole planet?", "한 번의 분화가 어떻게 가까운 강바닥의 높이와 지구 전체의 평균 기온을 모두 바꿀 수 있었을까?"]
   ],
   "f-deriv": [
     ["A car moves along a straight road. Its position in meters after $t$ seconds is $s=t^3$.", "직선을 따라 움직이는 차의 위치가 출발 후 $t$초에 $s=t^3$ m라고 하자."],

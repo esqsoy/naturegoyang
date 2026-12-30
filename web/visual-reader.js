@@ -9,7 +9,7 @@
     'f-ratio':[1,1,2], 'f-func':[1,2], 'f-sci':[3,3], 'f-trig':[2,3,3],
     'f-vector':[1,2,3], 'c-matter':[1,2,3], 'f-logic':[1,2],
     'f-proof':[1,2], 'b-life':[1,2], 'f-set':[1,2,3], 'f-induct':[1,2,3],
-    'f-limit':[1,2,3], 'e-sphere':[1,2,2], 'f-deriv':[1,2,3],
+    'f-limit':[1,2,3], 'e-sphere':[1,2,3], 'f-deriv':[1,2,3],
     'f-chain':[1,2], 'f-curve':[1,3], 'f-optim':[1,2], 'f-rate':[2,3],
     'f-vdiff':[1,2], 'p-motion':[2,3], 'p-force':[2,4], 'p-energy':[1,2],
     'c-particle':[1,2], 'f-count':[2,3], 'f-infer':[1,2], 'e-rock':[1,2],
@@ -30,6 +30,13 @@
     'f-inner':[2,4], 'f-eigen':[3,4]
   };
   const sections={
+    'e-sphere/물 한 방울이 지나는 곳':[0,1],
+    'e-sphere/지구를 지름 1 m로 줄여 보면':[1],
+    'e-sphere/대륙과 바다 밑의 지각 비교하기':[1],
+    'e-sphere/지진파와 평균 밀도가 알려 주는 지구 내부':[3],
+    'e-sphere/더 뜨거운 내핵이 고체인 까닭':[1],
+    'e-sphere/지구가 받는 햇빛의 양':[0,1],
+    'e-sphere/땅속 몇 m까지 계절을 느낄 수 있을까':[0],
     'f-algebra/대각선을 수직선에 옮기면':[1,1],
     'f-ratio/가로 눈금에 어떤 수를 적을까?':[1],
     'f-set/반대쪽 가지를 남겨도 될까?':[0],
