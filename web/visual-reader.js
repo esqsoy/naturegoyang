@@ -30,6 +30,11 @@
     'f-inner':[2,4], 'f-eigen':[3,4]
   };
   const sections={
+    'f-algebra/엄밀 · 근의 공식 유도':[1,3,4,6,9,12],
+    'f-induct/홀수를 더하면 어떤 모양이 될까?':[0,0,1,2,3],
+    'f-limit/친구가 오차를 정한다면':[1,2,3,4],
+    'f-limit/먼저 정하는 것과 나중에 정하는 것':[1,2],
+    'f-deriv/두 값이 늘 같을 수도 있을까':[1,2],
     'f-deriv/두 점을 가까이 옮기고 곡선 확대하기':[1,2],
     'f-deriv/한 점의 미분계수에서 도함수로':[1],
     'f-deriv/양쪽 기울기가 다르면':[1],
@@ -195,7 +200,13 @@
         }
         if(!footnotes.childElementCount)footnotes.remove();
       }
-      panel.after(...parts);
+      // 부탁이나 전제는 그림을 읽기 전에, 계산과 해설은 그림 다음에 둔다.
+      const trailing=[];
+      parts.forEach((part,j)=>{
+        if(scene.leadStages?.includes(j))question.insertBefore(part,prompt);
+        else trailing.push(part);
+      });
+      panel.after(...trailing);
     }
     function passage(){
       const i=state.i;

@@ -34,7 +34,9 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
       for(let i=0;i<panel.stages.size;i++){
        panel.stages.move(i);
        const svg=q('.see-figure svg'),f=ngVisual.scenes.get(key).frame(i);
-       if(!(svg?.getAttribute('aria-label')&&q('.see-note').textContent===f.note&&q('.see-prompt').textContent===f.ask))bugs.push(key+' 누락');
+       // 수치와 단위 사이에 줄바꿈 방지 공백을 넣은 경우만 같은 글자로 본다.
+       const spaces=s=>s.replaceAll('\u00a0',' ');
+       if(!(svg?.getAttribute('aria-label')&&spaces(q('.see-note').textContent)===spaces(f.note)&&spaces(q('.see-prompt').textContent)===spaces(f.ask)))bugs.push(key+' 누락');
        if(panel.stages.current!==i||document.documentElement.scrollWidth>innerWidth+1)bugs.push(key+' overflow');
        const bounds=svg.getBoundingClientRect();
        for(const el of svg.querySelectorAll('text')){
@@ -93,7 +95,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     return {width:innerWidth,units:intro,stories:seen.size,states,bugs,unmounted};
    });
    console.log(JSON.stringify(results));
-   assert.equal(results.units,89);assert.equal(results.stories,144);assert.equal(results.states,419);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
+   assert.equal(results.units,89);assert.equal(results.stories,149);assert.equal(results.states,443);assert.deepEqual(results.bugs,[]);assert.deepEqual(results.unmounted,[]);
    assert.equal(await sel('.see-cover,.see-sketch,.see-pen').count(),0);
    assert(await sel('.see-figure svg').isVisible());
    await sel('.rd-more').click();await sel('[data-act=rd-toc]').first().click();

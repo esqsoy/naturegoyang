@@ -43,7 +43,24 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
         const el=svg.querySelector('[data-plot="'+id+'"]');
         verify(el&&close(+el.getAttribute('cx'),X)&&close(+el.getAttribute('cy'),Y),id+' '+x);
        };
-       if(input.min==='-2'){
+       if(input.min==='-0.5'){
+        // 좌표로 직접 구한 차와 그림의 두 변, 기울기, 계산식이 일치하는지 확인한다.
+        const h=+input.value,t=1+h,ds=t**3-1;
+        at('P',202,141);
+        const sec=svg.querySelector('[data-plot="secant"]');
+        if(!h){
+         verify(!sec&&!svg.querySelector('[data-plot="Q"]')&&text.includes('0 ÷ 0')&&!/NaN|Infinity/.test(text),'겹친 두 점');
+        }else{
+         at('Q',42+160*t,177-36*t**3);
+         const coords=(id)=>{const e=svg.querySelector('[data-plot="'+id+'"]');return ['x1','y1','x2','y2'].map(k=>+e.getAttribute(k))};
+         const [x1,y1,x2,y2]=coords('secant');
+         verify(close((y1-y2)/36/((x2-x1)/160),3+3*h+h**2),'할선 기울기 '+h);
+         const [u,v,w,z]=coords('run'),[a,b,c,d]=coords('rise');
+         verify(close(u,202)&&close(v,141)&&close(v,z)&&close(w,a)&&close(a,c)&&close(b,z)&&close((w-u)/160,h)&&close((b-d)/36,ds),'가로·세로 '+h);
+         const f=n=>String(+n.toFixed(6)).replace('-','−');
+         verify(text.includes(f(ds)+' ÷ '+(h<0?'('+f(h)+')':f(h))+' = '+f(ds/h)+' m/s'),'할선 계산 '+h);
+        }
+       }else if(input.min==='-2'){
         at('value',170+62*x,98-16*x*x);
         at('slope',170+62*x,174-13*(2*x));
        }else{
@@ -80,7 +97,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:cs.length,checks,examples,graphs,samples,stages};
    });
    console.log(width,results);
-   assert.deepEqual(results,{pages:61,checks:15,examples:[1,2,3,4],graphs:5,samples:38,stages:23});
+   assert.deepEqual(results,{pages:61,checks:15,examples:[1,2,3,4],graphs:5,samples:59,stages:26});
    await use('quiz');await use('start');
    for(const diff of [.001,0])for(const count of [7.5,7,2*7+3*4,-1/4,-2,-10,20+5,4]){
     await l('.answer-form input').fill(String(count+diff));await l('.answer-form button').click();

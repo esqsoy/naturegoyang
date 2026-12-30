@@ -67,8 +67,8 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:pages.length,states:states.size,moves,reviews,scrolls};
    });
    console.log(width,JSON.stringify(result));
-   assert.equal(result.pages,1219);
-   assert.deepEqual(result.moves,{figure:119,passage:66,page:863,check:259,checked:259,question:17,arrived:17,review:14,recalled:14});
+   assert.equal(result.pages,1221);
+   assert.deepEqual(result.moves,{figure:138,passage:71,page:860,check:259,checked:259,question:17,arrived:17,review:14,recalled:14});
    assert.deepEqual(result.reviews,['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life','f-set','f-induct']);
    assert.deepEqual(errors,[]);await p.close();
   }

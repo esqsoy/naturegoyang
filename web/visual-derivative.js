@@ -7,35 +7,43 @@
  const dot=(x,y,c,id='')=>circle(x,y,5.5,c,'white',1.5,id?'data-plot="'+id+'"':'');
  const curve=(n,x,y,c)=>path(many(n+1,k=>(k?'L':'M')+x(k/n).toFixed(3)+' '+y(k/n).toFixed(3)),'none',c,3);
  const footer=(str,c=ink)=>rect(8,213,324,34,'#edf3f6',7)+txt(170,236,str,17,c);
- function scene(heading,title,rows,draw,height=254){
-   register('f-deriv/'+heading,{title,height,steps:rows.map(r=>r[0]),prompts:rows.map(r=>r[2]),notes:rows.map(r=>r[4]),
+ function scene(heading,title,rows,draw,height=254,anchor){
+   register('f-deriv/'+heading,{title,height,anchor,steps:rows.map(r=>r[0]),prompts:rows.map(r=>r[2]),notes:rows.map(r=>r[4]),
     frame(i,k){return {...draw(i,k),ask:rows[i][1],note:rows[i][3]}}
    });
  }
  scene('두 점을 가까이 옮기고 곡선 확대하기','1초 전후로 읽는 기울기',[
-   ['1초부터 1.5초까지','1초부터 1.5초까지 차의 위치는 얼마나 바뀌었을까?','How much did the car’s position change from 1 s to 1.5 s?',
-    '위치는 1 m에서 3.375 m로 바뀌었다. 0.5초 동안 2.375 m를 갔으니 평균 속도는 4.75 m/s다.','The position changed from 1 m to 3.375 m. Traveling 2.375 m in half a second gives an average velocity of 4.75 m/s.'],
-   ['0.5초부터 1초까지','0.5초부터 1초까지의 평균 속도는 얼마일까?','What was the average velocity from 0.5 s to 1 s?',
-    '같은 0.5초 동안 0.875 m를 갔다. 왼쪽 점에서 오른쪽 점으로 읽으면 기울기는 1.75다.','In the same amount of time, the car traveled 0.875 m. Reading from left to right gives a slope of 1.75.'],
-   ['한순간','두 쪽에서 시간 간격을 줄이면 어느 기울기에 다가갈까?','What slope do we approach as we shorten the interval on either side?',
-    '앞뒤로 0.1초씩 잡으면 각각 2.71과 3.31이다. 간격을 더 줄이면 양쪽 모두 3에 다가간다.','The slopes over the 0.1 s just before and just after 1 s are 2.71 and 3.31. Both approach 3 as the intervals shrink.']
- ],i=>{
-   const x=t=>42+160*t,y=s=>177-36*s,P=x(1),Y=y(1);
-   const t=i===0?1.5:.5,Q=x(t),Z=y(t**3);
-   const sec=(h,c)=>{const m=3+3*h+h*h;return line(x(1-1/m),y(0),x(1.59),y(1+.59*m),c,2.5)};
+   ['1초에서 1.5초까지','1초에서 1.5초까지 가로로 0.5초 움직이면 세로로는 얼마나 올라갈까?','From 1 s to 1.5 s we move half a second to the right. How far up do we go?',
+    '높이가 1 m에서 3.375 m로 바뀐다. 세로로 올라간 2.375 m를 가로로 간 0.5초로 나누면 평균 속도는 4.75 m/s다.','The height changes from 1 m to 3.375 m. Divide the rise of 2.375 m by the run of 0.5 s to get an average velocity of 4.75 m/s.'],
+   ['앞선 시각으로','이번에는 P에서 왼쪽으로 0.5초 거슬러 가자. 기울기의 부호도 바뀔까?','From P, go back half a second to the left. Does the slope change sign?',
+    '왼쪽으로 가니 시간의 차이는 음수다. 높이도 낮아져서 두 음수를 나누면 기울기는 여전히 양수다.','Moving left gives a negative change in time. The height decreases too. Dividing two negative numbers still gives a positive slope.'],
+   ['두 점 사이를 좁히면','주황색 점 Q를 파란 점 P에 가까이 옮기면 기울기는 어디에 가까워질까?','What slope do we approach as the orange point Q moves closer to the blue point P?',
+    '1초의 바로 앞뒤로 0.1초씩 잡으면 기울기는 각각 2.71과 3.31이다. 두 점이 겹치는 순간에는 나눗셈을 할 수 없다.','Over the 0.1 s just before and just after 1 s the slopes are 2.71 and 3.31. When the points coincide we cannot divide.']
+ ],(i,k=.1)=>{
+   const h=[.5,-.5,k][i],t=1+h,ds=t**3-1;
+   const x=t=>42+160*t,y=s=>177-36*s,P=x(1),Y=y(1),Q=x(t),Z=y(t**3);
+   const violet='#663b99',sec=(m,c,attr)=>line(x(1-1/m),y(0),x(1.59),y(1+.59*m),c,2.5,attr);
+   const rise=String(+ds.toFixed(6)).replace('-','−'),run=fmt(h);
+   const div=h<0?'('+run+')':run;
+   const rate=h?fmt(ds/h):null;
    const svg=txt(16,21,'위치 (m)',15,ink,600,'start')+
     many(4,j=>line(42,y(j),302,y(j),grid,1)+txt(30,y(j)+5,j,14,slate))+
     many(3,j=>line(x(.5+j/2),40,x(.5+j/2),177,grid,1)+txt(x(.5+j/2),198,fmt(.5+j/2),15))+
     line(42,35,42,177,slate,1.5)+line(42,177,302,177,slate,1.5)+txt(316,198,'초',14)+
-    (i===2?sec(-.1,rust)+sec(.1,rust):rect(Math.min(P,Q),Math.min(Y,Z),80,Math.abs(Y-Z),'#fcedd6')+
-     line(Math.min(P,Q),Math.max(Y,Z),Math.max(P,Q),Math.max(Y,Z),rust,2,dash)+line(Math.max(P,Q),Y,Math.max(P,Q),Z,rust,2,dash))+
+    (h?rect(Math.min(P,Q),Math.min(Y,Z),Math.abs(P-Q),Math.abs(Y-Z),'#fcedd6'):'')+
     curve(80,r=>x(1.6*r),r=>y((1.6*r)**3),blue)+
-    (i===2?sec(0,leaf):sec(t-1,rust)+dot(Q,Z,rust)+txt(Q-16,Z-14,'Q',16,rust))+
-    dot(P,Y,blue)+txt(P-10,Y-19,'P',16,blue)+
-    txt(138,22,'s = t³',17,blue)+txt(317,22,i===2?'접선의 기울기 3':'할선 PQ',15,i===2?leaf:rust,650,'end')+
-    footer(['2.375 ÷ 0.5 = 4.75 m/s','0.875 ÷ 0.5 = 1.75 m/s','2.71   →   3   ←   3.31'][i],i===2?leaf:rust);
-   return {svg,alt:['1초에서 1.5초까지의 할선 기울기는 4.75다.','0.5초에서 1초까지의 할선 기울기는 1.75다.','두 주황색 할선 사이에 기울기가 3인 초록색 접선이 있다.'][i]};
- });
+    (i===2?sec(3,leaf,dash):'')+
+    (h?sec(ds/h,rust,'data-plot="secant"')+
+      line(P,Y,Q,Y,violet,3,'data-plot="run"')+line(Q,Y,Q,Z,rust,3,'data-plot="rise"')+
+      dot(Q,Z,rust,'Q')+txt(Q+(h>0?21:-14),Z+(h>0?6:-12),'Q',15,rust):'')+
+    dot(P,Y,blue,'P')+txt(P+(h<0?15:-15),Y+(h<0?20:-13),h?'P':'P = Q',15,blue)+
+    txt(138,22,'s = t³',17,blue)+txt(317,22,i===2?'점선 기울기 3':'할선 PQ',15,i===2?leaf:rust,650,'end')+
+    rect(8,208,147,31,'#eee8f8',6)+txt(81,229,'가로  '+run+' s',15,violet)+
+    rect(160,208,172,31,'#ffead9',6)+txt(246,229,'세로  '+rise+' m',15,rust)+
+    txt(170,266,h?rise+' ÷ '+div+' = '+rate+' m/s':'0 ÷ 0   ·   할선이 정해지지 않는다',17,ink);
+   const alt=h?'P에서 Q까지 시간의 차이는 '+run+'초, 위치의 차이는 '+rise+' m다. 할선의 기울기는 '+rate+'다.':'P와 Q가 겹쳐 할선을 그릴 수 없다.';
+   return {svg,alt,control:i===2?{label:'시간의 차이 h',min:-.5,max:.5,step:.05,value:h,text:run+' s'}:null};
+ },280,'secant-slope');
  scene('한 점의 미분계수에서 도함수로','한 점에서 읽은 기울기를 옮겨 그리기',[
    ['한 점의 기울기','포물선의 가장 낮은 점에서 접선은 어느 방향일까?','Which way does the tangent point at the lowest point of the parabola?',
     '접선이 수평이다. 아래 그래프에서 같은 가로 위치에 높이가 0인 점을 찍는다.','The tangent is horizontal. On the lower graph, plot a point at height zero with the same x-coordinate.'],
@@ -183,4 +191,30 @@
      txt(267,184,'세로 확대',14,slate)+footer(i?'(20 − 19.9) × 1000원 = 100원':'2만 원/개 × 1개 = 2만 원',i?blue:leaf);
    return {svg,alt:'100개에서 그은 접선으로 예상한 비용 증가분은 2만 원이다.'+(i?'확대한 눈금에서 실제 증가분 1만 9900원과의 차이가 보인다.':'')};
  });
+ scene('두 값이 늘 같을 수도 있을까','한 개 늘릴 때 남는 차이',[
+   ['정사각형의 모서리','한 변이 x인 정사각형을 가로세로 1씩 키우면 두 띠 말고 어디가 더 늘어날까?','Lengthen each side of a square of side x by one. What do the two new strips leave out?',
+    '초록색 두 띠의 넓이를 더하면 2x다. 실제로 늘어난 넓이에는 주황색 모서리 한 칸도 들어간다.','The green strips have total area 2x. The actual increase also includes the orange unit square in the corner.'],
+   ['괄호 세 개','괄호 세 개에서 1을 두 번 고르면 x는 몇 번 곱할까?','If we choose 1 from two of the three factors, how many factors of x remain?',
+    '한 번이다. x가 나올 자리가 세 곳이니 합하면 3x다. 세 곳에서 모두 1을 고르면 1이 더 남는다.','Just one. The x can come from any of three places, giving 3x in all. Choosing 1 from all three factors adds another 1.'],
+   ['괄호 네 개','괄호가 네 개라면 1을 고를 두 자리는 몇 가지일까?','With four factors, how many ways can we choose two positions for the ones?',
+    '주황색 두 칸의 자리를 고르면 나머지 두 칸에는 x가 들어간다. 여섯 가지에서 각각 x²이 나오니 합은 6x²이다.','Choose two orange positions and put x in both remaining slots. Each of the six choices gives x², for a total of 6x².']
+ ],i=>{
+   const tile=(x,y,one)=>rect(x,y,25,25,one?peach:sky,4)+txt(x+12.5,y+18,one?'1':'x',16,one?rust:blue);
+   if(!i)return {svg:txt(170,23,'(x + 1)² − x²',18)+
+     rect(42,72,108,108,sky)+rect(42,45,108,27,mint)+rect(150,72,27,108,mint)+rect(150,45,27,27,peach)+
+     txt(96,132,'x²',22,blue)+txt(96,64,'x',17,leaf)+txt(164,132,'x',17,leaf)+txt(164,64,'1',16,rust)+
+     txt(252,75,'두 띠',15,leaf)+txt(252,100,'x + x = 2x',18,leaf)+
+     txt(252,140,'모서리',15,rust)+txt(252,165,'1 × 1 = 1',18,rust)+
+     footer('실제 증가분   2x + 1',ink),alt:'원래 넓이 x²에 넓이가 x인 띠 두 개와 넓이가 1인 모서리가 더해진다.'};
+   if(i===1)return {svg:txt(170,24,'(x + 1)(x + 1)(x + 1)',17)+
+     many(3,k=>many(3,j=>tile(50+32*j,44+32*k,j!==k))+txt(176,62+32*k,'= x',16,blue))+
+     many(3,j=>tile(50+32*j,162,true))+txt(176,180,'= 1',16,rust)+
+     txt(266,94,'합 3x',18,blue)+txt(266,180,'합 1',18,rust)+footer('(x + 1)³ − x³ − 3x² = 3x + 1'),
+     alt:'x와 1과 1을 곱하는 세 가지 순서에서 3x가 나온다. 1만 세 번 곱한 항까지 합하면 3x+1이다.'};
+   const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+   return {svg:txt(170,24,'(x + 1)(x + 1)(x + 1)(x + 1)',17)+
+     many(6,k=>many(4,j=>tile(28+158*(k%2)+31*j,48+41*Math.floor(k/2),pairs[k].includes(j))))+
+     txt(170,193,'4 × 3 ÷ 2 = 6',17,ink)+footer('1을 두 번 고른 항의 합   6x²',blue),
+     alt:'네 자리 중 두 자리에 1을 놓는 방법은 여섯 가지다. 나머지 두 자리의 x를 곱하면 각각 x²이다.'};
+ },254,'cost-gap');
 })();

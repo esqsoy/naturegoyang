@@ -32,6 +32,15 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       verify(q('.see-note .parallel-question')&&q('.see-prompt .parallel-question'),'그림 병기 '+i+'/'+j);
       const svg=q('.see-figure svg');
       verify(svg?.getBoundingClientRect().width>0&&!q('.see-cover,.see-sketch'),'그림 표시 '+i+'/'+j);
+      if(c.body?.includes('#### 홀수를 더하면')){
+       if(j<5){
+        const tiles=[...svg.querySelectorAll('[data-tile]')];
+        const filled=tiles.filter(t=>t.getAttribute('fill')!=='none');
+        verify(filled.length===[1,4,9,16,24][j],'타일 수 '+j);
+        verify(new Set(filled.map(t=>[t.getAttribute('x'),t.getAttribute('y')].join())).size===filled.length,'겹친 타일 '+j);
+        verify(tiles.length-filled.length===[3,5,7,9,1][j],'다음 둘레와 빈 모서리 '+j);
+       }else verify(svg.textContent.includes('k² + (2k + 1) = (k + 1)²'),'일반화');
+      }
       if(c.body?.includes('#### 마지막 줄과')){
        verify(svg.querySelectorAll('rect').length===(j?15:10),'계단 전체');
        verify(svg.querySelectorAll('rect[fill="#a94316"]').length===(j?5:0),'다섯째 줄');
@@ -99,7 +108,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:cs.length,checks,examples,graphs,samples,stages};
    });
    console.log(width,results);
-   assert.deepEqual(results,{pages:78,checks:20,examples:[1,2],graphs:8,samples:20,stages:15});
+   assert.deepEqual(results,{pages:79,checks:20,examples:[1,2],graphs:8,samples:20,stages:21});
    await use('quiz');await use('start');
    for(const diff of [.001,0])for(const count of [38,105,42,63,210,49,19,5]){
     await l('.answer-form input').fill(String(count+diff));await l('.answer-form button').click();

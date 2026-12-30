@@ -63,7 +63,7 @@ function read(){
       await page.evaluate(()=>document.fonts.ready);
       const a=await page.evaluate(read);
       console.log(width,JSON.stringify(a));
-      if(a.pages<1219||a.states<1628||a.pairs<6500||a.miss||a.too)process.exitCode=1;
+      if(a.pages<1221||a.states<1649||a.pairs<6500||a.miss||a.too)process.exitCode=1;
       await page.close();
     }
   }finally{await browser.close()}

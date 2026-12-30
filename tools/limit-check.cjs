@@ -32,6 +32,33 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       verify(q('.see-note .parallel-question')&&q('.see-prompt .parallel-question'),'그림 병기 '+i+'/'+j);
       const svg=q('.see-figure svg');
       verify(svg?.getBoundingClientRect().width>0&&!q('.see-cover,.see-sketch'),'그림 표시 '+i+'/'+j);
+      if(c.body?.includes('#### 친구가 오차를')){
+       const band=name=>q('.see-figure [data-band="'+name+'"]');
+       const checkBand=(n,zoom)=>{
+        const e=n/100,h=band('output'),v=band('input');
+        const near=(a,b)=>Math.abs(a-b)<1e-7;
+        verify(near(h.height.baseVal.value/(1300*zoom),e),'주황 띠 반폭');
+        verify(near(h.y.baseVal.value+h.height.baseVal.value/2,118),'출력 중심');
+        if(j===0||j===2){verify(!v,'범위 먼저 노출');return}
+        verify(near(v.width.baseVal.value/(4000*zoom),e/2),'초록 띠 반폭');
+        verify(near(v.x.baseVal.value+v.width.baseVal.value/2,185),'입력 중심');
+        const ends=q('.see-figure').querySelectorAll('circle[fill="white"]');
+        verify(ends.length===2,'경계 두 점');
+        ends.forEach((dot,k)=>{
+         const dx=(dot.cx.baseVal.value-185)/(2000*zoom),dy=(118-dot.cy.baseVal.value)/(650*zoom);
+         verify(near(2*dx,dy)&&near(dy,(k?1:-1)*e),'열린 경계 '+n);
+        });
+       };
+       checkBand([10,10,1,1,6][j],j===3?10:1);
+       if(j===4){
+        const input=q('.see-tune input');
+        for(let n=1;n<=10;n++){
+         input.value=n;input.dispatchEvent(new Event('input',{bubbles:true}));
+         checkBand(n,1);
+         verify(input.getAttribute('aria-valuetext').includes(String(n/200)+' 미만'),'입력 거리 안내 '+n);
+        }
+       }
+      }
       if(i===0&&j<3){
        const h=10**(-j-1),distance=2*(3+h)**2-18;
        verify(svg.textContent.includes(String(+(distance/h).toFixed(3))+' m/s'),'평균 빠르기 '+h);
@@ -109,7 +136,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return {pages:cs.length,checks,examples,graphs,samples,stages};
    });
    console.log(width,results);
-   assert.deepEqual(results,{pages:92,checks:21,examples:[1,2,3],graphs:19,samples:402,stages:15});
+   assert.deepEqual(results,{pages:93,checks:21,examples:[1,2,3],graphs:19,samples:402,stages:23});
    await use('quiz');await use('start');
    for(const diff of [.001,0])for(const count of [-3,3,5,-1,3.5,4,7,.125]){
     await l('.answer-form input').fill(String(count+diff));await l('.answer-form button').click();
