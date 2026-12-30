@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 6번의 로그 눈금과 자연로그, 진폭, 수조와 어림을 본문 식과 별도로 계산한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -17,7 +18,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await l('.see[data-visual="f-sci"]').waitFor();
    const count=await l('.see').evaluate(n=>n.stages.size);
    for(let stage=0;stage<count;stage++){
-    if(stage)await l('.rd-next').click();
+    if(stage)await advance(p);
     for(const part of ['.see-prompt','.see-note'])assert(await l(part+' .parallel-question').isVisible());
    }
    const result=await p.evaluate(()=>{

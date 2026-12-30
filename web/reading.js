@@ -83,7 +83,7 @@ const readingUI=(()=>{
       if(action===toc)window.scrollTo(0,0);
     },true);
     panel.addEventListener('click',e=>{
-      if(panel.open&&e.target.closest('[data-lang]'))panel.close();
+      if(panel.open&&e.target.closest('[data-lang]')){panel.close();readingStep.schedule()}
     });
     ask.className='rd-ask';ask.textContent='질문';
     ask.setAttribute('aria-label','질문과 메모');

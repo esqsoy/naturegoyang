@@ -182,7 +182,7 @@ function sweep(el,key){
     await click('.rd-ask');await l('#chat-input').fill('다시 생각할 질문');await p.getByText('여기에 메모',{exact:true}).click();
     assert.match(await l('#fix-notes').innerText(),/A 4 cm/);
     if(width<=980)await click('#reading-notes header button');
-    await click('.rd-next');assert.equal(await l('[data-scene]').count(),0);
+    await require('./read-step.cjs')(p);assert.equal(await l('[data-scene]').count(),0);
     await click('.rd-ask');
     await p.getByText('이 장 다시 보기',{exact:true}).click();assert.equal(await scene(),'time');
    }
@@ -253,12 +253,20 @@ function sweep(el,key){
      if(row[1])scenes.push(row[1]);
     }
     if(row[4])break;
-    await l('.rd-next').evaluate(b=>b.click());
+    await l('.rd-next').evaluate(b=>{
+     for(let n=0;n<60;n++){
+      const y=scrollY,move=b.dataset.move,stage=document.querySelector('.see')?.stages.current;
+      b.click();
+      if(!b.isConnected||b.disabled||move!==b.dataset.move||stage!==document.querySelector('.see')?.stages.current)return;
+      if(scrollY<=y)throw Error('더 읽기 멈춤');
+     }
+     throw Error('쪽을 넘기지 못함');
+    });
    }
    console.log('path',states.size,JSON.stringify(moves));
    assert.deepEqual(seen,expected);
    assert(!moves.read&&!moves.prose);
-   for(const [kind,count] of Object.entries({figure:255,passage:129,check:675,checked:675,question:116,arrived:116,review:113,recalled:113}))
+   for(const [kind,count] of Object.entries({figure:275,passage:144,check:692,checked:692,question:116,arrived:116,review:113,recalled:113}))
     assert.equal(moves[kind],count,kind);
    assert(await l('.rd-next').isDisabled());
    assert.deepEqual(scenes,['length','units','cube','research','sugar','motion','time','count','averages','cone','space','slices','growth','cooling','zoom','angle','hyperbola']);

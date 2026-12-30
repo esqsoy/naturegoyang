@@ -20,7 +20,9 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
    assert(await l('.study-head').isVisible());
    assert(!await l('.parallel-mode').isVisible());
    assert(!await l('.rd-bar').isVisible());
-   assert.deepEqual(await l('.rd-nav button').allTextContents(),['⋯','질문','이전','다음']);
+   const labels=await l('.rd-nav button').allTextContents();
+   assert.deepEqual(labels.slice(0,3),['⋯','질문','이전']);
+   assert.equal(labels.length,4);assert(['더 읽기','다음'].includes(labels[3]));
    await go(2);
    assert(!await l('.study-head').isVisible());
    assert((await l('.rd-body .parallel-en').first().boundingBox()).y<135);

@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // Disposable profiles only. Do not point at the study service or a personal browser.
 const {chromium}=require('playwright'), assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -22,7 +23,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname));
    await l('.see[data-visual="f-measure"]').waitFor();
    for(const move of ['figure','figure','passage']){
      assert.equal(await l('.rd-next').getAttribute('data-move'),move);
-     await click('.rd-next');
+     await advance(p);
    }
    await l('#rulelab').waitFor();
    await use('cards');await click('#reveal-form button');await click('[data-g="1"]');

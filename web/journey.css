@@ -19,3 +19,8 @@
  .journey-lead,.journey-pre{padding:10px 12px 6px}
  .reader .journey-turn>.journey-text{font-size:calc(17px * var(--fs,1))}
 }
+.journey-original{margin:16px 0 0;border-top:1px solid var(--line)}
+.journey-original summary{min-height:44px;padding:10px 0;color:var(--accent);cursor:pointer;font-weight:600}
+.journey-original .journey-text+.journey-text{border-left:3px solid var(--line);padding-left:14px}
+.review-diagram{max-width:410px;background:#f5f9fb;border:1px solid #dee8eb;border-radius:12px;margin:12px auto 18px;padding:4px}
+.review-diagram svg{display:block;width:100%;font-family:var(--font-ui)}

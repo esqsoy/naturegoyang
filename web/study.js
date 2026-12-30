@@ -94,6 +94,7 @@ function rememberPage(){
   // 마무리와 이전 단원의 회상은 journey가 만든 뒤 본문과 같은 방식으로 읽는다.
   if(!R.toc&&(chunks[R.i].road||chunks[R.i].sec==='연결'))parallelReader.mount(sv,chunks[R.i]);
   readingUI.mount(sv,chunks);
+  readingStep.mount();
   if(savePosition&&(places.last!==sv.id||places[sv.id]?.i!==R.i))studyRecords.set('p/'+sv.id,R.i);
   places.last=sv.id;
   places[sv.id]={i:R.i};
@@ -103,31 +104,80 @@ scrollToReader=()=>window.scrollTo({top:0,behavior:'instant'});
 const originalPaint=paintLesson;
 paintLesson=function(){originalPaint();if(UI.study?.reader){rememberPage();enableBack()}};
 finishReading=function(sv){const id=nextUnit(sv.id);if(id)showUnit(id,true)};
-// 스페이스는 고정 하단에 가려진 본문부터 보여 주고, 다 읽으면 ‘다음’을 한 번 누른다.
-// 공통 앱보다 먼저 처리하되 입력 중이거나 다른 조작에 초점이 있으면 원래 동작을 남긴다.
+// ‘다음’과 스페이스가 같은 범위의 글을 보여 준다. 현재 보이는 본문만 재므로
+// 닫힌 풀이와 다른 그림의 지문, 메모, 하단 고정 도구는 읽을 분량에 넣지 않는다.
+const readingStep=(()=>{
+  let pending=0,observer;
+  function view(){
+    const next=document.querySelector('.rd-navbar .rd-next');
+    const body=document.querySelector('.reader .rd-body');
+    if(!next?.getClientRects().length||!body||UI.view!=='study'||UI.study?.step!=='lesson'||
+       UI.study.reader?.toc||UI.study.reader?.whole||document.querySelector('dialog[open]'))return;
+    const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+12;
+    const bottom=Math.min(innerHeight,next.closest('.rd-navbar').getBoundingClientRect().top)-12;
+    const rest=body.getBoundingClientRect().bottom-bottom;
+    const room=document.scrollingElement.scrollHeight-innerHeight-scrollY;
+    return {next,top,height:bottom-top,rest,more:rest>2&&room>1};
+  }
+  function label(v){
+    if(!v)return;
+    const {next,more}=v;
+    const text=more?'더 읽기':next.dataset.label;
+    if(!text)return;
+    if(next.textContent!==text)next.textContent=text;
+    next.setAttribute('aria-label',more?'이어서 더 읽기':next.dataset.name);
+    next.disabled=!more&&next.dataset.end==='yes';
+  }
+  function schedule(){
+    if(!pending)pending=requestAnimationFrame(()=>{pending=0;label(view())});
+  }
+  function mount(){
+    observer?.disconnect();
+    const body=document.querySelector('.reader .rd-body');
+    if(!body)return;
+    observer??=new ResizeObserver(schedule);
+    observer.observe(body);
+    observer.observe(document.querySelector('.rd-navbar'));
+    schedule();
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  document.addEventListener('close',schedule,true);
+  function read(v){
+    if(!v?.more)return false;
+    const before=scrollY;
+    // 다음 화면에도 마지막 한두 줄을 남겨 한 문장이 두 화면 사이에서 사라지지 않게 한다.
+    const step=v.rest<=v.height-10?v.rest:Math.max(1,v.height-Math.min(58,v.height/3));
+    window.scrollBy({top:step,behavior:'instant'});
+    label(view());
+    return scrollY>before;
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest?.('.rd-next'))return;
+    const v=view();
+    if(!v)return;
+    if(read(v)||v.next.dataset.end==='yes'){
+      e.preventDefault();e.stopImmediatePropagation();
+    }else schedule();
+  },true);
+  return {mount,schedule,view,read};
+})();
+
+// 입력 중이거나 다른 조작에 초점이 있으면 원래 동작을 남긴다.
 document.addEventListener('keydown',e=>{
   if(e.key!==' '||e.defaultPrevented||e.isComposing||e.keyCode===229||
      e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-  if(UI.view!=='study'||UI.study?.step!=='lesson'||UI.study.reader?.toc||
-     UI.study.reader?.whole||document.querySelector('dialog[open]'))return;
-  const next=document.querySelector('.rd-next'),body=document.querySelector('.reader .rd-body');
-  if(!next||!body||!next.getClientRects().length)return;
+  const v=readingStep.view();
+  if(!v)return;
+  const {next,top}=v;
   if(e.target!==document.body&&e.target!==document.documentElement&&e.target!==next)return;
   e.preventDefault();
   if(e.repeat)return;
   if(e.target===next)next.blur();
   document.body.classList.add('reading-keys');
-  const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+12;
-  const bottom=Math.min(innerHeight,next.closest('.rd-navbar').getBoundingClientRect().top)-12;
-  const remaining=body.getBoundingClientRect().bottom-bottom;
-  if(remaining>2){
-    // 새 화면 첫 줄을 놓치지 않도록 앞 화면의 끝을 조금 남긴다.
-    const y=scrollY;
-    window.scrollBy({top:(remaining<=bottom-top-10?remaining:Math.max(64,bottom-top-58)),behavior:'instant'});
-    if(scrollY>y)return;
-  }
+  if(readingStep.read(v))return;
   if(!next.disabled){
-    const scene=next.dataset.move==='figure'?body.querySelector('.see'):null;
+    const scene=next.dataset.move==='figure'?document.querySelector('.rd-body .see'):null;
     next.click();
     if(scene?.isConnected)window.scrollBy({top:scene.getBoundingClientRect().top-top,behavior:'instant'});
   }

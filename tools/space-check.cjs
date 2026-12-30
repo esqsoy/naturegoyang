@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 실제 스페이스 키로 수직선에서 첫 점검 풀이까지 이어 읽는다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:54835/';
@@ -54,14 +55,14 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    assert.equal(await note.inputValue(),'연필 ');
    if(width<=980)await p.locator('#reading-notes header button').click();
    assert((await read()).at.includes('자연수'));
-   await p.locator('.rd-next').click();assert((await read()).at.includes('정수'));
+   await advance(p);assert((await read()).at.includes('정수'));
    await p.locator('.rd-prev').click();assert((await read()).at.includes('자연수'));
-   await p.locator('.rd-next').click();await p.locator('.rd-next').click();
-   await p.locator('.rd-next').click();
+   await advance(p);await advance(p);
+   await advance(p);
    assert((await read()).at.includes('한 변이 1'));
-   await p.locator('.rd-next').click();assert((await read()).at.includes('돌리기'));
-   await p.locator('.rd-next').click();assert((await read()).at.includes('수직선 위의 점'));
-   await p.locator('.rd-next').click();
+   await advance(p);assert((await read()).at.includes('돌리기'));
+   await advance(p);assert((await read()).at.includes('수직선 위의 점'));
+   await advance(p);
    const answer=p.locator('#chk-typed');await answer.fill('생각');await answer.press('Space');
    assert.equal(await answer.inputValue(),'생각 ');assert.equal(await p.locator('.cb-a').count(),0);
    assert.deepEqual(errors,[]);console.log(width,{presses:n,scrolls});await p.close();

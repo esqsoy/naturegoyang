@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 로컬로 만든 독립 웹앱에서만 실행한다. 개인 계정과 소장 자료는 쓰지 않는다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -109,7 +110,7 @@ assert(['127.0.0.1','localhost'].includes(new URL(base).hostname)&&base.endsWith
     UI.study.reader.i=readChunks(UI.study).findIndex(c=>c.sec==='핵심 질문');paintLesson();
    });
    await page.waitForFunction(()=>ngVisual.cliff===false);
-   for(let j=0;j<2;j++)await sel('.rd-next').click();
+   for(let j=0;j<2;j++)await advance(page);
    assert.equal(await sel('.see-figure image').count(),0);
    assert(await sel('.see-figure path').count()>=2);
    assert.match(await sel('.see-figure').innerText(),/화강암 조각/);

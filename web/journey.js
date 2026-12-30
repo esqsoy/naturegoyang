@@ -83,6 +83,8 @@ const journey=(()=>{
     function buttons(label,forward,back,disabled=false,kind='page'){
       next.textContent=kind==='arrived'&&!disabled?'다음 단원':label;
       next.setAttribute('aria-label',label);
+      Object.assign(next.dataset,{label:next.textContent,name:label,end:disabled?'yes':'no'});
+      readingStep.schedule();
       next.disabled=disabled;next.dataset.move=kind;
       next.advance=forward;prev.retreat=back;
       prev.textContent='이전';
@@ -111,11 +113,21 @@ const journey=(()=>{
     }
     const review=cur.sec==='연결'&&chunks[R.i-1]?.sec!=='연결'&&prior(id);
     if(cur.road||review){
-      const from=review||id,entry=trail[from];
+      const from=review||id,original=trail[from];
+      const apply=!!(review&&original.apply);
+      const entry=apply?original.apply:original;
       const section=node('section','journey-turn');
-      section.append(node('b','journey-label',review?'다시 만난 질문 · '+NODE[from].t:'배운 것을 써 보자'));
+      const title=apply?'조건을 바꿔 보면':'다시 만난 질문';
+      section.append(node('b','journey-label',review?title+' · '+NODE[from].t:'배운 것을 써 보자'));
       section.append(paragraph(entry.q));
       const answer=revealBlock(entry.a);
+      if(apply){
+        const diagram=ngVisual.review?.(from);
+        if(diagram)answer.firstElementChild.after(diagram);
+        const before=node('details','journey-original');
+        before.append(node('summary','','앞서 푼 문제와 비교하기'),paragraph(original.q),paragraph(original.a));
+        answer.append(before);
+      }
       if(cur.road)nextPassage(sv,answer);
       const show=node('button','btn journey-show','풀이 보기');
       show.type='button';
@@ -127,7 +139,7 @@ const journey=(()=>{
         body.append(section,links);
       }
       const reveal=()=>{
-        remember({kind:'question',from,open:true,...(cur.road?{tried:true}:{})});
+        remember({kind:'question',from,apply,open:true,...(cur.road?{tried:true}:{})});
         answer.hidden=false;show.hidden=true;
         if(cur.road){
           buttons(nxt?'다음 단원 · '+NODE[nxt].s:'마지막 장',null,hide,!nxt,'arrived');
@@ -136,12 +148,12 @@ const journey=(()=>{
       };
       const look=()=>{reveal();scroll(answer)};
       const hide=()=>{
-        remember({kind:'question',from,open:false});
+        remember({kind:'question',from,apply,open:false});
         answer.hidden=true;show.hidden=false;
         buttons('풀이 보기',look,null,false,review?'review':'question');
       };
       show.onclick=look;
-      const open=at.kind==='question'&&at.from===from&&at.open;
+      const open=at.kind==='question'&&at.from===from&&!!at.apply===apply&&at.open;
       if(open)reveal();else hide();
       return;
     }

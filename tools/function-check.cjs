@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 5번의 점, 정의역 경계, 언어 전환과 마지막 복습까지 같은 화면에서 다시 본다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -17,7 +18,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await l('.see[data-visual="f-func"]').waitFor();
    const count=await l('.see').evaluate(n=>n.stages.size);
    for(let stage=0;stage<count;stage++){
-    if(stage)await l('.rd-next').click();
+    if(stage)await advance(p);
     for(const part of ['.see-prompt','.see-note'])assert(await l(part+' .parallel-question').isVisible());
    }
    const result=await p.evaluate(()=>{

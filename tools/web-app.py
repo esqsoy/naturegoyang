@@ -53,7 +53,13 @@ for u, paragraphs in bilingual_body.items():
     i_unit = units.index(u)
     extra = {trail[u][key] for key in ('q', 'a', 'lead')}
     if i_unit >= 3:
-        extra.update(trail[units[i_unit-3]][key] for key in ('q', 'a'))
+        previous = trail[units[i_unit-3]]
+        extra.update(previous[key] for key in ('q', 'a'))
+        if 'apply' in previous:
+            for key in ('q', 'a'):
+                changed = previous['apply'][key]
+                assert changed.strip() and changed != previous[key], (u, key)
+                extra.add(changed)
     # Each paragraph with footnotes is followed by its translated notes in reading order.
     texts = [' '.join(ko for en, ko in paragraph) for paragraph in paragraphs]
     marker = r'\[\^(\d+)\]'

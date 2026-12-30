@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 다음이나 스페이스로 순서대로 읽은 내용과 원고를 비교한다. 마지막 그림에서 앞뒤로도 움직인다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -11,22 +12,24 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.goto(base+'study.html?lang=ko#f-algebra');
    const q=s=>p.locator(s),step=()=>q('.see-stage-name').innerText();
    assert.equal(await step(),'처음');
-   await q('.rd-next').click();assert.equal(await step(),'꺼내기');
+   await advance(p);assert.equal(await step(),'꺼내기');
    await q('.rd-more').click();await q('[data-lang=both]').click();
    assert.equal(await q('.see-lead .parallel-pair:visible').count(),3);
-   await q('.rd-next').click();await p.reload();
+   await advance(p);await p.reload();
    assert.equal(await step(),'남은 수');
-   await q('.rd-next').click();assert.equal(await step(),'전체');
-   await q('.rd-next').click();assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
+   await advance(p);assert.equal(await step(),'전체');
+   await advance(p);assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    await q('.rd-prev').click();assert.equal(await step(),'전체');
    await q('.rd-prev').click();assert.equal(await step(),'남은 수');
    await q('.see').focus();await p.keyboard.press('ArrowRight');
    assert.equal(await step(),'전체');
-   await p.keyboard.press('ArrowRight');assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
+   for(let i=0;i<16&&await p.evaluate(()=>UI.study.reader.i===0);i++)await p.keyboard.press('ArrowRight');
+   assert.equal(await p.evaluate(()=>UI.study.reader.i),1);
    const summary=await p.evaluate(()=>{
     const q=s=>document.querySelector(s),clean=s=>s.replace(/\s+/g,'');
     let frames=0,stories=0,paragraphs=0;
     function verify(condition,message){if(!condition)throw Error(message)}
+    const seen=new Set();
     const ids=new Set([...ngVisual.scenes.keys()].map(k=>k.split('/')[0]));
     for(const id of ids){
      showUnit(id,true);
@@ -36,6 +39,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
       const key=intro?id:id+'/'+c.body?.trim().match(/^#### (.+)/)?.[1];
       const scene=ngVisual.scenes.get(key);
       if(!scene)continue;
+      verify(!seen.has(key),key+' 같은 그림이 두 쪽에 중복됨');seen.add(key);
       R.i=j;paintLesson();stories++;
       const panel=q('.see');
       const mode=m=>q('.parallel-mode [data-lang='+m+']')?.click();
@@ -61,7 +65,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        const at=key+'/'+i;
        verify(!q('.see-cover,.see-sketch')&&q('.see-figure svg')?.getBoundingClientRect().height>0&&q('.see-note')?.offsetHeight,at+' 그림과 해설');
        verify(!q('.see-actions,.see-step')&&q('.see-stage-name').innerText===scene.steps[i]&&q('.see-count').innerText.trim()==='· '+(i+1)+' / '+scene.steps.length,at+' 단계');
-       verify(q('.rd-next').textContent==='다음'&&!q('.see-go'),at+' 두 갈래');
+       verify(['다음','더 읽기'].includes(q('.rd-next').textContent)&&!q('.see-go'),at+' 두 갈래');
        if(intro){
         for(const n of lead.querySelector('.md').children){
          if(!n.offsetHeight)continue;
@@ -93,7 +97,13 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
          document.body.dispatchEvent(new KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true}));
          verify(R.i!==j||panel.stages.current!==i||scrollY>y,at+' 스페이스 진행');
         }
-       }else q('.rd-next').click();
+       }else{
+        for(let k=0;R.i===j&&panel.stages.current===i;k++){
+         verify(k<40,at+' 다음 멈춤');
+         const y=scrollY;q('.rd-next').click();
+         verify(R.i!==j||panel.stages.current!==i||scrollY>y,at+' 다음 진행');
+        }
+       }
       }
       verify(found===expected,key+' 원문 '+found.slice(0,42)+' / '+expected.slice(0,42));
       if(intro){

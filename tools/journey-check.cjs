@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 새 브라우저로 멈춘 자리와 단원 경계, 필요한 개념과 다시 만난 질문을 확인한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -10,7 +11,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    p.setDefaultTimeout(4000);
    const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
-   const l=sel=>p.locator(sel),next=()=>l('.rd-next').click();
+   const l=sel=>p.locator(sel),next=()=>advance(p);
    const select=(id,sec)=>p.evaluate(([u,s])=>{
     showUnit(u,true);
     const sv=UI.study;
@@ -31,9 +32,14 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    assert(await l('.journey-lead').isVisible());
    await next();assert.equal(await p.evaluate(()=>UI.study.id),'f-measure');
    await select('f-ratio','연결');
-   assert.equal(await l('.journey-turn > .md').innerText(),query);
+   assert.notEqual(await l('.journey-turn > .md').innerText(),query);
+   assert.match(await l('.journey-turn > .md').innerText(),/두 배/);
    assert(!await l('.journey-answer').isVisible());
    await next();assert(await l('.journey-answer').isVisible());
+   const compare=l('.journey-original');
+   await compare.locator('summary').click();
+   assert.equal(await compare.locator('.md').first().innerText(),query);
+   await compare.locator('summary').click();
    await l('.journey-tools summary').click();
    const state=()=>p.evaluate(()=>[UI.study.id,UI.study.reader.i,document.querySelector('.rd-next').dataset.move]);
    const before=await state();

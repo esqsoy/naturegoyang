@@ -12,6 +12,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.locator('.rd-next').waitFor();
    const result=await p.evaluate(()=>{
     const ids=['f-algebra','f-measure','f-method','f-ratio','f-func','f-sci','f-trig','f-vector','c-matter','f-logic','f-proof','b-life','f-set','f-induct','f-limit','e-sphere','f-deriv'];
+    let scrolls=0;
     const pages=[],states=new Set(),moves={},reviews=[],answers=new Map();
     const text=n=>n.innerText.replace(/\s/g,'');
     for(let i=0;i<2000;i++){
@@ -38,16 +39,32 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
        answers.set(id,[q,a]);
       }else if(kind==='recalled'){
        const from=ids[no-3],prior=answers.get(from);
-       check(prior&&prior[0]===q&&prior[1]===a,'앞 단원 질문과 풀이');
+       check(prior&&prior[0]!==q&&prior[1]!==a,'조건을 바꾼 질문과 풀이');
+       const saved=answer.querySelector('.journey-original');
+       check(saved&&!saved.open,'앞 단원 비교는 선택');
+       saved.open=true;
+       const old=[...saved.querySelectorAll('.journey-text')].map(text);
+       check(prior[0]===old[0]&&prior[1]===old[1],'앞 단원 원문 비교');
+       saved.open=false;
        reviews.push(from);
       }
      }
      if(id==='f-deriv'&&kind==='arrived')break;
-     check(!next.disabled,'조기 종료');next.click();
+     check(!next.disabled,'조기 종료');
+     for(let j=0;;j++){
+      const y=scrollY,stage=pane.querySelector('.see')?.stages.current;
+      const end=pane.getBoundingClientRect().bottom-document.querySelector('.rd-navbar').getBoundingClientRect().top;
+      next.click();
+      if(!pane.isConnected||kind!==next.dataset.move||stage!==pane.querySelector('.see')?.stages.current){
+       check(end<=1,'아래 글 건너뜀 '+end);break;
+      }
+      check(j<50&&scrollY>y&&scrollY-y<innerHeight,'읽기 중단');
+      scrolls++;
+     }
     }
     const expected=ids.flatMap(id=>readChunks(previews.get(id)).map((_,i)=>id+'/'+i));
     if(expected.join()!==pages.join())throw Error('쪽 누락 또는 순서 변경');
-    return {pages:pages.length,states:states.size,moves,reviews};
+    return {pages:pages.length,states:states.size,moves,reviews,scrolls};
    });
    console.log(width,JSON.stringify(result));
    assert.equal(result.pages,1219);

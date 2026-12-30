@@ -1,3 +1,4 @@
+const advance=require('./read-step.cjs');
 // 첫 질문을 두 언어로 읽고 손잡이, 번역, 그림 단계가 서로 간섭하지 않는지 확인한다.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:55956/';
@@ -14,7 +15,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    await p.addInitScript(()=>localStorage.getItem('ng.journey.1')||localStorage.setItem('ng.journey.1',JSON.stringify({'f-algebra':{tried:true},'f-vector':{tried:true},'f-measure':{tried:true},'f-method':{tried:true},'f-ratio':{tried:true},'f-func':{tried:true},'f-sci':{tried:true},'f-trig':{tried:true},'c-matter':{tried:true},'f-logic':{tried:true},'f-proof':{tried:true},'b-life':{tried:true},'f-set':{tried:true},'f-induct':{tried:true}})));
    await p.goto(base+'study.html?lang=both#f-techn');
    assert(await l('.parallel-question').isVisible());
-   await l('.rd-next').click();
+   await advance(p);
    const range=l('.see-tune input');
    await range.press('ArrowRight');
    assert.equal(await range.inputValue(),'6');
@@ -213,7 +214,7 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     return tally;
    });
    console.log(width,JSON.stringify(summary));assert.deepEqual(errors,[]);
-   assert.equal(summary.pairs,323);assert.equal(summary.body,4419);
+   assert.equal(summary.pairs,323);assert.equal(summary.body,4447);
    assert.equal(summary.prompts,277);assert.equal(summary.settings,699);assert(summary.graphs>=188);
    await p.close();
   }
