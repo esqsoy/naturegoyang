@@ -315,7 +315,7 @@ window.sceneParallel=(()=>{
         if(!host.parentElement)ko.before(host);
         if(!en.parentElement)host.append(en);
         if(en.dataset.text!==text){
-          en.dataset.text=text;en.innerHTML=inl(text);
+          en.dataset.text=text;en.innerHTML=inl(text.replace(/(\d) (cm|mm|m|s|g)\b/g,'$1\u00a0$2'));
         }
         if(current==='en'){reveal.hidden=false;host.append(reveal)}
         else reveal.remove();

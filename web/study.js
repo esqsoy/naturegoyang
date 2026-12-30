@@ -143,11 +143,34 @@ const readingStep=(()=>{
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
   document.addEventListener('close',schedule,true);
+  // 아래에 걸친 문장이 다음 화면에서도 잘리지 않도록 시작점을 찾는다.
+  // 표 안에는 여러 열이 있으므로 같은 높이를 가로지르는 묶음을 모두 본다.
+  function stepSize(v){
+    const height=v.height;
+    const fallback=Math.max(1,height-Math.min(58,height/3));
+    const step=v.rest<=height-10?v.rest:fallback;
+    const edge=v.top+height+12;
+    let start=step;
+    for(const el of document.querySelectorAll('.reader .rd-body :is(.parallel-pair,.see-prompt,.see-note)')){
+      if(el.closest('details:not([open])'))continue;
+      const r=el.getBoundingClientRect();
+      if(r.top>=edge||r.top<=2)continue;
+      // 실습은 조작에 따라 달라지는 한국어 원소를 영문 바로 뒤에 둔다.
+      const ko=el.matches('[data-scene] .parallel-pair')&&el.nextElementSibling;
+      const bottom=ko?Math.max(r.bottom,ko.getBoundingClientRect().bottom):r.bottom;
+      const size=bottom-r.top;
+      if(bottom<=edge||size>edge)continue;
+      // 거의 한 화면을 차지하는 묶음은 여백만 줄여 위에서부터 읽는다.
+      const pad=Math.min(v.top,Math.max(0,edge-size-1));
+      const y=r.top-pad;
+      if(y>=1)start=Math.min(start,y);
+    }
+    return start;
+  }
   function read(v){
     if(!v?.more)return false;
     const before=scrollY;
-    // 다음 화면에도 마지막 한두 줄을 남겨 한 문장이 두 화면 사이에서 사라지지 않게 한다.
-    const step=v.rest<=v.height-10?v.rest:Math.max(1,v.height-Math.min(58,v.height/3));
+    const step=stepSize(v);
     window.scrollBy({top:step,behavior:'instant'});
     label(view());
     return scrollY>before;
@@ -169,18 +192,14 @@ document.addEventListener('keydown',e=>{
      e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   const v=readingStep.view();
   if(!v)return;
-  const {next,top}=v;
+  const {next}=v;
   if(e.target!==document.body&&e.target!==document.documentElement&&e.target!==next)return;
   e.preventDefault();
   if(e.repeat)return;
   if(e.target===next)next.blur();
   document.body.classList.add('reading-keys');
   if(readingStep.read(v))return;
-  if(!next.disabled){
-    const scene=next.dataset.move==='figure'?document.querySelector('.rd-body .see'):null;
-    next.click();
-    if(scene?.isConnected)window.scrollBy({top:scene.getBoundingClientRect().top-top,behavior:'instant'});
-  }
+  if(!next.disabled)next.click();
 },true);
 // 마우스로 언어·그림을 고른 다음에도 스페이스가 같은 선택을 반복하지 않도록 한다.
 document.addEventListener('click',e=>{

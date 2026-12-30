@@ -223,10 +223,11 @@
       if(i<0||i>=steps.length)return;
       const old=state.i;
       state.i=i;draw(old);panel.stages.onmove?.(i);
-      const r=panel.getBoundingClientRect(),y=meta.getBoundingClientRect().top;
-      if(r.top<54||r.bottom>innerHeight-54){
-        window.scrollBy({top:Math.max(r.top-62,Math.min(y-62,r.bottom-innerHeight+66)),behavior:'instant'});
-      }
+      // 바뀐 그림이 한 화면에 들어가면 그대로 둔다. 넘치면 제목부터 보인다.
+      const r=panel.getBoundingClientRect();
+      const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+12;
+      const bottom=Math.min(innerHeight,document.querySelector('.rd-navbar')?.getBoundingClientRect().top??innerHeight)-12;
+      if(r.top<top||r.bottom>bottom)window.scrollBy({top:r.top-top,behavior:'instant'});
     }
     panel.addEventListener('keydown',ev=>{
       if(ev.target===range||ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;
