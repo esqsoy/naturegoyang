@@ -16,8 +16,10 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
    };
    const read=()=>p.evaluate(()=>{
     const q=s=>document.querySelector(s),b=q('.rd-body'),button=q('.rd-next');
-    return {at:[UI.study.reader.i,button.dataset.move,q('.see-meta strong')?.innerText||''].join('/'),
-     rest:Math.round(b.getBoundingClientRect().bottom-q('.rd-navbar').getBoundingClientRect().top),
+    const top=Math.max(0,q('.topbar')?.getBoundingClientRect().bottom||0);
+    const bottom=Math.min(innerHeight,q('.rd-navbar').getBoundingClientRect().top);
+    return {first:scrollY+top,last:scrollY+bottom,at:[UI.study.reader.i,button.dataset.move,q('.see-meta strong')?.innerText||''].join('/'),
+     rest:Math.round(b.getBoundingClientRect().bottom-bottom),
      y:scrollY,content:b.innerText,menu:!!q('.see-actions')?.offsetHeight};
    });
    await open('number-line');
@@ -33,8 +35,12 @@ assert(['localhost','127.0.0.1'].includes(new URL(base).hostname)&&base.endsWith
     await p.keyboard.press('Space');await p.waitForTimeout(30);
     const b=await read();
     if(a.rest>0&&a.y!==b.y)assert.equal(b.at,a.at,'하단에 가린 글을 남겨 둔 채 진행');
-    if(b.at===a.at){assert(b.y>a.y,a.at+' 멈춤');scrolls++}
-    else assert(a.rest<=0,a.at+' 아래 글 건너뜀 '+a.rest);
+    if(b.at===a.at){
+     assert(b.y>a.y,a.at+' 멈춤');
+     // 끝까지 내려갔어도 두 화면 사이에 한 번도 보이지 않은 줄이 있을 수 있다.
+     assert(b.first<=a.last+1,a.at+' 화면 사이에서 건너뛴 높이(px) '+(b.first-a.last));
+     scrolls++;
+    }else assert(a.rest<=0,a.at+' 아래 글 건너뜀 '+a.rest);
    }
    assert(n<90&&scrolls>0);
    assert.deepEqual([...seen],['기준','절반','열 등분','자연수','정수','유리수','한 변이 1','돌리기','수직선 위의 점']);
